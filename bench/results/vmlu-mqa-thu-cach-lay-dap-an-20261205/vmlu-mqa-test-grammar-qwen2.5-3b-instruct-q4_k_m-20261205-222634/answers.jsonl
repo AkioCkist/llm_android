@@ -1,0 +1,100 @@
+{"id": "01-0052", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 138, "seconds": 1.254}
+{"id": "01-0103", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 135, "seconds": 1.127}
+{"id": "02-0078", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 110, "seconds": 0.914}
+{"id": "02-0225", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 107, "seconds": 0.899}
+{"id": "03-0025", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 93, "seconds": 0.792}
+{"id": "03-0099", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 102, "seconds": 0.865}
+{"id": "04-0152", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 144, "seconds": 1.178}
+{"id": "05-0090", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 156, "seconds": 1.291}
+{"id": "06-0044", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 130, "seconds": 1.148}
+{"id": "06-0162", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 120, "seconds": 1.001}
+{"id": "07-0117", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 387, "seconds": 3.191}
+{"id": "08-0181", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 190, "seconds": 1.587}
+{"id": "08-0183", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 234, "seconds": 1.946}
+{"id": "09-0043", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 109, "seconds": 0.941}
+{"id": "09-0124", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 144, "seconds": 1.169}
+{"id": "10-0158", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 213, "seconds": 1.726}
+{"id": "10-0184", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 160, "seconds": 1.264}
+{"id": "11-0138", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 113, "seconds": 0.932}
+{"id": "12-0021", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 123, "seconds": 1.061}
+{"id": "13-0029", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 109, "seconds": 0.895}
+{"id": "13-0136", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 206, "seconds": 1.666}
+{"id": "14-0045", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 140, "seconds": 1.17}
+{"id": "14-0136", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 133, "seconds": 1.186}
+{"id": "15-0028", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 122, "seconds": 0.98}
+{"id": "15-0192", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 122, "seconds": 0.995}
+{"id": "16-0027", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 161, "seconds": 1.303}
+{"id": "16-0086", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 138, "seconds": 1.119}
+{"id": "17-0112", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 142, "seconds": 1.13}
+{"id": "17-0141", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 159, "seconds": 1.323}
+{"id": "18-0071", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 105, "seconds": 0.951}
+{"id": "18-0087", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 107, "seconds": 1.25}
+{"id": "19-0120", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 128, "seconds": 1.267}
+{"id": "19-0147", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 134, "seconds": 1.201}
+{"id": "20-0070", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 103, "seconds": 0.952}
+{"id": "21-0110", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 151, "seconds": 1.353}
+{"id": "22-0059", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 108, "seconds": 0.925}
+{"id": "22-0117", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 112, "seconds": 0.982}
+{"id": "23-0028", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 124, "seconds": 1.219}
+{"id": "23-0096", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 130, "seconds": 1.203}
+{"id": "24-0187", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 127, "seconds": 1.144}
+{"id": "25-0162", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 95, "seconds": 0.835}
+{"id": "25-0174", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 118, "seconds": 1.025}
+{"id": "26-0074", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 124, "seconds": 1.114}
+{"id": "26-0152", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 159, "seconds": 1.675}
+{"id": "27-0140", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 116, "seconds": 1.197}
+{"id": "28-0094", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 125, "seconds": 1.15}
+{"id": "28-0117", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 176, "seconds": 1.622}
+{"id": "29-0021", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 117, "seconds": 1.04}
+{"id": "29-0150", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 148, "seconds": 1.416}
+{"id": "30-0177", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 140, "seconds": 1.256}
+{"id": "31-0182", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 131, "seconds": 1.208}
+{"id": "32-0103", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 188, "seconds": 1.645}
+{"id": "33-0134", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 93, "seconds": 0.817}
+{"id": "33-0148", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 150, "seconds": 1.251}
+{"id": "34-0072", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 174, "seconds": 1.473}
+{"id": "34-0122", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 136, "seconds": 1.205}
+{"id": "35-0252", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 138, "seconds": 1.228}
+{"id": "35-0294", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 157, "seconds": 1.365}
+{"id": "36-0067", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 124, "seconds": 1.112}
+{"id": "36-0112", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 219, "seconds": 1.849}
+{"id": "37-0086", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 92, "seconds": 0.862}
+{"id": "37-0156", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 145, "seconds": 1.252}
+{"id": "38-0056", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 169, "seconds": 1.511}
+{"id": "38-0145", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 140, "seconds": 1.301}
+{"id": "39-0119", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 122, "seconds": 1.025}
+{"id": "39-0166", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 196, "seconds": 1.598}
+{"id": "40-0037", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 108, "seconds": 0.913}
+{"id": "40-0115", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 164, "seconds": 1.34}
+{"id": "41-0057", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 167, "seconds": 1.379}
+{"id": "41-0059", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 112, "seconds": 0.967}
+{"id": "42-0125", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 133, "seconds": 1.113}
+{"id": "43-0115", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 115, "seconds": 0.975}
+{"id": "43-0132", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 114, "seconds": 1.014}
+{"id": "44-0124", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 121, "seconds": 1.009}
+{"id": "44-0137", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 126, "seconds": 1.09}
+{"id": "45-0038", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 95, "seconds": 0.811}
+{"id": "45-0158", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 114, "seconds": 0.911}
+{"id": "46-0093", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 139, "seconds": 1.139}
+{"id": "46-0144", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 83, "seconds": 0.702}
+{"id": "47-0099", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 142, "seconds": 1.288}
+{"id": "47-0109", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 131, "seconds": 1.081}
+{"id": "48-0083", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 202, "seconds": 1.638}
+{"id": "49-0046", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 99, "seconds": 0.849}
+{"id": "49-0083", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 204, "seconds": 1.619}
+{"id": "50-0154", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 135, "seconds": 1.122}
+{"id": "51-0052", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 96, "seconds": 0.775}
+{"id": "51-0094", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 149, "seconds": 1.25}
+{"id": "52-0100", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 105, "seconds": 0.964}
+{"id": "52-0102", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 138, "seconds": 1.181}
+{"id": "53-0023", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 96, "seconds": 0.771}
+{"id": "53-0063", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 118, "seconds": 0.937}
+{"id": "54-0096", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 87, "seconds": 0.73}
+{"id": "54-0104", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 130, "seconds": 1.169}
+{"id": "55-0176", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 269, "seconds": 2.283}
+{"id": "55-0177", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 187, "seconds": 1.573}
+{"id": "56-0067", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 153, "seconds": 1.287}
+{"id": "57-0122", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 105, "seconds": 0.929}
+{"id": "57-0192", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "D", "prompt_tokens": 108, "seconds": 0.942}
+{"id": "58-0080", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 224, "seconds": 1.803}
+{"id": "58-0181", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "C", "prompt_tokens": 163, "seconds": 1.456}

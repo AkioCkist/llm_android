@@ -1,0 +1,100 @@
+{"id": "01-0052", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Mọi phân số có tử số bằng mẫu", "prompt_tokens": 138, "seconds": 2.175}
+{"id": "01-0103", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để trả lời câu hỏi này, chúng ta cần thực hiện các bước sau", "prompt_tokens": 135, "seconds": 2.071}
+{"id": "02-0078", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là: A. Thả vôi", "prompt_tokens": 110, "seconds": 2.152}
+{"id": "02-0225", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Khi mắc bệnh nhưng phải dùng the", "prompt_tokens": 107, "seconds": 1.967}
+{"id": "03-0025", "category": "STEM", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng cho câu hỏi này là B. 3.\n\nPhương", "prompt_tokens": 93, "seconds": 1.752}
+{"id": "03-0099", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Độ đa dạng\n\nĐộ đa dạng", "prompt_tokens": 102, "seconds": 1.773}
+{"id": "04-0152", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Giấy quỳ t", "prompt_tokens": 144, "seconds": 2.054}
+{"id": "05-0090", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết bài toán này, chúng ta cần xác định góc giữa hai", "prompt_tokens": 156, "seconds": 2.109}
+{"id": "06-0044", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. M = Fd\n\nGiải thích", "prompt_tokens": 130, "seconds": 2.009}
+{"id": "06-0162", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Một quả bom được thả từ máy bay", "prompt_tokens": 120, "seconds": 1.843}
+{"id": "07-0117", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để trả lời câu hỏi này, chúng ta cần phân tích từng phát biểu", "prompt_tokens": 387, "seconds": 4.116}
+{"id": "08-0181", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng các thông tin", "prompt_tokens": 190, "seconds": 2.396}
+{"id": "08-0183", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để trả lời câu hỏi này, chúng ta cần phân tích thông tin được", "prompt_tokens": 234, "seconds": 2.783}
+{"id": "09-0043", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để tìm số phức z+w, chúng ta cần cộng các phần thực và", "prompt_tokens": 109, "seconds": 1.744}
+{"id": "09-0124", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết bài toán này, chúng ta cần xác định giá trị nhỏ", "prompt_tokens": 144, "seconds": 2.071}
+{"id": "10-0158", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần hiểu một số nguyên tắc", "prompt_tokens": 213, "seconds": 2.611}
+{"id": "10-0184", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng định luật Kir", "prompt_tokens": 160, "seconds": 2.143}
+{"id": "11-0138", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Không có khai báo kiểu trả về", "prompt_tokens": 113, "seconds": 1.745}
+{"id": "12-0021", "category": "STEM", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng theo nguyên lý Von Newmann là:\n\nB. X", "prompt_tokens": 123, "seconds": 1.865}
+{"id": "13-0029", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Peer to Peer\n\nMáy tr", "prompt_tokens": 109, "seconds": 1.767}
+{"id": "13-0136", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. 128.0.0", "prompt_tokens": 206, "seconds": 2.525}
+{"id": "14-0045", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng nguyên tắc inclusion", "prompt_tokens": 140, "seconds": 1.981}
+{"id": "14-0136", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nC. Bằng nhau", "prompt_tokens": 133, "seconds": 1.983}
+{"id": "15-0028", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Dòng base theo điện áp collector", "prompt_tokens": 122, "seconds": 1.823}
+{"id": "15-0192", "category": "STEM", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Mạch phân cực trong mỗi tầng ảnh", "prompt_tokens": 122, "seconds": 1.836}
+{"id": "16-0027", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để trả lời câu hỏi này, chúng ta cần hiểu một số khái", "prompt_tokens": 161, "seconds": 2.151}
+{"id": "16-0086", "category": "STEM", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Độ âm điện nhỏ hơn\n\nGiải", "prompt_tokens": 138, "seconds": 2.009}
+{"id": "17-0112", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng công thức liên", "prompt_tokens": 142, "seconds": 2.029}
+{"id": "17-0141", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng định luật của", "prompt_tokens": 159, "seconds": 2.22}
+{"id": "18-0071", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng cho câu hỏi này là D. Kết quả khác.\n\nGi", "prompt_tokens": 105, "seconds": 1.736}
+{"id": "18-0087", "category": "STEM", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. gets(mang)\n\nGiải thích:\n\n", "prompt_tokens": 107, "seconds": 1.741}
+{"id": "19-0120", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nD. Tỷ lệ bậc", "prompt_tokens": 128, "seconds": 1.846}
+{"id": "19-0147", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng cho câu hỏi này là D. Tất cả đều sai.\n\n", "prompt_tokens": 134, "seconds": 1.975}
+{"id": "20-0070", "category": "STEM", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Là một vùng nhớ lưu trữ các thông", "prompt_tokens": 103, "seconds": 1.698}
+{"id": "21-0110", "category": "STEM", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta sẽ sử dụng định lý chuẩn", "prompt_tokens": 151, "seconds": 2.083}
+{"id": "22-0059", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Hình sự\n\nVi phạm tốc độ quy", "prompt_tokens": 108, "seconds": 1.714}
+{"id": "22-0117", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Cả A, C\n\nGiải", "prompt_tokens": 112, "seconds": 1.791}
+{"id": "23-0028", "category": "Social Science", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nB. Chủ động chung", "prompt_tokens": 124, "seconds": 1.834}
+{"id": "23-0096", "category": "Social Science", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Đất phù sa, khí hậu nhiệt", "prompt_tokens": 130, "seconds": 2.035}
+{"id": "24-0187", "category": "Social Science", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nB. Thực hiện pháp luật", "prompt_tokens": 127, "seconds": 1.869}
+{"id": "25-0162", "category": "Social Science", "gold": "", "pred": null, "correct": null, "response": "Đáp án đúng cho câu hỏi \"Biện pháp bảo vệ đất trồng của", "prompt_tokens": 95, "seconds": 1.681}
+{"id": "25-0174", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là C. Hà Nội.\n\nTheo", "prompt_tokens": 118, "seconds": 1.802}
+{"id": "26-0074", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Doanh nghiệp tư nhân Công ty TN", "prompt_tokens": 124, "seconds": 1.822}
+{"id": "26-0152", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Những người cùng kinh doanh biết", "prompt_tokens": 159, "seconds": 2.127}
+{"id": "27-0140", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Cả A, B, C\n\n", "prompt_tokens": 116, "seconds": 1.804}
+{"id": "28-0094", "category": "Social Science", "gold": "", "pred": null, "correct": null, "response": "Để giải quyết câu hỏi này, chúng ta cần sử dụng công thức cân", "prompt_tokens": 125, "seconds": 1.927}
+{"id": "28-0117", "category": "Social Science", "gold": "", "pred": null, "correct": null, "response": "Để trả lời câu hỏi này, chúng ta cần xác định thâm h", "prompt_tokens": 176, "seconds": 2.286}
+{"id": "29-0021", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Các câu trên đều sai.\n\nTrong", "prompt_tokens": 117, "seconds": 1.808}
+{"id": "29-0150", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là C. Dốc lên.\n\nGi", "prompt_tokens": 148, "seconds": 2.023}
+{"id": "30-0177", "category": "Social Science", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Cả A, B đều đúng.\n\n", "prompt_tokens": 140, "seconds": 2.007}
+{"id": "31-0182", "category": "Social Science", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Áp dụng phương pháp khoa học", "prompt_tokens": 131, "seconds": 1.932}
+{"id": "32-0103", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Nếu cải cách thành công, nước ta", "prompt_tokens": 188, "seconds": 2.431}
+{"id": "33-0134", "category": "Humanities", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. Nguyễn Ái Quốc\n\nNguyễn", "prompt_tokens": 93, "seconds": 1.624}
+{"id": "33-0148", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nD. Việt Nam góp phần", "prompt_tokens": 150, "seconds": 2.122}
+{"id": "34-0072", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Nói lên sự", "prompt_tokens": 174, "seconds": 2.334}
+{"id": "34-0122", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Sự cảm thông sâu", "prompt_tokens": 136, "seconds": 1.997}
+{"id": "35-0252", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Chiến thắng Điện Biên Phủ.\n\n", "prompt_tokens": 138, "seconds": 2.062}
+{"id": "35-0294", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nC. Chuyển cách mạng", "prompt_tokens": 157, "seconds": 2.163}
+{"id": "36-0067", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Sức sống tiềm tàng của những", "prompt_tokens": 124, "seconds": 1.83}
+{"id": "36-0112", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Bài thơ đã khắc họa bức tran", "prompt_tokens": 219, "seconds": 2.675}
+{"id": "37-0086", "category": "Humanities", "gold": "", "pred": null, "correct": null, "response": "Đáp án đúng cho câu hỏi \"Có bao nhiêu biện pháp bảo", "prompt_tokens": 92, "seconds": 1.636}
+{"id": "37-0156", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Không có thẩm quyền xử phạt công dân", "prompt_tokens": 145, "seconds": 2.026}
+{"id": "38-0056", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Phải do trọng tài hoặc tòa án", "prompt_tokens": 169, "seconds": 2.23}
+{"id": "38-0145", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Cả A và B đều đúng.\n\n", "prompt_tokens": 140, "seconds": 1.979}
+{"id": "39-0119", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Do người có tài sản đấu giá và", "prompt_tokens": 122, "seconds": 1.857}
+{"id": "39-0166", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Tài sản bị mất, bị hủy ho", "prompt_tokens": 196, "seconds": 2.435}
+{"id": "40-0037", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Cấm huy động vốn.\n\nH", "prompt_tokens": 108, "seconds": 1.719}
+{"id": "40-0115", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Dấu hiệu hậu quả không phải là", "prompt_tokens": 164, "seconds": 2.204}
+{"id": "41-0057", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. 15/08/2", "prompt_tokens": 167, "seconds": 2.26}
+{"id": "41-0059", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Chủ nợ không có đảm bảo.\n\nTr", "prompt_tokens": 112, "seconds": 1.775}
+{"id": "42-0125", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Từ 3 đến 4 năm học", "prompt_tokens": 133, "seconds": 1.952}
+{"id": "43-0115", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Hy Lạp\n\nCác công trình", "prompt_tokens": 115, "seconds": 1.766}
+{"id": "43-0132", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. La Mã\n\nCác công trình kiến", "prompt_tokens": 114, "seconds": 1.747}
+{"id": "44-0124", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Hoạt động sản", "prompt_tokens": 121, "seconds": 1.841}
+{"id": "44-0137", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Tất cả đều đúng.\n\nGiải thích", "prompt_tokens": 126, "seconds": 1.916}
+{"id": "45-0038", "category": "Humanities", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. Cấp huyện\n\nTòa án nhân", "prompt_tokens": 95, "seconds": 1.641}
+{"id": "45-0158", "category": "Humanities", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nC. Hành chính\n\n", "prompt_tokens": 114, "seconds": 1.807}
+{"id": "46-0093", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Mỗi vùng văn hóa", "prompt_tokens": 139, "seconds": 2.101}
+{"id": "46-0144", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Đỏ", "prompt_tokens": 83, "seconds": 1.291}
+{"id": "47-0099", "category": "Humanities", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Vạch ra các kết cấu của tư", "prompt_tokens": 142, "seconds": 2.037}
+{"id": "47-0109", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. ~(a ∧ ~", "prompt_tokens": 131, "seconds": 1.96}
+{"id": "48-0083", "category": "Humanities", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Có vai trò quyết định trực tiếp đối", "prompt_tokens": 202, "seconds": 2.512}
+{"id": "49-0046", "category": "Humanities", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. Cái đồng hồ cổ này là không", "prompt_tokens": 99, "seconds": 1.645}
+{"id": "49-0083", "category": "Humanities", "gold": "", "pred": "E", "correct": null, "response": "Đáp án đúng là: E. Quy – diễn\n\nGiải thích", "prompt_tokens": 204, "seconds": 2.509}
+{"id": "50-0154", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Cả 3 đáp án đều sai", "prompt_tokens": 135, "seconds": 2.09}
+{"id": "51-0052", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nC. Bilirubin", "prompt_tokens": 96, "seconds": 1.717}
+{"id": "51-0094", "category": "Other", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nA. Sự tăng nồng", "prompt_tokens": 149, "seconds": 2.083}
+{"id": "52-0100", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Khí CH₄\n\nKhí", "prompt_tokens": 105, "seconds": 1.708}
+{"id": "52-0102", "category": "Other", "gold": "", "pred": "E", "correct": null, "response": "Đáp án đúng là: E. Gây ô nhiễm kim loại phóng x", "prompt_tokens": 138, "seconds": 2.352}
+{"id": "53-0023", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Màng phổi, màng tim", "prompt_tokens": 96, "seconds": 1.599}
+{"id": "53-0063", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Cả 3 đáp án A,", "prompt_tokens": 118, "seconds": 1.832}
+{"id": "54-0096", "category": "Other", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. 5 loại", "prompt_tokens": 87, "seconds": 1.362}
+{"id": "54-0104", "category": "Other", "gold": "", "pred": "A", "correct": null, "response": "Đáp án đúng là: A. Trực để quan sát, phát", "prompt_tokens": 130, "seconds": 2.002}
+{"id": "55-0176", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nC. Nợ TK ", "prompt_tokens": 269, "seconds": 3.088}
+{"id": "55-0177", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng cho câu hỏi này là:\n\nD. Nợ TK ", "prompt_tokens": 187, "seconds": 2.446}
+{"id": "56-0067", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Giá tính thuế của hàng hoá, dịch", "prompt_tokens": 153, "seconds": 2.363}
+{"id": "57-0122", "category": "Other", "gold": "", "pred": "D", "correct": null, "response": "Đáp án đúng là: D. Quốc hội\n\nTheo Hiến pháp", "prompt_tokens": 105, "seconds": 1.805}
+{"id": "57-0192", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. 7\n\nTheo Luật tổ chức", "prompt_tokens": 108, "seconds": 2.063}
+{"id": "58-0080", "category": "Other", "gold": "", "pred": "B", "correct": null, "response": "Đáp án đúng là: B. Phải cho xe đi trong làn", "prompt_tokens": 224, "seconds": 2.855}
+{"id": "58-0181", "category": "Other", "gold": "", "pred": "C", "correct": null, "response": "Đáp án đúng là: C. Cả ý 1 và ý ", "prompt_tokens": 163, "seconds": 2.543}

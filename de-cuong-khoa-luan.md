@@ -2,7 +2,7 @@
 
 05/12/2026 · Trần Ngọc Quân
 
-Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B chạy được ở khoảng 4–5 token/giây khi dùng pin.
+Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B Q4_0 sinh khoảng 8 token/giây khi chạy trong app, máy dùng pin.
 
 ## Thông tin chung
 
@@ -45,10 +45,10 @@ Kết quả tìm trên web ngày 05/12/2026; tìm không thấy chưa chứng mi
 Mục tiêu: đo và so sánh sự đánh đổi giữa chất lượng tiếng Việt, tốc độ, bộ nhớ, năng lượng và nhiệt của một số mô hình nhỏ (0,5B–3B) ở các mức nén trên một điện thoại Android cấu hình thấp, rồi đưa ra khuyến nghị chọn mô hình và mức nén.
 
 1. **RQ1, chất lượng:** nén Q8, Q4 và Q3 làm điểm tiếng Việt (Vi-MQA, Vi-SQuAD) giảm bao nhiêu so với bản không nén (FP16) của cùng mô hình? Với cùng dung lượng RAM, mô hình lớn nén mạnh (ví dụ 3B Q3) có hơn mô hình nhỏ nén nhẹ (ví dụ 1,5B Q8) không?
-2. **RQ2, hiệu năng:** trên máy cấu hình thấp, mỗi cấu hình đạt thời gian ra token đầu, token/giây, RAM và năng lượng (J/token) bao nhiêu? Cấu hình nào đủ nhanh để dùng tương tác? Kết quả khác nhau thế nào khi máy chạy pin và khi cắm sạc?
+2. **RQ2, hiệu năng:** trên máy cấu hình thấp, mỗi cấu hình đạt thời gian ra token đầu, token/giây, RAM và năng lượng (J/token) bao nhiêu? Cấu hình nào đủ nhanh để dùng tương tác? Kết quả thay đổi thế nào theo trạng thái sạc và theo việc app có ở tiền cảnh hay không?
 3. **RQ3, nhiệt:** khi chạy liên tục, nhiệt làm tốc độ giảm bao nhiêu và sau bao nhiêu lượt?
 
-Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: cùng một mô hình chạy nhanh gần gấp đôi khi máy cắm sạc.
+Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: khi máy chạy pin, hệ thống giữ xung CPU thấp với tiến trình chạy nền nên tốc độ chỉ còn khoảng một nửa, nhưng không làm vậy với app ở tiền cảnh.
 
 ## Phương pháp
 
@@ -57,41 +57,39 @@ Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: cùng
 | Thành phần | Lựa chọn | Lý do |
 | --- | --- | --- |
 | Thiết bị | Samsung Galaxy A51 (SM-A515F), Android 13, Exynos 9611, 6 GB RAM, pin còn 86% | Đại diện máy cấu hình thấp: CPU ARMv8.0, không có lệnh dot product |
-| Công cụ chạy | llama.cpp, gọi từ app benchmark Android viết bằng Kotlin | Chạy được trên CPU ARMv8.0, không cần root, đọc tệp GGUF, được dùng trong bài 1, 2, 3, 4, 5, 9 |
+| Công cụ chạy | llama.cpp, gọi từ app benchmark Android viết bằng Kotlin, dựng trên app mẫu llama.android (đã build và chạy được trên A51) | Chạy được trên CPU ARMv8.0, không cần root, đọc tệp GGUF, được dùng trong bài 1, 2, 3, 4, 5, 9 |
 | Mô hình | Qwen2.5 0,5B, 1,5B, 3B; Llama-3.2 1B, 3B; PhoGPT-4B nếu đủ RAM | Đã có điểm VMLU của bản không nén (bài 12) để đối chiếu |
-| Mức nén | Q8_0, Q4_K_M, Q4_0, Q3_K_M; FP16 chạy trên máy tính làm mốc chất lượng | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử; Q3 để thấy ngưỡng giảm chất lượng |
+| Mức nén | Q8_0, Q4_K_M, Q4_0, Q3_K_M; FP16 chạy trên máy tính làm mốc chất lượng | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử, nên là cấu hình chính cần so chất lượng với Q4_K_M; Q3 để thấy ngưỡng giảm chất lượng |
 | Năng lượng | BatteryManager, lấy mẫu dòng điện và điện áp mỗi 100 ms, trừ công suất nền lúc máy rảnh | Không cần root, theo quy trình bài 1 |
 | Nhiệt và xung CPU | Thermal API của Android, đọc xung CPU từ hệ thống | Đo thử cho thấy xung CPU quyết định tốc độ trên máy này |
 
 Quy trình đo mỗi cấu hình:
 
-1. Dừng app nền, cố định độ sáng màn hình, điều khiển qua adb Wi-Fi để máy không được sạc.
+1. Dừng app nền, cố định độ sáng màn hình, điều khiển qua adb Wi-Fi để máy không được sạc; app benchmark chạy ở tiền cảnh, màn hình bật.
 2. Chờ máy nguội về trạng thái nhiệt 0 và chip dưới 40 °C.
 3. Chạy một lượt khởi động (bỏ qua), sau đó lặp 10 lần; ghi tốc độ, RAM, năng lượng, nhiệt, xung CPU.
 4. Xáo thứ tự các cấu hình giữa các lần chạy để nhiệt và mức pin không thiên về một cấu hình.
 5. Chạy thêm chế độ liên tục (không nghỉ) để đo ảnh hưởng của nhiệt (RQ3).
 
-Đo thử cho thấy trạng thái sạc làm tốc độ thay đổi gần gấp đôi, nên mọi lần đo đều ghi trạng thái sạc. Số liệu chính đo khi máy chạy pin, vì đó là điều kiện dùng thật.
+Đo thử cho thấy khi máy chạy pin, tiến trình chạy nền chỉ đạt khoảng một nửa tốc độ của app ở tiền cảnh. Vì vậy số liệu chính đo trong app ở tiền cảnh, màn hình bật, máy chạy pin, đúng điều kiện người dùng thật; mọi lần đo đều ghi trạng thái sạc.
 
 ## Kết quả đo thử ban đầu
 
-Trên A51 chạy pin, mô hình 1,5B Q4_0 sinh khoảng 5 token/giây và đọc 128 token prompt trong khoảng 8 giây, đủ để dùng thử; 3B phải chờ 37–44 giây mới ra chữ đầu tiên. Đo ngày 05/12/2026 bằng llama-bench (llama.cpp commit a105b19), 8 luồng CPU, lặp 5 lần, nghỉ cho máy nguội giữa các mô hình; chưa đo chất lượng và năng lượng.
+Trong app ở tiền cảnh, máy chạy pin, mô hình 1,5B Q4_0 sinh khoảng 7,9 token/giây và đọc 128 token prompt trong khoảng 5,5 giây, đủ cho trợ lý tương tác; 3B phải chờ khoảng 26 giây mới ra chữ đầu tiên. Đo ngày 05/12/2026 bằng app mẫu llama.android của llama.cpp (commit a105b19), 4 luồng CPU, lặp 5 lần, nghỉ cho máy nguội giữa các mô hình; chưa đo chất lượng, RAM và năng lượng.
 
 | Mô hình | Mức nén | Tệp (MB) | Đọc prompt (token/s) | Sinh token (token/s) | Chờ đọc 128 token (s) |
 | --- | --- | --- | --- | --- | --- |
-| Qwen2.5-0.5B | Q4_K_M | 485 | 20,9 | 8,6 | 6,1 |
-| Qwen2.5-1.5B | Q4_0 | 1.060 | 15,5 | 5,0 | 8,3 |
-| Qwen2.5-1.5B | Q4_K_M | 1.111 | 10,3 | 3,1 | 12,4 |
-| Qwen2.5-1.5B | Q8_0 | 1.889 | 10,5 | 3,1 | 12,2 |
-| Qwen2.5-3B | Q4_K_M | 2.099 | 3,5 | 2,7 | 36,6 |
+| Qwen2.5-0.5B | Q4_K_M | 485 | 30,2 | 17,3 | 4,2 |
+| Qwen2.5-1.5B | Q4_0 | 1.060 | 23,1 | 7,9 | 5,5 |
+| Qwen2.5-1.5B | Q4_K_M | 1.111 | 10,5 | 6,7 | 12,2 |
+| Qwen2.5-1.5B | Q8_0 | 1.889 | 17,3 | 5,3 | 7,4 |
+| Qwen2.5-3B | Q4_K_M | 2.099 | 5,0 | 3,5 | 25,8 |
 
 Ba điểm ảnh hưởng tới thiết kế thí nghiệm:
 
-- **Trạng thái sạc:** cùng 1,5B Q4_0, khi cắm sạc sinh 8,9 token/s, gấp khoảng 2 lần khi chạy pin. Không phải do nhiệt hay do đổi nhân: khi chạy pin, hệ thống giữ nhân A73 ở 936 MHz–1,46 GHz dù đang bận hoàn toàn.
-- **Mức nén:** Q4_0 nhanh hơn Q4_K_M và cả Q8_0, có thể vì giải nén Q4_K_M tốn phép tính hơn trên CPU không có lệnh dot product. Đây là giả thuyết, cần kiểm chứng.
-- **Độ ổn định:** một số cấu hình dao động lớn giữa các lần lặp, nên lần đo chính thức lặp 10 lần.
-
-Số liệu này chạy từ adb shell, chưa phải trong app ở tiền cảnh; hệ thống có thể ưu tiên xung cho app tiền cảnh nên sẽ đo lại trong app.
+- **Tiền cảnh và trạng thái sạc:** khi máy chạy pin, tiến trình chạy nền (llama-bench qua adb shell) bị giữ xung nhân A73 ở 936 MHz–1,46 GHz và chỉ đạt khoảng một nửa tốc độ: 1,5B Q4_0 sinh 4,3 token/s. App ở tiền cảnh không bị hạ xung (1,90–2,08 GHz) và đạt 8,25 token/s, ngang lúc cắm sạc (8,4). Vì vậy phải đo trong app ở tiền cảnh.
+- **Mức nén:** Q4_0 đọc prompt nhanh gấp 2,2 lần Q4_K_M; Q8_0 cũng nhanh hơn Q4_K_M dù tệp lớn hơn 1,7 lần. Có thể vì giải nén Q4_K_M tốn phép tính hơn trên CPU không có lệnh dot product; đây là giả thuyết, cần kiểm chứng. Khi sinh token, tốc độ giảm theo dung lượng tệp, phù hợp với giới hạn băng thông bộ nhớ.
+- **Độ ổn định:** độ lệch chuẩn dưới 4% giá trị trung bình ở mọi cấu hình; lần đo chính thức vẫn lặp 10 lần và thêm lượt khởi động.
 
 ## Cách đánh giá kết quả
 
@@ -100,7 +98,7 @@ Mỗi câu hỏi nghiên cứu có chỉ số và mốc so sánh riêng.
 | Câu hỏi | Chỉ số | Cách đo | Mốc so sánh |
 | --- | --- | --- | --- |
 | RQ1, chất lượng | Điểm Vi-MQA và Vi-SQuAD | Chạy tập con của VMLU cho từng tệp GGUF bằng llama.cpp trên máy tính, cùng prompt và cách chấm như bài 12. Chạy lại khoảng 50 câu trên điện thoại để kiểm tra kết quả trùng nhau. | Bản FP16 của cùng mô hình; điểm công bố trong bài 12 |
-| RQ2, hiệu năng | Thời gian ra token đầu, token/giây, RAM đỉnh, J/token | App benchmark, máy chạy pin; lặp lại một phần khi cắm sạc | Giữa các cấu hình; số công bố trên máy cao cấp (bài 1, 2, 8) |
+| RQ2, hiệu năng | Thời gian ra token đầu, token/giây, RAM đỉnh, J/token | App benchmark ở tiền cảnh, màn hình bật, máy chạy pin; lặp lại một phần khi cắm sạc | Giữa các cấu hình; số công bố trên máy cao cấp (bài 1, 2, 8) |
 | RQ3, nhiệt | Mức giảm token/giây và số lượt trước khi giảm | Chạy liên tục không nghỉ, ghi nhiệt và xung CPU | Lượt đầu tiên khi máy nguội; kết quả bài 2 và 6 |
 
 Kết quả được trình bày bằng biểu đồ đánh đổi giữa chất lượng, tốc độ và năng lượng, rồi rút ra khuyến nghị chọn cấu hình. Một cấu hình được coi là dùng được cho trợ lý tương tác khi tốc độ sinh token đạt ngưỡng đọc theo được; ngưỡng cụ thể sẽ lấy từ tài liệu và cần giảng viên góp ý.
@@ -112,7 +110,7 @@ Code app benchmark bắt đầu sau khi giảng viên góp ý đề cương, đ�
 | Thời gian | Việc | Kết quả cần có |
 | --- | --- | --- |
 | 12/2026 | Hoàn thiện tổng quan tài liệu, đo thử khả thi, gửi đề cương | Đề cương gửi giảng viên trước 31/12/2026 (đo thử đã xong) |
-| 1/2027 | Viết app benchmark: nạp mô hình, đo tốc độ và RAM, ghi pin và nhiệt, chạy hàng loạt, xuất CSV | App chạy được một cấu hình trọn vẹn trên A51 |
+| 1/2027 | Viết app benchmark từ app mẫu llama.android (đã chạy được trên A51): nạp mô hình, đo tốc độ và RAM, ghi pin và nhiệt, chạy hàng loạt, xuất CSV | App chạy được một cấu hình trọn vẹn trên A51 |
 | 2/2027 | Đo chất lượng tiếng Việt (VMLU) trên máy tính cho mọi tệp GGUF | Điểm Vi-MQA, Vi-SQuAD của từng cấu hình (RQ1) |
 | 2–3/2027 | Đo đầy đủ trên điện thoại: hiệu năng, năng lượng, chạy liên tục | Bộ số liệu RQ2, RQ3 |
 | 4/2027 | Phân tích, vẽ biểu đồ, viết khoá luận | Bản thảo khoá luận |
@@ -123,7 +121,7 @@ Code app benchmark bắt đầu sau khi giảng viên góp ý đề cương, đ�
 Đóng góp dự kiến:
 
 - App benchmark mã nguồn mở, đo được tốc độ, RAM, năng lượng và nhiệt trên máy Android không root.
-- Bộ số liệu đo trên máy cấu hình thấp (CPU không có lệnh dot product) với tác vụ tiếng Việt, có ghi trạng thái sạc.
+- Bộ số liệu đo trên máy cấu hình thấp (CPU không có lệnh dot product) với tác vụ tiếng Việt, có ghi trạng thái sạc và đo trong app ở tiền cảnh.
 - Khuyến nghị chọn mô hình và mức nén cho loại máy này.
 
 Cần giảng viên góp ý:

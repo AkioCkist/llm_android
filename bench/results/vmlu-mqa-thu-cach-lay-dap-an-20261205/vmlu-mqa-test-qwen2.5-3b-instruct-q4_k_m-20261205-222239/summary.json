@@ -1,0 +1,30 @@
+{
+  "model": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "data": "test.jsonl",
+  "n": 100,
+  "complete": true,
+  "unparsed": 18,
+  "pred_distribution": {
+    "A": 25,
+    "null": 18,
+    "B": 10,
+    "D": 24,
+    "C": 21,
+    "E": 2
+  },
+  "correct": null,
+  "accuracy": null,
+  "submission": "submission.csv",
+  "prompt_version": "vmlu-acl2025-bang10-0shot-nocot-v1",
+  "chat_template": true,
+  "temperature": 0,
+  "max_tokens": 16,
+  "seed": 2026,
+  "threads": 8,
+  "parallel": 1,
+  "ngl": 0,
+  "server": "C:\\Users\\doubl\\dev\\llama-bin\\b13004-cpu-x64\\llama-server.exe",
+  "server_build": "b13004-a105b1924",
+  "wall_seconds_last_session": 206.2,
+  "run_dir": "vmlu-mqa-test-qwen2.5-3b-instruct-q4_k_m-20261205-222239"
+}
