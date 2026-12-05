@@ -1,5 +1,0 @@
-global mobile_data 0
-system screen_off_timeout 30000
-system screen_brightness_mode 1
-system screen_brightness 60
-global stay_on_while_plugged_in 0

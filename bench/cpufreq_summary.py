@@ -34,7 +34,8 @@ def main(dirs):
         c0 = [int(r[1]) for r in rows]; m0 = [int(r[2]) for r in rows]
         c4 = [int(r[3]) for r in rows]; m4 = [int(r[4]) for r in rows]
         n = len(rows)
-        print(f"  mẫu xung: {n} (khoảng {n / 2:.0f} giây)")
+        dur = float(rows[-1][0]) - float(rows[0][0])
+        print(f"  mẫu xung: {n} trong {dur:.0f} giây (gồm cả thời gian nghỉ giữa các test)")
         print(f"  A53 (cpu0-3): xung TB {sum(c0) / n / 1e6:.3f} GHz, trần thấp nhất {min(m0) / 1e6:.3f} GHz, trần TB {sum(m0) / n / 1e6:.3f} GHz")
         print(f"  A73 (cpu4-7): xung TB {sum(c4) / n / 1e6:.3f} GHz, trần thấp nhất {min(m4) / 1e6:.3f} GHz, trần TB {sum(m4) / n / 1e6:.3f} GHz")
         for p in ("0", "4"):

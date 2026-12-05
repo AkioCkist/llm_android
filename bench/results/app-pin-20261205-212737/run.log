@@ -1,0 +1,42 @@
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 4027712 kB
+pin: 75%  nhiet_pin: 320 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=47.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=39.7, mType=3, mName=SKIN, mStatus=1}
+-- Sau khi chuẩn bị
+MemAvailable: 3895440 kB
+pin: 75%  nhiet_pin: 320 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=43.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.3, mType=3, mName=SKIN, mStatus=1}
+Máy đã nguội: Thermal Status 0, chip 36.3 °C (sau 60s).
+MemAvailable: 3938432 kB
+pin: 75%  nhiet_pin: 318 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=36.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.2, mType=3, mName=SKIN, mStatus=0}
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 352
+WaitTime: 358
+Complete
+    topResumedActivity=ActivityRecord{1066f5b u0 com.example.llama.aichat/com.example.llama.MainActivity} t29}
+MemAvailable: 3573552 kB
+pin: 75%  nhiet_pin: 320 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=46.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.5, mType=3, mName=SKIN, mStatus=1}
+12-05 21:29:35.071 18050 18083 I ThesisBench: RESULT model=qwen2.5-0.5b-instruct-q4_k_m.gguf pp=128 tg=64 nr=5 seconds=39.8
+12-05 21:29:35.071 18050 18083 I ThesisBench: | model | size | params | backend | test | t/s |
+12-05 21:29:35.071 18050 18083 I ThesisBench: | --- | --- | --- | --- | --- | --- |
+12-05 21:29:35.071 18050 18083 I ThesisBench: | qwen2 1B Q4_K - Medium | 0.452GiB | 0.63B | CPU | pp 128 | 30.2 ± 1.18 |
+12-05 21:29:35.071 18050 18083 I ThesisBench: | qwen2 1B Q4_K - Medium | 0.452GiB | 0.63B | CPU | tg 64 | 17.3 ± 0.354 |
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0

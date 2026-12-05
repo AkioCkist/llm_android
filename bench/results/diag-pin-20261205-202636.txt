@@ -1,0 +1,40 @@
+==  AC powered: false  USB powered: false 
+llama-bench pid=8350 Cpus_allowed_list:	0-7 cpuset=/
+mau online=0-7 cpu0=1742000 cpu4=2080000
+mau online=0-7 cpu0=1742000 cpu4=2080000
+mau online=0-7 cpu0=1742000 cpu4=1976000
+mau online=0-7 cpu0=598000 cpu4=1976000
+mau online=0-7 cpu0=598000 cpu4=1976000
+mau online=0-7 cpu0=1456000 cpu4=936000
+mau online=0-7 cpu0=403000 cpu4=2080000
+mau online=0-7 cpu0=806000 cpu4=936000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=702000 cpu4=936000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=403000 cpu4=2080000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=910000 cpu4=936000
+mau online=0-7 cpu0=910000 cpu4=936000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=806000 cpu4=936000
+mau online=0-7 cpu0=598000 cpu4=936000
+mau online=0-7 cpu0=1053000 cpu4=1456000
+mau online=0-7 cpu0=702000 cpu4=936000
+mau online=0-7 cpu0=806000 cpu4=936000
+cpu0 ban=6s
+cpu1 ban=5s
+cpu2 ban=5s
+cpu3 ban=5s
+cpu4 ban=16s
+cpu5 ban=15s
+cpu6 ban=17s
+cpu7 ban=15s
+"4","1476375889","5.954406"

@@ -19,14 +19,17 @@ bash "$HERE/device.sh" prepare | tee "$OUT/run.log"
 bash "$HERE/device.sh" wait_cool 1200 40 | tail -1 | tee -a "$OUT/run.log" || true
 bash "$HERE/device.sh" status | tee -a "$OUT/run.log"
 
+# Bộ ghi xung dừng bằng tệp cờ "stop" thay vì kill (kill làm dừng luôn shell chính ở lần chạy đầu).
+# Dùng read và \$EPOCHREALTIME (lệnh có sẵn của shell) để không phải tạo tiến trình mới mỗi mẫu.
 adb shell "
-cat $P/policy0/stats/time_in_state > $D/tis0_before.txt; cat $P/policy4/stats/time_in_state > $D/tis4_before.txt
-( while true; do echo \"\$(date +%s.%N) \$(cat $P/policy0/scaling_cur_freq) \$(cat $P/policy0/scaling_max_freq) \$(cat $P/policy4/scaling_cur_freq) \$(cat $P/policy4/scaling_max_freq)\"; sleep 0.5; done > $D/freq.txt ) &
-SP=\$!
-cd $D && LD_LIBRARY_PATH=bin ./bin/llama-bench -m models/$MODEL -t 4,8 -p 128 -n 64 -r 3 --delay 10 -o csv > $D/bench.csv 2> $D/bench.err
-kill \$SP
-cat $P/policy0/stats/time_in_state > $D/tis0_after.txt; cat $P/policy4/stats/time_in_state > $D/tis4_after.txt
-" </dev/null
+cd $D; rm -f stop freq.txt bench.csv bench.err tis*.txt
+cat $P/policy0/stats/time_in_state > tis0_before.txt; cat $P/policy4/stats/time_in_state > tis4_before.txt
+( while [ ! -f stop ]; do read c0 < $P/policy0/scaling_cur_freq; read m0 < $P/policy0/scaling_max_freq; read c4 < $P/policy4/scaling_cur_freq; read m4 < $P/policy4/scaling_max_freq; echo \"\$EPOCHREALTIME \$c0 \$m0 \$c4 \$m4\"; sleep 0.5; done > freq.txt ) &
+LD_LIBRARY_PATH=bin ./bin/llama-bench -m models/$MODEL -t 4,8 -p 128 -n 64 -r 3 --delay 10 -o csv > bench.csv 2> bench.err
+touch stop; sleep 1
+cat $P/policy0/stats/time_in_state > tis0_after.txt; cat $P/policy4/stats/time_in_state > tis4_after.txt
+true
+" </dev/null || echo "CẢNH BÁO: adb shell trả mã lỗi, vẫn kéo tệp về." | tee -a "$OUT/run.log"
 
 for f in freq.txt bench.csv bench.err tis0_before.txt tis4_before.txt tis0_after.txt tis4_after.txt; do
   MSYS_NO_PATHCONV=1 adb pull "$D/$f" "$OUT/$f" >/dev/null

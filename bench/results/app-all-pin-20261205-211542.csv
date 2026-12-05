@@ -1,0 +1,11 @@
+thu_tu,mo_hinh,test,tps,std,thu_muc
+1,qwen2.5-3b-instruct-q4_k_m.gguf,pp128,4.97,0.113,bench/results/app-pin-20261205-211542
+1,qwen2.5-3b-instruct-q4_k_m.gguf,tg64,3.48,0.0303,bench/results/app-pin-20261205-211542
+2,qwen2.5-1.5b-instruct-q4_k_m.gguf,pp128,10.5,0.313,bench/results/app-pin-20261205-211954
+2,qwen2.5-1.5b-instruct-q4_k_m.gguf,tg64,6.71,0.0708,bench/results/app-pin-20261205-211954
+3,qwen2.5-1.5b-instruct-q4_0.gguf,pp128,23.1,0.8,bench/results/app-pin-20261205-212248
+3,qwen2.5-1.5b-instruct-q4_0.gguf,tg64,7.88,0.124,bench/results/app-pin-20261205-212248
+4,qwen2.5-1.5b-instruct-q8_0.gguf,pp128,17.3,0.28,bench/results/app-pin-20261205-212456
+4,qwen2.5-1.5b-instruct-q8_0.gguf,tg64,5.25,0.08,bench/results/app-pin-20261205-212456
+5,qwen2.5-0.5b-instruct-q4_k_m.gguf,pp128,30.2,1.18,bench/results/app-pin-20261205-212737
+5,qwen2.5-0.5b-instruct-q4_k_m.gguf,tg64,17.3,0.354,bench/results/app-pin-20261205-212737

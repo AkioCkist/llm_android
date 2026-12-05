@@ -1,0 +1,29 @@
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3764768 kB
+pin: 80%  nhiet_pin: 311 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.1, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3779624 kB
+pin: 80%  nhiet_pin: 312 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.3, mType=3, mName=SKIN, mStatus=0}
+Máy đã nguội: Thermal Status 0, chip 34.0 °C (sau 0s).
+MemAvailable: 3779392 kB
+pin: 80%  nhiet_pin: 312 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.3, mType=3, mName=SKIN, mStatus=0}
+MemAvailable: 3887588 kB
+pin: 81%  nhiet_pin: 321 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=47.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.6, mType=3, mName=SKIN, mStatus=1}
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
