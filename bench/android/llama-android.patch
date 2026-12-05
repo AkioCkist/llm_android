@@ -1,0 +1,94 @@
+diff --git a/examples/llama.android/app/build.gradle.kts b/examples/llama.android/app/build.gradle.kts
+index 2edfe98..5004e1a 100644
+--- a/examples/llama.android/app/build.gradle.kts
++++ b/examples/llama.android/app/build.gradle.kts
+@@ -32,6 +32,8 @@ android {
+             )
+         }
+         release {
++            // Thesis: sign with the debug key so the release (optimised) build installs over adb
++            signingConfig = signingConfigs.getByName("debug")
+             isMinifyEnabled = true
+             isShrinkResources = true
+             proguardFiles(
+diff --git a/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt b/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
+index 872ec2b..9776a50 100644
+--- a/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
++++ b/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
+@@ -20,6 +20,7 @@ import com.arm.aichat.gguf.GgufMetadataReader
+ import com.google.android.material.floatingactionbutton.FloatingActionButton
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.flow.onCompletion
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+@@ -64,6 +65,8 @@ class MainActivity : AppCompatActivity() {
+         // Arm AI Chat initialization
+         lifecycleScope.launch(Dispatchers.Default) {
+             engine = AiChat.getInferenceEngine(applicationContext)
++            // Thesis benchmark: started from adb with --es bench_model <file in external files dir>
++            intent.getStringExtra("bench_model")?.let { autoBench(it) }
+         }
+ 
+         // Upon CTA button tapped
+@@ -222,6 +225,29 @@ class MainActivity : AppCompatActivity() {
+             }
+         }
+ 
++    /**
++     * Thesis benchmark mode: load a GGUF pushed by adb into the app's external files dir,
++     * run the built-in bench while the app stays in the foreground, and log the result.
++     *   adb shell am start -n com.example.llama.aichat/com.example.llama.MainActivity \
++     *     --es bench_model <file.gguf> --ei pp 128 --ei tg 64 --ei nr 3
++     */
++    private suspend fun autoBench(name: String) {
++        val file = File(getExternalFilesDir(null), name)
++        Log.i(BENCH_TAG, "START model=$name exists=${file.exists()}")
++        withContext(Dispatchers.Main) { ggufTv.text = "Benchmark: $name" }
++        engine.state.first { it is InferenceEngine.State.Initialized }
++        engine.loadModel(file.path)
++        val pp = intent.getIntExtra("pp", 128)
++        val tg = intent.getIntExtra("tg", 64)
++        val nr = intent.getIntExtra("nr", 3)
++        val t0 = System.nanoTime()
++        val result = engine.bench(pp = pp, tg = tg, pl = 1, nr = nr)
++        val secs = (System.nanoTime() - t0) / 1e9
++        Log.i(BENCH_TAG, "RESULT model=$name pp=$pp tg=$tg nr=$nr seconds=%.1f\n$result".format(secs))
++        withContext(Dispatchers.Main) { ggufTv.text = "Benchmark xong: $name\n$result" }
++        Log.i(BENCH_TAG, "DONE model=$name")
++    }
++
+     /**
+      * Create the `models` directory if not exist.
+      */
+@@ -243,6 +269,7 @@ class MainActivity : AppCompatActivity() {
+ 
+     companion object {
+         private val TAG = MainActivity::class.java.simpleName
++        private const val BENCH_TAG = "ThesisBench"
+ 
+         private const val DIRECTORY_MODELS = "models"
+         private const val FILE_EXTENSION_GGUF = ".gguf"
+diff --git a/examples/llama.android/lib/build.gradle.kts b/examples/llama.android/lib/build.gradle.kts
+index ae95f41..5880913 100644
+--- a/examples/llama.android/lib/build.gradle.kts
++++ b/examples/llama.android/lib/build.gradle.kts
+@@ -7,7 +7,7 @@ android {
+     namespace = "com.arm.aichat"
+     compileSdk = 36
+ 
+-    ndkVersion = "29.0.13113456"
++    ndkVersion = "29.0.14206865" // Thesis: NDK r29 already installed (upstream pins 29.0.13113456)
+ 
+     defaultConfig {
+         minSdk = 33
+@@ -16,7 +16,7 @@ android {
+         consumerProguardFiles("consumer-rules.pro")
+ 
+         ndk {
+-             abiFilters += listOf("arm64-v8a", "x86_64")
++             abiFilters += listOf("arm64-v8a") // Thesis: only the A51's ABI (upstream also builds x86_64)
+         }
+         externalNativeBuild {
+             cmake {

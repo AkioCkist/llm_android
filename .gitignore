@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Bản lưu cài đặt tạm của bench/device.sh (tự xoá sau khi khôi phục)
+bench/results/device-settings-saved.txt
+
+# Mô hình và dữ liệu không đưa vào kho
+*.gguf
+*.zip
+
+# Tệp tạm của Office khi đang mở docx
+~$*
