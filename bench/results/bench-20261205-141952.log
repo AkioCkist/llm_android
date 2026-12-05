@@ -1,0 +1,91 @@
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3914876 kB
+pin: 92%  nhiet_pin: 339 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=37.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.1, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3951848 kB
+pin: 92%  nhiet_pin: 339 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=37.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.1, mType=3, mName=SKIN, mStatus=0}
+== Bắt đầu 20261205-141952, thiết bị 192.168.2.61:5555
+TP1A.220624.014.A515FXXU8HWI1
+Thứ tự mô hình (ngẫu nhiên):
+     1	qwen2.5-3b-instruct-q4_k_m.gguf
+     2	qwen2.5-0.5b-instruct-q4_k_m.gguf
+     3	qwen2.5-1.5b-instruct-q8_0.gguf
+     4	qwen2.5-1.5b-instruct-q4_k_m.gguf
+     5	qwen2.5-1.5b-instruct-q4_0.gguf
+pin=92% nhiet_pin=339 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=37.6, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3951596 kB
+== qwen2.5-3b-instruct-q4_k_m.gguf
+Máy đã nguội: Thermal Status 0, chip 37.6 °C (sau 0s).
+-- trước:
+pin=92% nhiet_pin=339 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=37.6, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3951240 kB
+-- sau (1660s):
+pin=88% nhiet_pin=313 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=37.4, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4020928 kB
+== qwen2.5-0.5b-instruct-q4_k_m.gguf
+Máy đã nguội: Thermal Status 0, chip 37.4 °C (sau 0s).
+-- trước:
+pin=88% nhiet_pin=313 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=36.9, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4021256 kB
+-- sau (500s):
+pin=87% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=36.2, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4052252 kB
+== qwen2.5-1.5b-instruct-q8_0.gguf
+Máy đã nguội: Thermal Status 0, chip 36.2 °C (sau 0s).
+-- trước:
+pin=87% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=36.2, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4051864 kB
+-- sau (902s):
+pin=84% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=38.7, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4189288 kB
+== qwen2.5-1.5b-instruct-q4_k_m.gguf
+Máy đã nguội: Thermal Status 0, chip 38.7 °C (sau 0s).
+-- trước:
+pin=84% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=38.7, mType=0, mName=AP, mStatus=0}
+MemAvailable:    4189108 kB
+-- sau (869s):
+pin=82% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=37.8, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3999396 kB
+== qwen2.5-1.5b-instruct-q4_0.gguf
+Máy đã nguội: Thermal Status 0, chip 37.8 °C (sau 0s).
+-- trước:
+pin=82% nhiet_pin=311 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=37.8, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3999408 kB
+-- sau (689s):
+pin=80% nhiet_pin=308 usb= false ac= false
+Thermal Status: 0
+	Temperature{mValue=38.9, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3993444 kB
+== Xong. Kết quả: bench/results/bench-20261205-141952.csv
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
