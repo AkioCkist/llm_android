@@ -1,0 +1,30 @@
+== Bắt đầu 20261205-135732
+TP1A.220624.014.A515FXXU8HWI1
+pin=80% nhiet_pin=348 usb= true
+Thermal Status: 0
+	Temperature{mValue=37.4, mType=0, mName=AP, mStatus=0}
+== qwen2.5-0.5b-instruct-q4_k_m.gguf
+pin=80% nhiet_pin=348 usb= true
+Thermal Status: 0
+	Temperature{mValue=37.4, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3395732 kB
+pin=82% nhiet_pin=347 usb= true
+Thermal Status: 1
+	Temperature{mValue=46.5, mType=0, mName=AP, mStatus=0}
+== qwen2.5-1.5b-instruct-q4_k_m.gguf
+pin=82% nhiet_pin=347 usb= true
+Thermal Status: 1
+	Temperature{mValue=46.5, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3419176 kB
+pin=85% nhiet_pin=359 usb= true
+Thermal Status: 2
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+== qwen2.5-1.5b-instruct-q8_0.gguf
+pin=85% nhiet_pin=359 usb= true
+Thermal Status: 2
+	Temperature{mValue=50.6, mType=0, mName=AP, mStatus=0}
+MemAvailable:    3599028 kB
+pin=88% nhiet_pin=367 usb= true
+Thermal Status: 3
+	Temperature{mValue=50.7, mType=0, mName=AP, mStatus=0}
+== Xong. Kết quả: bench/results/bench-20261205-135732.csv

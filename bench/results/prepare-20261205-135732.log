@@ -1,0 +1,13 @@
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3098352 kB
+pin: 80%  nhiet_pin: 348 (x0.1 C)  sac_usb: true
+Thermal Status: 0
+	Temperature{mValue=35.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.7, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3396008 kB
+pin: 80%  nhiet_pin: 348 (x0.1 C)  sac_usb: true
+Thermal Status: 0
+	Temperature{mValue=37.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.7, mType=3, mName=SKIN, mStatus=0}
