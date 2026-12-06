@@ -2,7 +2,7 @@
 
 05/12/2026, cập nhật 06/12/2026 · Trần Ngọc Quân
 
-Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B Q4_0 sinh khoảng 8 token/giây khi chạy trong app, máy dùng pin. Đo chất lượng sơ bộ trên máy tính cho 13 tệp GGUF của Qwen2.5 cho thấy nén từ 5 bit trở lên không làm giảm điểm tiếng Việt, 4 bit giảm nhẹ ở bài đọc hiểu, 2 bit thì không dùng được.
+Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B Q4_0 sinh khoảng 8 token/giây khi chạy trong app, máy dùng pin. Đo chất lượng sơ bộ trên máy tính cho 13 tệp GGUF của Qwen2.5 cho thấy nén từ 5 bit trở lên không làm giảm điểm tiếng Việt, 4 bit giảm nhẹ ở bài đọc hiểu, 2 bit thì không dùng được. Theo ngưỡng dùng được đề xuất (sinh ít nhất 5,6 token/giây, chờ chữ đầu không quá 10 giây), 1,5B Q4_0 là cấu hình 1,5B duy nhất đủ nhanh, đổi lại mất khoảng 3 điểm đọc hiểu.
 
 ## Thông tin chung
 
@@ -59,7 +59,7 @@ Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: khi m
 | Thiết bị | Samsung Galaxy A51 (SM-A515F), Android 13, Exynos 9611, 6 GB RAM, pin còn 86% | Đại diện máy cấu hình thấp: CPU ARMv8.0, không có lệnh dot product |
 | Công cụ chạy | llama.cpp, gọi từ app benchmark Android viết bằng Kotlin, dựng trên app mẫu llama.android (đã build và chạy được trên A51) | Chạy được trên CPU ARMv8.0, không cần root, đọc tệp GGUF, được dùng trong bài 1, 2, 3, 4, 5, 9 |
 | Mô hình | Qwen2.5-Instruct 0,5B, 1,5B, 3B (đã đo chất lượng); Llama-3.2 1B, 3B và PhoGPT-4B chưa đo, cần giảng viên góp ý có giữ không | Qwen2.5 đã có điểm VMLU của bản không nén (bài 12) để đối chiếu; tệp GGUF lấy từ repo chính thức của Qwen, khớp SHA256 |
-| Mức nén | Đo chất lượng: 1,5B đủ dải FP16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, Q3_K_M, Q2_K; 0,5B FP16 và Q4_K_M; 3B FP16, Q4_K_M, Q4_0. Đo trên điện thoại: đề xuất Q4_0, Q4_K_M, Q5_K_M, có thể thêm Q3_K_M; bỏ Q2_K | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử; Q5_K_M là mức thấp nhất không giảm chất lượng ở cả hai bộ đo; Q2_K giảm chất lượng quá mạnh |
+| Mức nén | Đo chất lượng: 1,5B đủ dải FP16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, Q3_K_M, Q2_K; 0,5B FP16 và Q4_K_M; 3B FP16, Q4_K_M, Q4_0. Đo trên điện thoại (đề xuất): RQ2 cho 0,5B Q4_K_M; 1,5B Q4_0, Q4_K_M, Q5_K_M, Q8_0; 3B Q4_0. RQ3 cho 1,5B Q4_0, Q8_0 và 3B Q4_0. Bỏ Q2_K, Q3_K_M, Q6_K và FP16 | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử; Q5_K_M là mức thấp nhất không giảm chất lượng ở cả hai bộ đo; Q8_0 giữ chất lượng như FP16 và cùng dung lượng với 3B Q4_0 nên dùng để so mô hình lớn nén mạnh với mô hình nhỏ nén nhẹ; Q2_K và Q3_K_M giảm chất lượng; Q6_K nằm giữa Q5_K_M và Q8_0; bản FP16 1,5B (3,56 GB) lớn hơn khoảng 3 GB RAM trống |
 | Đo chất lượng | llama-server của llama.cpp b13004 (cùng commit với bản trên điện thoại) trên máy tính: Vi-MQA chạy CPU, đọc hiểu VIMQA chạy GPU; nhiệt độ 0, chạy tuần tự từng câu. Chạy lại 50 câu Vi-MQA ngay trên A51 để kiểm tra | Chạy hơn 1.000 câu cho mỗi tệp trên điện thoại mất quá lâu; kiểm tra cho thấy câu trả lời trên A51 trùng máy tính ở 94,8% số câu |
 | Năng lượng | BatteryManager, lấy mẫu dòng điện và điện áp mỗi 100 ms, trừ công suất nền lúc máy rảnh | Không cần root, theo quy trình bài 1 |
 | Nhiệt và xung CPU | Thermal API của Android, đọc xung CPU từ hệ thống | Đo thử cho thấy xung CPU quyết định tốc độ trên máy này |
@@ -68,9 +68,9 @@ Quy trình đo mỗi cấu hình:
 
 1. Dừng app nền, cố định độ sáng màn hình, điều khiển qua adb Wi-Fi để máy không được sạc; app benchmark chạy ở tiền cảnh, màn hình bật.
 2. Chờ máy nguội về trạng thái nhiệt 0 và chip dưới 40 °C.
-3. Chạy một lượt khởi động (bỏ qua), sau đó lặp 10 lần; ghi tốc độ, RAM, năng lượng, nhiệt, xung CPU.
+3. Chạy một lượt khởi động (bỏ qua), sau đó lặp 10 lần với prompt 128 và 512 token; ghi tốc độ, RAM, năng lượng, nhiệt, xung CPU.
 4. Xáo thứ tự các cấu hình giữa các lần chạy để nhiệt và mức pin không thiên về một cấu hình.
-5. Chạy thêm chế độ liên tục (không nghỉ) để đo ảnh hưởng của nhiệt (RQ3).
+5. Chạy thêm chế độ liên tục (không nghỉ) với 1,5B Q4_0, 1,5B Q8_0 và 3B Q4_0 để đo ảnh hưởng của nhiệt (RQ3).
 
 Đo thử cho thấy khi máy chạy pin, tiến trình chạy nền chỉ đạt khoảng một nửa tốc độ của app ở tiền cảnh. Vì vậy số liệu chính đo trong app ở tiền cảnh, màn hình bật, máy chạy pin, đúng điều kiện người dùng thật; mọi lần đo đều ghi trạng thái sạc.
 
@@ -153,10 +153,16 @@ Mỗi câu hỏi nghiên cứu có chỉ số và mốc so sánh riêng.
 | Câu hỏi | Chỉ số | Cách đo | Mốc so sánh |
 | --- | --- | --- | --- |
 | RQ1, chất lượng | Độ chính xác Vi-MQA; F1 câu cụm từ của VIMQA (câu có/không báo AUC) | Chạy từng tệp GGUF bằng llama.cpp trên máy tính, prompt Vi-MQA như bài 12; so từng câu với FP16 cùng cỡ bằng bootstrap ghép cặp và kiểm định McNemar, hiệu chỉnh Holm khi so nhiều mức nén. Chạy lại 50 câu trên điện thoại để kiểm tra kết quả trùng nhau (đã làm) | Bản FP16 của cùng mô hình; điểm Vi-MQA công bố trong bài 12 |
-| RQ2, hiệu năng | Thời gian ra token đầu, token/giây, RAM đỉnh, J/token | App benchmark ở tiền cảnh, màn hình bật, máy chạy pin; lặp lại một phần khi cắm sạc | Giữa các cấu hình; số công bố trên máy cao cấp (bài 1, 2, 8) |
+| RQ2, hiệu năng | Thời gian ra token đầu, token/giây, RAM đỉnh, J/token | App benchmark ở tiền cảnh, màn hình bật, máy chạy pin, prompt 128 và 512 token; lặp lại một phần khi cắm sạc | Ngưỡng dùng được (tốc độ đọc, bài 18; giới hạn chờ 10 giây, bài 19); giữa các cấu hình; số công bố trên máy cao cấp (bài 1, 2, 8) |
 | RQ3, nhiệt | Mức giảm token/giây và số lượt trước khi giảm | Chạy liên tục không nghỉ, ghi nhiệt và xung CPU | Lượt đầu tiên khi máy nguội; kết quả bài 2 và 6 |
 
-Kết quả được trình bày bằng biểu đồ đánh đổi giữa chất lượng, tốc độ và năng lượng, rồi rút ra khuyến nghị chọn cấu hình. Một cấu hình được coi là dùng được cho trợ lý tương tác khi tốc độ sinh token đạt ngưỡng đọc theo được; ngưỡng cụ thể sẽ lấy từ tài liệu và cần giảng viên góp ý.
+Kết quả được trình bày bằng biểu đồ đánh đổi giữa chất lượng, tốc độ và năng lượng, rồi rút ra khuyến nghị chọn cấu hình. Ngưỡng đề xuất để coi một cấu hình là dùng được cho trợ lý tương tác (cần giảng viên góp ý):
+
+- **Tốc độ sinh token ít nhất 5,6 token/giây,** để chữ hiện ra không chậm hơn tốc độ đọc. Người lớn đọc thầm trung bình 238 từ/phút với văn bản phi hư cấu (bài 18). Tokenizer của Qwen2.5 cần 1,40–1,45 token cho một tiếng Việt (đếm trên 36.350 tiếng Wikipedia của VIMQA và 19.785 tiếng của đề Vi-MQA), nên 238 tiếng/phút tương ứng khoảng 5,6 token/giây. Ngưỡng này giả định đọc một tiếng Việt nhanh ngang một từ tiếng Anh.
+- **Chờ chữ đầu không quá 10 giây với prompt 128 token:** 10 giây là giới hạn người dùng còn giữ được chú ý khi chờ máy phản hồi (bài 19); bài 1 cũng coi mô hình mất hơn 10 giây mỗi câu hỏi là chậm.
+- **Chất lượng không kém FP16 cùng cỡ quá 3 điểm** ở cả Vi-MQA và F1 câu cụm từ của VIMQA, xét theo khoảng tin cậy 95%.
+
+Một cấu hình dùng được khi đạt cả hai ngưỡng tốc độ; trong các cấu hình dùng được, chọn cấu hình giữ chất lượng tốt nhất. Áp vào số đo thử: 0,5B Q4_K_M và 1,5B Q4_0 đạt; 1,5B Q8_0 sát ngưỡng (5,3 token/giây, chờ 7,4 giây); 1,5B Q4_K_M chờ 12,2 giây; 3B Q4_K_M không đạt. Khuyến nghị tạm: 1,5B Q4_0 làm cấu hình mặc định (trắc nghiệm ngang FP16, đọc hiểu kém 3,3 điểm F1); 1,5B Q8_0 nếu ưu tiên chất lượng, chờ số đo pin và RAM của RQ2.
 
 ## Kế hoạch thực hiện
 
@@ -185,10 +191,10 @@ Cần giảng viên góp ý:
 1. Phạm vi (một máy Galaxy A51, mô hình 0,5B–3B, tác vụ trắc nghiệm và đọc hiểu tiếng Việt) có phù hợp với một khoá luận không. Hiện chỉ đo Qwen2.5; có cần thêm Llama-3.2 1B, 3B hoặc PhoGPT-4B không.
 2. Có nên thêm một máy giá rẻ đời mới (có lệnh dot product) để so sánh không.
 3. Có cần so sánh thêm với gọi API cloud không; hiện chưa nằm trong câu hỏi nghiên cứu nào.
-4. Ngưỡng tốc độ nào thì coi là dùng được cho trợ lý tương tác.
+4. Ngưỡng dùng được cho trợ lý tương tác: đề xuất sinh ít nhất 5,6 token/giây và chờ chữ đầu không quá 10 giây với prompt 128 token (mục Cách đánh giá kết quả). Ngưỡng tốc độ giả định đọc một tiếng Việt nhanh ngang một từ tiếng Anh; cách đặt ngưỡng này có phù hợp không.
 5. Dùng VIMQA thay Vi-SQuAD cho phần đọc hiểu, với F1 câu cụm từ làm số chính, có được không.
 6. Với khoảng 1.000 câu mỗi bộ, chênh lệch dưới khoảng 2 điểm không phát hiện được. Nên viết "không phát hiện giảm" hay đặt trước một ngưỡng chấp nhận (ví dụ ±3 điểm) để kết luận hai bản tương đương.
-7. Mức nén đo trên điện thoại: đề xuất Q4_0, Q4_K_M, Q5_K_M, có thể thêm Q3_K_M.
+7. Mức nén đo trên điện thoại: đề xuất RQ2 cho 0,5B Q4_K_M; 1,5B Q4_0, Q4_K_M, Q5_K_M, Q8_0; 3B Q4_0, và RQ3 cho 1,5B Q4_0, Q8_0, 3B Q4_0; bỏ Q3_K_M vì giảm chất lượng mà khó nhanh hơn Q4_0.
 8. Dữ liệu VMLU: điều khoản chưa ghi rõ (mục Licenses trong README ghi "TBU"); hiện chỉ dùng để chấm điểm, không phân phối lại, có trích dẫn bài 12. Vi-MQA đang chấm trên dev + valid vì chưa nộp được tập test.
 9. Vi-MQA chạy trên CPU, VIMQA chạy trên GPU của máy tính cho nhanh; mỗi bộ chỉ so các mô hình chạy cùng phần cứng. Cách làm này có chấp nhận được không.
 
@@ -213,3 +219,5 @@ Tên bài ghi gọn theo bảng tổng hợp; sẽ đối chiếu lại tên đ�
 15. Li và cộng sự (2026). [Mobile AI Factory: Building Specialized Language Models for Your Mobile Device](https://arxiv.org/abs/2611.13509). arXiv, bản thảo.
 16. Song và cộng sự (2025). [A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources](https://arxiv.org/abs/2505.15030). arXiv, bản thảo.
 17. Le và cộng sự (2022). VIMQA: A Vietnamese Dataset for Advanced Reasoning and Explainable Multi-hop Question Answering. LREC 2022. Dữ liệu: [nguyenlab/vimqa](https://huggingface.co/datasets/nguyenlab/vimqa) trên Hugging Face, giấy phép CC BY-NC-SA 4.0.
+18. Brysbaert (2019). [How many words do we read per minute? A review and meta-analysis of reading rate](https://doi.org/10.1016/j.jml.2019.104047). Journal of Memory and Language, 109, 104047.
+19. Nielsen (1993). Usability Engineering, chương 5: giới hạn thời gian phản hồi 0,1, 1 và 10 giây, dựa trên Miller (1968). Tóm tắt: [Response Times: The 3 Important Limits](https://www.nngroup.com/alertbox/response-times.html).
