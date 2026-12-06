@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "data": "valid.jsonl",
+  "n": 50,
+  "complete": true,
+  "unparsed": 0,
+  "pred_distribution": {
+    "B": 12,
+    "C": 7,
+    "D": 14,
+    "A": 17
+  },
+  "correct": 14,
+  "accuracy": 28.0,
+  "by_category": {
+    "Humanities": {
+      "correct": 6,
+      "n": 16,
+      "accuracy": 37.5
+    },
+    "Other": {
+      "correct": 0,
+      "n": 7,
+      "accuracy": 0.0
+    },
+    "STEM": {
+      "correct": 6,
+      "n": 17,
+      "accuracy": 35.29
+    },
+    "Social Science": {
+      "correct": 2,
+      "n": 10,
+      "accuracy": 20.0
+    }
+  },
+  "prompt_version": "vmlu-acl2025-bang10-0shot-nocot-v1",
+  "chat_template": true,
+  "temperature": 0,
+  "answer_mode": "format",
+  "max_tokens": 16,
+  "seed": 2026,
+  "threads": 4,
+  "parallel": 1,
+  "ngl": 0,
+  "server": "http://127.0.0.1:8095",
+  "server_build": "b1-a105b19",
+  "device": "a51",
+  "wall_seconds_last_session": 196.7,
+  "run_dir": "vmlu-mqa-valid-format-a51-qwen2.5-0.5b-instruct-q4_k_m-20261206-180618"
+}

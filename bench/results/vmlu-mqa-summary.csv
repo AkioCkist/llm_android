@@ -14,3 +14,5 @@ time,model,data,n,correct,accuracy,unparsed,prompt_version,max_tokens,seed,run_d
 20261206-142650,qwen2.5-1.5b-instruct-q5_k_m.gguf,devvalid.jsonl,1047,498,47.56,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q5_k_m-20261206-142650,format
 20261206-143915,qwen2.5-1.5b-instruct-q6_k.gguf,devvalid.jsonl,1047,501,47.85,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q6_k-20261206-143915,format
 20261206-145233,qwen2.5-3b-instruct-q4_0.gguf,devvalid.jsonl,1047,579,55.3,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-3b-instruct-q4_0-20261206-145233,format
+20261206-165559,qwen2.5-1.5b-instruct-q4_0.gguf,valid.jsonl,50,23,46.0,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-valid-format-a51-qwen2.5-1.5b-instruct-q4_0-20261206-165559,format
+20261206-180618,qwen2.5-0.5b-instruct-q4_k_m.gguf,valid.jsonl,50,14,28.0,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-valid-format-a51-qwen2.5-0.5b-instruct-q4_k_m-20261206-180618,format

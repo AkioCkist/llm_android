@@ -11,6 +11,12 @@
 # Ví dụ (Git Bash, từ thư mục gốc dự án):
 #   bash bench/a51_vmlu_subset.sh
 #   bash bench/a51_vmlu_subset.sh qwen2.5-1.5b-instruct-q4_0
+#
+# Dừng giữa chừng / tắt máy tính rồi chạy tiếp: cứ Ctrl+C (hoặc tắt máy), sau đó chạy lại ĐÚNG lệnh cũ.
+#   - mô hình đã xong (summary.json complete=true) bị bỏ qua, không bật server trên điện thoại;
+#   - mô hình đang dở chạy tiếp từ câu chưa có (vmlu_mqa.py --resume auto ghi từng câu ngay khi xong,
+#     dòng ghi dở lúc tắt ngang được bỏ và hỏi lại);
+#   - server cũ còn sót trên điện thoại (máy tính tắt ngang nên không kịp tắt) bị dừng trước khi chạy.
 set -u
 export MSYS_NO_PATHCONV=1
 DATA=${DATA:-C:/Users/doubl/dev/data/vmlu/vi-mqa-v1.5/valid.jsonl}
@@ -23,14 +29,32 @@ if [ ${#MODELS[@]} -eq 0 ]; then
           qwen2.5-1.5b-instruct-q8_0 qwen2.5-3b-instruct-q4_k_m)
 fi
 
-stop_server() { adb shell "pkill -f $DIR/srv/llama-server" >/dev/null 2>&1; sleep 2; }
+# Trên máy tiến trình hiện tên "llama-server -m models/...", nên dò theo chuỗi đó; chờ tới khi tắt hẳn
+stop_server() {
+  adb shell "pkill -f 'llama-server -m models/'" >/dev/null 2>&1
+  for _ in $(seq 1 15); do
+    adb shell "pgrep -f 'llama-server -m models/'" >/dev/null 2>&1 || break
+    sleep 1
+  done
+}
 
+if ! adb get-state >/dev/null 2>&1; then echo "Không thấy điện thoại qua adb (cắm USB, bật gỡ lỗi USB)"; exit 1; fi
+# Ctrl+C: tắt server trên điện thoại rồi mới thoát
+trap 'echo; echo "Dừng; chạy lại cùng lệnh để làm tiếp"; stop_server; adb forward --remove tcp:$PORT >/dev/null 2>&1; exit 130' INT TERM
 adb forward tcp:$PORT tcp:$PORT >/dev/null
 for m in "${MODELS[@]}"; do
+  last=$(ls -d bench/results/vmlu-mqa-$(basename "$DATA" .jsonl)-format-a51-$m-2* 2>/dev/null | tail -1)
+  if [ -n "$last" ] && grep -q '"complete": true' "$last/summary.json" 2>/dev/null; then
+    echo "=== $m: đã xong ($(basename "$last")), bỏ qua"
+    continue
+  fi
   echo "=== $m  $(date +%H:%M:%S)"
   stop_server
-  adb shell "cd $DIR && LD_LIBRARY_PATH=srv nohup ./srv/llama-server -m models/$m.gguf --port $PORT \
-    --host 127.0.0.1 -c 4096 -t $THREADS -np 1 --temp 0 --seed 2026 --no-webui > srv/server-$m.log 2>&1 &"
+  # Nền là MỘT lệnh đơn có chuyển hướng (không ghép "cd && ..."): nếu ghép, shell con chạy nền vẫn giữ
+  # stdout của adb và adb shell treo tới khi server tắt. timeout để không bao giờ kẹt ở đây.
+  timeout 30 adb shell "cd $DIR || exit 1; LD_LIBRARY_PATH=srv nohup ./srv/llama-server -m models/$m.gguf \
+    --port $PORT --host 127.0.0.1 -c 4096 -t $THREADS -np 1 --temp 0 --seed 2026 --no-webui \
+    > srv/server-$m.log 2>&1 < /dev/null &"
   # chờ server nạp xong mô hình (tối đa 5 phút)
   ok=0
   for _ in $(seq 1 150); do
