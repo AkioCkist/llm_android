@@ -11,3 +11,6 @@ bench/results/device-settings-saved.txt
 
 # Tệp tạm của Office khi đang mở docx
 ~$*
+
+# Log debug của llama-server (vmlu_mqa.py); kết quả đã có trong answers.jsonl / summary.json
+llama-server.log

@@ -209,7 +209,7 @@ Mặc định: chat template của tệp GGUF, nhiệt độ 0, tối đa 16 tok
 | `diag-<nhãn>-<thời gian>.txt` | `cpu_diag.sh` | Thời gian bận từng nhân, nhân được phép chạy, xung trung bình |
 | `app-<nhãn>-<thời gian>/` | `app_bench.sh` | Log, logcat, vòng đời app, mẫu xung CPU |
 | `app-all-<nhãn>-<thời gian>.csv` | `app_bench_all.sh` | Bảng tổng hợp tốc độ của 5 mô hình |
-| `vmlu-mqa-<…>/` | `vmlu_mqa.py` | `answers.jsonl`, `summary.json`, `llama-server.log`, `submission.csv` (tập test) |
+| `vmlu-mqa-<…>/` | `vmlu_mqa.py` | `answers.jsonl`, `summary.json`, `submission.csv` (tập test); `llama-server.log` chỉ giữ trên máy (đã gitignore) |
 | `vmlu-mqa-summary.csv` | `vmlu_mqa.py` | Một dòng tổng hợp cho mỗi lượt chấm |
 
 Thời gian trong tên thư mục là giờ máy tính lúc bắt đầu chạy (`YYYYMMDD-HHMMSS`, giờ Việt Nam).
