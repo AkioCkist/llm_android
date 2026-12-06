@@ -7,7 +7,7 @@ Chỉ đọc các bảng kết quả đã có trong kho, không chạy mô hình
 - results/vimqa-yesno-probe-cuda-dung-*/summary.json      AUC câu có/không
 - results/app-all-pin-20261205-211542.csv                 tốc độ trong app trên Galaxy A51 (chạy pin)
 
-Hình (PNG 200 dpi để chèn Google Docs/Word, SVG để in), ghi vào results/figures/:
+Hình (PNG 200 dpi để chèn Google Docs/Word, SVG để in, web/*.png 112 dpi cho Google Sheets), ghi vào results/figures/:
   1 hinh1-chat-luong-theo-dung-luong   điểm theo dung lượng tệp: Vi-MQA và VIMQA F1 câu cụm từ
   2 hinh2-chenh-lech-so-voi-fp16       chênh lệch so với FP16 cùng cỡ, KTC 95% bootstrap ghép cặp
   3 hinh3-cau-co-khong                 câu có/không: độ nhạy lời dặn, độ lệch, AUC
@@ -79,12 +79,17 @@ def sort_key(r: dict) -> tuple:
     return float(r["size"][:-1]), QUANT_ORDER.index(r["quant"])
 
 
+WEB_DPI = 112  # bản cho Google Sheets: rộng ~1.250–1.350 px, hiện đúng 1:1 bằng =IMAGE(url; 4; cao; rộng)
+
+
 def save(fig, name: str) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "web").mkdir(parents=True, exist_ok=True)
     for ext in ("png", "svg"):
         fig.savefig(OUT / f"{name}.{ext}", facecolor="white")
+    # Sheets thu nhỏ ảnh lớn rất mờ, nên có thêm bản đúng cỡ hiển thị để không phải co giãn
+    fig.savefig(OUT / "web" / f"{name}.png", facecolor="white", dpi=WEB_DPI)
     plt.close(fig)
-    print(f"Đã ghi {OUT / name}.png/.svg")
+    print(f"Đã ghi {OUT / name}.png/.svg và web/{name}.png")
 
 
 def note(fig, text: str, y: float = -0.01) -> None:
