@@ -1,8 +1,8 @@
 # Đề cương khoá luận: Mô hình ngôn ngữ nhỏ tiếng Việt trên điện thoại Android cấu hình thấp
 
-05/12/2026 · Trần Ngọc Quân
+05/12/2026, cập nhật 06/12/2026 · Trần Ngọc Quân
 
-Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B Q4_0 sinh khoảng 8 token/giây khi chạy trong app, máy dùng pin.
+Đề tài đo xem mô hình ngôn ngữ nhỏ nào, ở mức nén nào, chạy được trợ lý tiếng Việt offline trên điện thoại Android cấu hình thấp mà vẫn giữ được chất lượng, đủ nhanh và không quá tốn pin. Đo thử trên Galaxy A51 cho thấy mô hình 1,5B Q4_0 sinh khoảng 8 token/giây khi chạy trong app, máy dùng pin. Đo chất lượng sơ bộ trên máy tính cho 13 tệp GGUF của Qwen2.5 cho thấy nén từ 5 bit trở lên không làm giảm điểm tiếng Việt, 4 bit giảm nhẹ ở bài đọc hiểu, 2 bit thì không dùng được.
 
 ## Thông tin chung
 
@@ -12,7 +12,7 @@
 | Sinh viên | Trần Ngọc Quân |
 | Giảng viên hướng dẫn | Đàm Minh Tùng, Trần Thế Vũ, Lê Đình Dũng |
 | Thời gian | 12/2026 – 5/2027 |
-| Tài liệu kèm theo | Bảng tổng hợp tài liệu (Google Sheets): 13 bài đã đọc, tóm tắt hướng, khoảng trống, thông số máy, kết quả đo thử, nhật ký làm việc |
+| Tài liệu kèm theo | Bảng tổng hợp tài liệu (Google Sheets): 13 bài đã đọc, tóm tắt hướng, khoảng trống, thông số máy, kết quả đo thử, kết quả chất lượng, nhật ký làm việc. Kho mã nguồn (git): script đo, kết quả từng câu, mã băm SHA256 của mô hình và công cụ |
 
 ## Tổng quan tài liệu
 
@@ -44,11 +44,11 @@ Kết quả tìm trên web ngày 05/12/2026; tìm không thấy chưa chứng mi
 
 Mục tiêu: đo và so sánh sự đánh đổi giữa chất lượng tiếng Việt, tốc độ, bộ nhớ, năng lượng và nhiệt của một số mô hình nhỏ (0,5B–3B) ở các mức nén trên một điện thoại Android cấu hình thấp, rồi đưa ra khuyến nghị chọn mô hình và mức nén.
 
-1. **RQ1, chất lượng:** nén Q8, Q4 và Q3 làm điểm tiếng Việt (Vi-MQA, Vi-SQuAD) giảm bao nhiêu so với bản không nén (FP16) của cùng mô hình? Với cùng dung lượng RAM, mô hình lớn nén mạnh (ví dụ 3B Q3) có hơn mô hình nhỏ nén nhẹ (ví dụ 1,5B Q8) không?
+1. **RQ1, chất lượng:** nén từ 8 bit xuống 2 bit làm điểm tiếng Việt (trắc nghiệm kiến thức Vi-MQA, đọc hiểu) giảm bao nhiêu so với bản không nén (FP16) của cùng mô hình, và bắt đầu giảm từ mức nào? Với cùng dung lượng RAM, mô hình lớn nén mạnh (ví dụ 3B Q4) có hơn mô hình nhỏ nén nhẹ (ví dụ 1,5B Q8) không?
 2. **RQ2, hiệu năng:** trên máy cấu hình thấp, mỗi cấu hình đạt thời gian ra token đầu, token/giây, RAM và năng lượng (J/token) bao nhiêu? Cấu hình nào đủ nhanh để dùng tương tác? Kết quả thay đổi thế nào theo trạng thái sạc và theo việc app có ở tiền cảnh hay không?
 3. **RQ3, nhiệt:** khi chạy liên tục, nhiệt làm tốc độ giảm bao nhiêu và sau bao nhiêu lượt?
 
-Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: khi máy chạy pin, hệ thống giữ xung CPU thấp với tiến trình chạy nền nên tốc độ chỉ còn khoảng một nửa, nhưng không làm vậy với app ở tiền cảnh.
+Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: khi máy chạy pin, hệ thống giữ xung CPU thấp với tiến trình chạy nền nên tốc độ chỉ còn khoảng một nửa, nhưng không làm vậy với app ở tiền cảnh. RQ1 được sửa ngày 06/12/2026: đo thêm các mức nén Q2_K, Q5_K_M, Q6_K để tìm mức bắt đầu giảm; phần đọc hiểu dùng VIMQA thay Vi-SQuAD (xem mục Kết quả chất lượng sơ bộ).
 
 ## Phương pháp
 
@@ -58,8 +58,9 @@ Vế cuối của RQ2 được thêm sau lần đo thử ngày 05/12/2026: khi m
 | --- | --- | --- |
 | Thiết bị | Samsung Galaxy A51 (SM-A515F), Android 13, Exynos 9611, 6 GB RAM, pin còn 86% | Đại diện máy cấu hình thấp: CPU ARMv8.0, không có lệnh dot product |
 | Công cụ chạy | llama.cpp, gọi từ app benchmark Android viết bằng Kotlin, dựng trên app mẫu llama.android (đã build và chạy được trên A51) | Chạy được trên CPU ARMv8.0, không cần root, đọc tệp GGUF, được dùng trong bài 1, 2, 3, 4, 5, 9 |
-| Mô hình | Qwen2.5 0,5B, 1,5B, 3B; Llama-3.2 1B, 3B; PhoGPT-4B nếu đủ RAM | Đã có điểm VMLU của bản không nén (bài 12) để đối chiếu |
-| Mức nén | Q8_0, Q4_K_M, Q4_0, Q3_K_M; FP16 chạy trên máy tính làm mốc chất lượng | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử, nên là cấu hình chính cần so chất lượng với Q4_K_M; Q3 để thấy ngưỡng giảm chất lượng |
+| Mô hình | Qwen2.5-Instruct 0,5B, 1,5B, 3B (đã đo chất lượng); Llama-3.2 1B, 3B và PhoGPT-4B chưa đo, cần giảng viên góp ý có giữ không | Qwen2.5 đã có điểm VMLU của bản không nén (bài 12) để đối chiếu; tệp GGUF lấy từ repo chính thức của Qwen, khớp SHA256 |
+| Mức nén | Đo chất lượng: 1,5B đủ dải FP16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, Q3_K_M, Q2_K; 0,5B FP16 và Q4_K_M; 3B FP16, Q4_K_M, Q4_0. Đo trên điện thoại: đề xuất Q4_0, Q4_K_M, Q5_K_M, có thể thêm Q3_K_M; bỏ Q2_K | Q4_0 tốn ít năng lượng nhất trong bài 8 và nhanh nhất trong đo thử; Q5_K_M là mức thấp nhất không giảm chất lượng ở cả hai bộ đo; Q2_K giảm chất lượng quá mạnh |
+| Đo chất lượng | llama-server của llama.cpp b13004 (cùng commit với bản trên điện thoại) trên máy tính: Vi-MQA chạy CPU, đọc hiểu VIMQA chạy GPU; nhiệt độ 0, chạy tuần tự từng câu. Chạy lại 50 câu Vi-MQA ngay trên A51 để kiểm tra | Chạy hơn 1.000 câu cho mỗi tệp trên điện thoại mất quá lâu; kiểm tra cho thấy câu trả lời trên A51 trùng máy tính ở 94,8% số câu |
 | Năng lượng | BatteryManager, lấy mẫu dòng điện và điện áp mỗi 100 ms, trừ công suất nền lúc máy rảnh | Không cần root, theo quy trình bài 1 |
 | Nhiệt và xung CPU | Thermal API của Android, đọc xung CPU từ hệ thống | Đo thử cho thấy xung CPU quyết định tốc độ trên máy này |
 
@@ -75,7 +76,7 @@ Quy trình đo mỗi cấu hình:
 
 ## Kết quả đo thử ban đầu
 
-Trong app ở tiền cảnh, máy chạy pin, mô hình 1,5B Q4_0 sinh khoảng 7,9 token/giây và đọc 128 token prompt trong khoảng 5,5 giây, đủ cho trợ lý tương tác; 3B phải chờ khoảng 26 giây mới ra chữ đầu tiên. Đo ngày 05/12/2026 bằng app mẫu llama.android của llama.cpp (commit a105b19), 4 luồng CPU, lặp 5 lần, nghỉ cho máy nguội giữa các mô hình; chưa đo chất lượng, RAM và năng lượng.
+Trong app ở tiền cảnh, máy chạy pin, mô hình 1,5B Q4_0 sinh khoảng 7,9 token/giây và đọc 128 token prompt trong khoảng 5,5 giây, đủ cho trợ lý tương tác; 3B phải chờ khoảng 26 giây mới ra chữ đầu tiên. Đo ngày 05/12/2026 bằng app mẫu llama.android của llama.cpp (commit a105b19), 4 luồng CPU, lặp 5 lần, nghỉ cho máy nguội giữa các mô hình; chưa đo RAM và năng lượng. Chất lượng của các cấu hình này ở mục sau.
 
 | Mô hình | Mức nén | Tệp (MB) | Đọc prompt (token/s) | Sinh token (token/s) | Chờ đọc 128 token (s) |
 | --- | --- | --- | --- | --- | --- |
@@ -91,13 +92,67 @@ Ba điểm ảnh hưởng tới thiết kế thí nghiệm:
 - **Mức nén:** Q4_0 đọc prompt nhanh gấp 2,2 lần Q4_K_M; Q8_0 cũng nhanh hơn Q4_K_M dù tệp lớn hơn 1,7 lần. Có thể vì giải nén Q4_K_M tốn phép tính hơn trên CPU không có lệnh dot product; đây là giả thuyết, cần kiểm chứng. Khi sinh token, tốc độ giảm theo dung lượng tệp, phù hợp với giới hạn băng thông bộ nhớ.
 - **Độ ổn định:** độ lệch chuẩn dưới 4% giá trị trung bình ở mọi cấu hình; lần đo chính thức vẫn lặp 10 lần và thêm lượt khởi động.
 
+## Kết quả chất lượng sơ bộ (RQ1)
+
+Phần chất lượng đã đo trên máy tính ngày 06/12/2026, sớm hơn kế hoạch, cho 13 tệp GGUF của Qwen2.5-Instruct. Từ Q5_K_M trở lên không thấy giảm điểm so với FP16 ở cả hai bộ đo. Ở 4 bit, trắc nghiệm không giảm nhưng đọc hiểu giảm khoảng 3 điểm F1 với 1,5B Q4_0 và 0,5B Q4_K_M. Q2_K giảm mạnh ở cả hai bộ. Các kết luận này còn chờ giảng viên góp ý về cách đo.
+
+Hai bộ đo:
+
+- **Vi-MQA v1.5 (VMLU, bài 12):** trắc nghiệm kiến thức 58 môn, prompt theo Bảng 10 của bài 12, 0-shot. Câu trả lời được ép theo khuôn "Đáp án đúng là: X" bằng grammar của llama.cpp, vì khi sinh tự do mô hình 3B tự giải từng bước ở 18/100 câu và không đưa ra chữ cái. Tập test 9.833 câu ẩn đáp án và trang nộp bài vmlu.ai chưa dùng được, nên tạm chấm trên dev + valid (1.047 câu có đáp án). Tệp nộp cho tập test của 1,5B Q4_0 đã sẵn sàng.
+- **VIMQA (Le và cộng sự, LREC 2022, bài 17):** đọc hiểu nhiều bước trên Wikipedia tiếng Việt, tập test 1.003 câu (701 câu trả lời bằng cụm từ, 302 câu có/không), chấm EM và F1 như SQuAD. Dùng thay Vi-SQuAD vì bài 12 chấm Vi-SQuAD bằng Qwen2.5-72B làm giám khảo, máy tính không chạy nổi. Điểm VIMQA vì vậy không so được với bài 12.
+
+| Mô hình | Mức nén | Tệp (GB) | Vi-MQA (%) | So với FP16 | VIMQA F1 cụm từ | So với FP16 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-0.5B | FP16 | 1,27 | 35,7 | mốc | 49,3 | mốc |
+| Qwen2.5-0.5B | Q4_K_M | 0,49 | 35,5 | −0,2 | 46,1 | −3,1* |
+| Qwen2.5-1.5B | FP16 | 3,56 | 48,4 | mốc | 60,5 | mốc |
+| Qwen2.5-1.5B | Q8_0 | 1,89 | 48,7 | +0,3 | 60,4 | −0,1 |
+| Qwen2.5-1.5B | Q6_K | 1,46 | 47,9 | −0,6 | 60,1 | −0,4 |
+| Qwen2.5-1.5B | Q5_K_M | 1,28 | 47,6 | −0,9 | 59,7 | −0,8 |
+| Qwen2.5-1.5B | Q4_K_M | 1,11 | 48,2 | −0,2 | 61,5 | +1,1 |
+| Qwen2.5-1.5B | Q4_0 | 1,06 | 48,1 | −0,3 | 57,2 | −3,3* |
+| Qwen2.5-1.5B | Q3_K_M | 0,92 | 45,3 | −3,2* | 54,5 | −6,0* |
+| Qwen2.5-1.5B | Q2_K | 0,75 | 36,7 | −11,7* | 27,7 | −32,8* |
+| Qwen2.5-3B | FP16 | 6,80 | 56,4 | mốc | 66,6 | mốc |
+| Qwen2.5-3B | Q4_K_M | 2,10 | 55,9 | −0,5 | 65,2 | −1,4 |
+| Qwen2.5-3B | Q4_0 | 2,00 | 55,3 | −1,1 | 65,6 | −1,0 |
+
+"So với FP16" là chênh lệch tính bằng điểm phần trăm, so từng câu với bản FP16 cùng cỡ. Dấu * nghĩa là khoảng tin cậy 95% (bootstrap ghép cặp 10.000 lần) không chứa 0. Riêng Q3_K_M trên Vi-MQA không còn ý nghĩa sau khi hiệu chỉnh Holm cho 7 mức nén của 1,5B (p = 0,107). Điểm FP16 trên Vi-MQA gần với bài 12 ở 1,5B (48,4 so với 48,7), thấp hơn ở 0,5B (35,7 so với 39,1) và cao hơn ở 3B (56,4 so với 52,9), do khác tập câu và cách chạy.
+
+![Hình 1. Chất lượng tiếng Việt theo dung lượng tệp và mức nén](bench/results/figures/hinh1-chat-luong-theo-dung-luong.png)
+
+*Hình 1. Điểm theo dung lượng tệp GGUF: a) Vi-MQA, b) VIMQA câu cụm từ. Thanh sai số là khoảng tin cậy 95%; điểm rỗng là bản FP16.*
+
+![Hình 2. Chênh lệch so với bản FP16 cùng cỡ](bench/results/figures/hinh2-chenh-lech-so-voi-fp16.png)
+
+*Hình 2. Chênh lệch của từng bản nén so với FP16 cùng cỡ, so từng câu. Điểm đặc là khoảng tin cậy 95% không chứa 0.*
+
+Nhận xét chính:
+
+- **Ngưỡng nén:** với 1,5B, Q8_0, Q6_K và Q5_K_M không khác FP16 ở cả hai bộ. Ở 4 bit, Q4_K_M không giảm còn Q4_0 giảm 3,3 điểm F1 ở đọc hiểu. Q3_K_M giảm rõ ở đọc hiểu (−6,0), còn ở trắc nghiệm mới có dấu hiệu giảm. Q2_K không dùng được.
+- **Cùng dung lượng, mô hình lớn hơn tốt hơn:** 3B Q4_0 (2,00 GB) hơn 1,5B Q8_0 (1,89 GB) 6,6 điểm Vi-MQA (KTC 95% từ +3,2 đến +10,0) và 5,2 điểm F1 đọc hiểu. Lợi thế này mất khi nén xuống 2 bit: 1,5B Q2_K chỉ ngang 0,5B Q4_K_M.
+- **Đánh đổi của Q4_0 (Hình 4):** trên A51, Q4_0 đọc prompt nhanh gấp 2,2 lần Q4_K_M nhưng mất khoảng 3 điểm F1 đọc hiểu. Đây là đánh đổi cần đo kỹ ở RQ2.
+- **Câu có/không của VIMQA không dùng làm số chính (Hình 3):** 82% câu có/không có đáp án "đúng". Mô hình 0,5B trả lời "đúng" cho mọi câu nên vẫn đạt 82%, còn 3B nghiêng về "không" nên chỉ đạt 31%. Đổi lời dặn từ "đúng/không" sang "có/không" hoặc "đúng/sai" làm điểm thay đổi tới 30 điểm. Đo bằng xác suất (AUC, không phụ thuộc mô hình nghiêng về phía nào), 3B phân biệt câu đúng với câu sai ngang 1,5B (0,71 so với 0,77, khoảng tin cậy chồng nhau). Vì vậy số chính của VIMQA là F1 của 701 câu cụm từ, còn câu có/không chỉ báo AUC. Đọc thử vài câu cũng thấy bộ dữ liệu có đáp án sai.
+
+![Hình 3. Câu có/không của VIMQA](bench/results/figures/hinh3-cau-co-khong.png)
+
+*Hình 3. Câu có/không của VIMQA: a) độ chính xác với 3 cách dặn, b) tỉ lệ mô hình trả lời "đúng", c) AUC tính từ xác suất token đầu.*
+
+- **Kiểm tra phần cứng:** chạy lại 50 câu Vi-MQA ngay trên A51 cho 5 tệp GGUF, câu trả lời trùng máy tính ở 237/250 câu; số câu đúng không khác có ý nghĩa (104 so với 107, McNemar p = 0,51). Đổi CPU sang GPU trên máy tính đổi 41/1.003 câu trả lời VIMQA, F1 lệch 0,2 điểm. Vì vậy điểm đo trên máy tính dùng được cho mô hình chạy trên A51.
+
+![Hình 4. Tốc độ trên A51 và chất lượng](bench/results/figures/hinh4-a51-toc-do-va-chat-luong.png)
+
+*Hình 4. Tốc độ sinh token trong app trên Galaxy A51 (số đo thử) so với chất lượng của 5 cấu hình đã đo. "Chờ" là thời gian đọc prompt 128 token.*
+
+Các hình vẽ bằng `bench/thesis_figures.py` từ bảng kết quả trong kho.
+
 ## Cách đánh giá kết quả
 
 Mỗi câu hỏi nghiên cứu có chỉ số và mốc so sánh riêng.
 
 | Câu hỏi | Chỉ số | Cách đo | Mốc so sánh |
 | --- | --- | --- | --- |
-| RQ1, chất lượng | Điểm Vi-MQA và Vi-SQuAD | Chạy tập con của VMLU cho từng tệp GGUF bằng llama.cpp trên máy tính, cùng prompt và cách chấm như bài 12. Chạy lại khoảng 50 câu trên điện thoại để kiểm tra kết quả trùng nhau. | Bản FP16 của cùng mô hình; điểm công bố trong bài 12 |
+| RQ1, chất lượng | Độ chính xác Vi-MQA; F1 câu cụm từ của VIMQA (câu có/không báo AUC) | Chạy từng tệp GGUF bằng llama.cpp trên máy tính, prompt Vi-MQA như bài 12; so từng câu với FP16 cùng cỡ bằng bootstrap ghép cặp và kiểm định McNemar, hiệu chỉnh Holm khi so nhiều mức nén. Chạy lại 50 câu trên điện thoại để kiểm tra kết quả trùng nhau (đã làm) | Bản FP16 của cùng mô hình; điểm Vi-MQA công bố trong bài 12 |
 | RQ2, hiệu năng | Thời gian ra token đầu, token/giây, RAM đỉnh, J/token | App benchmark ở tiền cảnh, màn hình bật, máy chạy pin; lặp lại một phần khi cắm sạc | Giữa các cấu hình; số công bố trên máy cao cấp (bài 1, 2, 8) |
 | RQ3, nhiệt | Mức giảm token/giây và số lượt trước khi giảm | Chạy liên tục không nghỉ, ghi nhiệt và xung CPU | Lượt đầu tiên khi máy nguội; kết quả bài 2 và 6 |
 
@@ -109,9 +164,9 @@ Code app benchmark bắt đầu sau khi giảng viên góp ý đề cương, đ�
 
 | Thời gian | Việc | Kết quả cần có |
 | --- | --- | --- |
-| 12/2026 | Hoàn thiện tổng quan tài liệu, đo thử khả thi, gửi đề cương | Đề cương gửi giảng viên trước 31/12/2026 (đo thử đã xong) |
+| 12/2026 | Hoàn thiện tổng quan tài liệu, đo thử khả thi, đo chất lượng sơ bộ trên máy tính, gửi đề cương | Đề cương gửi giảng viên trước 31/12/2026 (đo thử và đo chất lượng 13 tệp GGUF đã xong) |
 | 1/2027 | Viết app benchmark từ app mẫu llama.android (đã chạy được trên A51): nạp mô hình, đo tốc độ và RAM, ghi pin và nhiệt, chạy hàng loạt, xuất CSV | App chạy được một cấu hình trọn vẹn trên A51 |
-| 2/2027 | Đo chất lượng tiếng Việt (VMLU) trên máy tính cho mọi tệp GGUF | Điểm Vi-MQA, Vi-SQuAD của từng cấu hình (RQ1) |
+| 2/2027 | Đo chất lượng bổ sung theo góp ý của giảng viên: mô hình khác nếu giữ (Llama-3.2, PhoGPT), nộp tập test Vi-MQA khi trang vmlu.ai dùng lại được | Bảng chất lượng RQ1 hoàn chỉnh |
 | 2–3/2027 | Đo đầy đủ trên điện thoại: hiệu năng, năng lượng, chạy liên tục | Bộ số liệu RQ2, RQ3 |
 | 4/2027 | Phân tích, vẽ biểu đồ, viết khoá luận | Bản thảo khoá luận |
 | 5/2027 | Bảo vệ, rút gọn thành bài báo | Khoá luận hoàn chỉnh, bản thảo bài báo |
@@ -122,15 +177,20 @@ Code app benchmark bắt đầu sau khi giảng viên góp ý đề cương, đ�
 
 - App benchmark mã nguồn mở, đo được tốc độ, RAM, năng lượng và nhiệt trên máy Android không root.
 - Bộ số liệu đo trên máy cấu hình thấp (CPU không có lệnh dot product) với tác vụ tiếng Việt, có ghi trạng thái sạc và đo trong app ở tiền cảnh.
+- Số liệu ảnh hưởng của từng mức nén (2–8 bit) lên chất lượng tiếng Việt, so từng câu với bản không nén.
 - Khuyến nghị chọn mô hình và mức nén cho loại máy này.
 
 Cần giảng viên góp ý:
 
-1. Phạm vi (một máy Galaxy A51, mô hình 0,5B–3B, tác vụ trắc nghiệm và đọc hiểu tiếng Việt) có phù hợp với một khoá luận không.
+1. Phạm vi (một máy Galaxy A51, mô hình 0,5B–3B, tác vụ trắc nghiệm và đọc hiểu tiếng Việt) có phù hợp với một khoá luận không. Hiện chỉ đo Qwen2.5; có cần thêm Llama-3.2 1B, 3B hoặc PhoGPT-4B không.
 2. Có nên thêm một máy giá rẻ đời mới (có lệnh dot product) để so sánh không.
 3. Có cần so sánh thêm với gọi API cloud không; hiện chưa nằm trong câu hỏi nghiên cứu nào.
 4. Ngưỡng tốc độ nào thì coi là dùng được cho trợ lý tương tác.
-5. Điều khoản dùng dữ liệu VMLU: kho GitHub có tệp giấy phép MIT nhưng mục Licenses trong README ghi "TBU", chưa nói rõ cho dữ liệu.
+5. Dùng VIMQA thay Vi-SQuAD cho phần đọc hiểu, với F1 câu cụm từ làm số chính, có được không.
+6. Với khoảng 1.000 câu mỗi bộ, chênh lệch dưới khoảng 2 điểm không phát hiện được. Nên viết "không phát hiện giảm" hay đặt trước một ngưỡng chấp nhận (ví dụ ±3 điểm) để kết luận hai bản tương đương.
+7. Mức nén đo trên điện thoại: đề xuất Q4_0, Q4_K_M, Q5_K_M, có thể thêm Q3_K_M.
+8. Dữ liệu VMLU: điều khoản chưa ghi rõ (mục Licenses trong README ghi "TBU"); hiện chỉ dùng để chấm điểm, không phân phối lại, có trích dẫn bài 12. Vi-MQA đang chấm trên dev + valid vì chưa nộp được tập test.
+9. Vi-MQA chạy trên CPU, VIMQA chạy trên GPU của máy tính cho nhanh; mỗi bộ chỉ so các mô hình chạy cùng phần cứng. Cách làm này có chấp nhận được không.
 
 ## Tài liệu tham khảo chính
 
@@ -152,3 +212,4 @@ Tên bài ghi gọn theo bảng tổng hợp; sẽ đối chiếu lại tên đ�
 14. Hà Hoàng Phúc và cộng sự (2025). [Nghiên cứu khả thi và hiệu năng LLM trên thiết bị di động cho hỗ trợ học lập trình C++](https://vjol.info.vn/jslhu/article/view/120007). Tạp chí Khoa học Lạc Hồng, số 22, tr. 7–12.
 15. Li và cộng sự (2026). [Mobile AI Factory: Building Specialized Language Models for Your Mobile Device](https://arxiv.org/abs/2611.13509). arXiv, bản thảo.
 16. Song và cộng sự (2025). [A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources](https://arxiv.org/abs/2505.15030). arXiv, bản thảo.
+17. Le và cộng sự (2022). VIMQA: A Vietnamese Dataset for Advanced Reasoning and Explainable Multi-hop Question Answering. LREC 2022. Dữ liệu: [nguyenlab/vimqa](https://huggingface.co/datasets/nguyenlab/vimqa) trên Hugging Face, giấy phép CC BY-NC-SA 4.0.

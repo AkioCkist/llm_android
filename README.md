@@ -31,9 +31,12 @@ Kho mã nguồn và dữ liệu đo của khoá luận tốt nghiệp:
 - [x] Đo thử tốc độ 5 tệp GGUF qua `adb shell` (`llama-bench`) và trong app ở tiền cảnh (`llama.android`).
 - [x] Kiểm chứng ảnh hưởng của trạng thái sạc và tiền cảnh/nền lên xung CPU.
 - [x] Viết script chấm Vi-MQA (VMLU); chạy thử trên 50 câu tập valid; chọn cách lấy đáp án.
-- [x] Viết đề cương.
-- [ ] Chấm Vi-MQA đầy đủ trên tập test cho 5 tệp GGUF và nộp lên vmlu.ai (đang chạy Qwen2.5-1.5B Q4_0).
-- [ ] Đánh giá Vi-SQuAD (cần chọn cách chấm thay cho giám khảo Qwen2.5-72B).
+- [x] Viết đề cương; cập nhật kết quả chất lượng sơ bộ ngày 06/12/2026.
+- [x] Chấm Vi-MQA trên dev + valid (1.047 câu) cho 13 tệp GGUF của Qwen2.5 (FP16 và Q2_K–Q8_0), so từng câu với FP16.
+- [x] Chấm đọc hiểu VIMQA (test 1.003 câu) cho 13 tệp GGUF trên GPU, thay cho Vi-SQuAD; kiểm tra câu có/không bằng AUC.
+- [x] Kiểm tra câu trả lời trên A51 so với máy tính (50 câu Vi-MQA, 5 tệp GGUF).
+- [x] Vẽ hình kết quả chất lượng (`bench/thesis_figures.py`).
+- [ ] Nộp tập test Vi-MQA lên vmlu.ai khi trang dùng lại được (tệp nộp của 1,5B Q4_0 đã có).
 - [ ] Xây dựng app benchmark Android riêng (Kotlin + llama.cpp JNI) sau khi giảng viên góp ý đề cương.
 - [ ] Đo năng lượng, nhiệt độ và ảnh hưởng của việc chạy liên tục.
 
@@ -54,6 +57,15 @@ llm_android/
     ├── app_bench.sh               # Đo trong app llama.android ở tiền cảnh (một mô hình)
     ├── app_bench_all.sh           # Đo trong app cho cả 5 mô hình, gom vào một CSV
     ├── vmlu_mqa.py                # Chấm Vi-MQA (VMLU) bằng llama-server trên máy tính
+    ├── vmlu_mqa_all.ps1           # Chấm Vi-MQA lần lượt nhiều tệp GGUF, chạy tiếp được
+    ├── vmlu_compare.py            # So từng câu với FP16: bootstrap ghép cặp, McNemar, Holm
+    ├── vimqa_eval.py              # Chấm đọc hiểu VIMQA (EM/F1), CPU hoặc GPU, chạy tiếp được
+    ├── vimqa_all.ps1              # Chấm VIMQA lần lượt 13 tệp GGUF
+    ├── vimqa_yesno_probe.py       # AUC câu có/không từ xác suất token đầu
+    ├── a51_vmlu_subset.sh         # Chạy 50 câu Vi-MQA ngay trên A51
+    ├── a51_compare.py             # So câu trả lời A51 với máy tính
+    ├── thesis_figures.py          # Vẽ hình cho đề cương (matplotlib; PNG và SVG trong results/figures)
+    ├── quality_figures.py         # Bản vẽ hình cũ, chỉ dùng thư viện chuẩn (SVG)
     ├── models-sha256.txt          # SHA256 của mô hình, công cụ và dữ liệu đã dùng
     ├── android/
     │   ├── BUILD.md               # Cách build llama-bench và app llama.android
@@ -223,7 +235,7 @@ Thời gian trong tên thư mục là giờ máy tính lúc bắt đầu chạy 
 ## Giới hạn của số liệu hiện có
 
 - Mới đo trên một máy (Galaxy A51); kết quả phụ thuộc mạnh vào nhiệt độ, mức pin, trạng thái sạc và việc app ở tiền cảnh hay nền.
-- Suy luận chỉ chạy trên CPU bằng llama.cpp; chưa thử GPU hay NPU.
+- Trên điện thoại, suy luận chỉ chạy trên CPU bằng llama.cpp; chưa thử GPU hay NPU. Trên máy tính, VIMQA chạy GPU còn Vi-MQA chạy CPU; mỗi bộ chỉ so các mô hình chạy cùng phần cứng.
 - Đo năng lượng và nhiệt khi chạy liên tục chưa làm.
-- Kết quả chất lượng hiện chỉ là chạy thử 50 câu, chưa đủ để kết luận.
+- Chất lượng mới đo cho Qwen2.5. Vi-MQA chấm trên dev + valid (1.047 câu), chưa phải tập test của bài VMLU; với khoảng 1.000 câu, chênh lệch dưới khoảng 2 điểm không phát hiện được. Câu có/không của VIMQA phụ thuộc cách dặn mô hình, nên số chính là F1 câu cụm từ.
 - Không khoá được xung CPU hay tắt giảm xung do nhiệt vì máy không root; điều kiện đo được kiểm soát bằng cách chờ nguội, rút sạc và giữ app ở tiền cảnh.
