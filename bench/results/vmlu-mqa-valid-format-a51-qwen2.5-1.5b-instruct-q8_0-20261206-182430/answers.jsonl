@@ -1,0 +1,50 @@
+{"id": "01-0008", "category": "STEM", "gold": "B", "pred": "B", "correct": true, "response": "Đáp án đúng là: B", "prompt_tokens": 99, "seconds": 7.118}
+{"id": "02-0014", "category": "STEM", "gold": "D", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 146, "seconds": 10.02}
+{"id": "04-0009", "category": "STEM", "gold": "A", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 113, "seconds": 8.038}
+{"id": "05-0005", "category": "STEM", "gold": "B", "pred": "A", "correct": false, "response": "Đáp án đúng là: A", "prompt_tokens": 149, "seconds": 10.328}
+{"id": "06-0020", "category": "STEM", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 177, "seconds": 13.282}
+{"id": "07-0018", "category": "STEM", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 110, "seconds": 8.043}
+{"id": "08-0015", "category": "STEM", "gold": "B", "pred": "B", "correct": true, "response": "Đáp án đúng là: B", "prompt_tokens": 83, "seconds": 6.525}
+{"id": "10-0018", "category": "STEM", "gold": "A", "pred": "B", "correct": false, "response": "Đáp án đúng là: B", "prompt_tokens": 93, "seconds": 7.006}
+{"id": "11-0018", "category": "STEM", "gold": "C", "pred": "B", "correct": false, "response": "Đáp án đúng là: B", "prompt_tokens": 107, "seconds": 7.991}
+{"id": "12-0014", "category": "STEM", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 131, "seconds": 9.521}
+{"id": "13-0015", "category": "STEM", "gold": "B", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 90, "seconds": 6.924}
+{"id": "14-0016", "category": "STEM", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 260, "seconds": 17.481}
+{"id": "15-0008", "category": "STEM", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 111, "seconds": 8.899}
+{"id": "16-0012", "category": "STEM", "gold": "A", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 149, "seconds": 11.144}
+{"id": "18-0012", "category": "STEM", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 96, "seconds": 7.835}
+{"id": "19-0005", "category": "STEM", "gold": "A", "pred": "A", "correct": true, "response": "Đáp án đúng là: A", "prompt_tokens": 114, "seconds": 9.011}
+{"id": "20-0009", "category": "STEM", "gold": "A", "pred": "A", "correct": true, "response": "Đáp án đúng là: A", "prompt_tokens": 103, "seconds": 8.43}
+{"id": "22-0008", "category": "Social Science", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 105, "seconds": 8.386}
+{"id": "23-0006", "category": "Social Science", "gold": "B", "pred": "A", "correct": false, "response": "Đáp án đúng là: A", "prompt_tokens": 101, "seconds": 8.133}
+{"id": "24-0012", "category": "Social Science", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 109, "seconds": 8.719}
+{"id": "25-0017", "category": "Social Science", "gold": "B", "pred": "B", "correct": true, "response": "Đáp án đúng là: B", "prompt_tokens": 117, "seconds": 9.101}
+{"id": "26-0018", "category": "Social Science", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 97, "seconds": 7.905}
+{"id": "27-0010", "category": "Social Science", "gold": "D", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 126, "seconds": 9.749}
+{"id": "28-0011", "category": "Social Science", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 145, "seconds": 10.878}
+{"id": "29-0016", "category": "Social Science", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 115, "seconds": 9.186}
+{"id": "30-0007", "category": "Social Science", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 153, "seconds": 11.483}
+{"id": "31-0015", "category": "Social Science", "gold": "A", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 102, "seconds": 8.29}
+{"id": "33-0014", "category": "Humanities", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 104, "seconds": 8.334}
+{"id": "34-0009", "category": "Humanities", "gold": "D", "pred": "A", "correct": false, "response": "Đáp án đúng là: A", "prompt_tokens": 88, "seconds": 6.194}
+{"id": "35-0158", "category": "Humanities", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 187, "seconds": 12.12}
+{"id": "36-0017", "category": "Humanities", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 156, "seconds": 10.235}
+{"id": "37-0052", "category": "Humanities", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 211, "seconds": 13.689}
+{"id": "38-0015", "category": "Humanities", "gold": "D", "pred": "A", "correct": false, "response": "Đáp án đúng là: A", "prompt_tokens": 126, "seconds": 8.704}
+{"id": "39-0014", "category": "Humanities", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 169, "seconds": 11.165}
+{"id": "40-0007", "category": "Humanities", "gold": "C", "pred": "C", "correct": true, "response": "Đáp án đúng là: C", "prompt_tokens": 308, "seconds": 19.646}
+{"id": "41-0007", "category": "Humanities", "gold": "B", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 99, "seconds": 7.357}
+{"id": "43-0019", "category": "Humanities", "gold": "B", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 95, "seconds": 7.109}
+{"id": "44-0016", "category": "Humanities", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 210, "seconds": 13.892}
+{"id": "45-0007", "category": "Humanities", "gold": "D", "pred": "A", "correct": false, "response": "Đáp án đúng là: A", "prompt_tokens": 117, "seconds": 8.294}
+{"id": "46-0016", "category": "Humanities", "gold": "A", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 97, "seconds": 7.152}
+{"id": "47-0015", "category": "Humanities", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 168, "seconds": 12.402}
+{"id": "48-0013", "category": "Humanities", "gold": "B", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 136, "seconds": 9.429}
+{"id": "49-0018", "category": "Humanities", "gold": "B", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 92, "seconds": 6.819}
+{"id": "50-0013", "category": "Other", "gold": "B", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 115, "seconds": 8.424}
+{"id": "51-0015", "category": "Other", "gold": "D", "pred": "B", "correct": false, "response": "Đáp án đúng là: B", "prompt_tokens": 107, "seconds": 7.979}
+{"id": "52-0011", "category": "Other", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 100, "seconds": 7.313}
+{"id": "53-0006", "category": "Other", "gold": "C", "pred": "D", "correct": false, "response": "Đáp án đúng là: D", "prompt_tokens": 148, "seconds": 10.193}
+{"id": "55-0016", "category": "Other", "gold": "A", "pred": "C", "correct": false, "response": "Đáp án đúng là: C", "prompt_tokens": 155, "seconds": 10.994}
+{"id": "56-0014", "category": "Other", "gold": "B", "pred": "B", "correct": true, "response": "Đáp án đúng là: B", "prompt_tokens": 116, "seconds": 8.833}
+{"id": "58-0016", "category": "Other", "gold": "D", "pred": "D", "correct": true, "response": "Đáp án đúng là: D", "prompt_tokens": 202, "seconds": 14.58}

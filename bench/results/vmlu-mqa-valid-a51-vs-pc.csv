@@ -1,0 +1,7 @@
+model,n,same_pred,same_pct,correct_a51,correct_pc,pc_only_correct,a51_only_correct,mcnemar_p,server_build,a51_run,pc_run
+qwen2.5-0.5b-instruct-q4_k_m,50,46,92.0,14,15,2,1,1.0,b1-a105b19,vmlu-mqa-valid-format-a51-qwen2.5-0.5b-instruct-q4_k_m-20261206-180618,vmlu-mqa-devvalid-format-qwen2.5-0.5b-instruct-q4_k_m-20261206-100508
+qwen2.5-1.5b-instruct-q4_0,50,47,94.0,23,25,2,0,0.5,b1-a105b19,vmlu-mqa-valid-format-a51-qwen2.5-1.5b-instruct-q4_0-20261206-165559,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q4_0-20261206-095138
+qwen2.5-1.5b-instruct-q4_k_m,50,49,98.0,21,21,0,0,1.0,b1-a105b19,vmlu-mqa-valid-format-a51-qwen2.5-1.5b-instruct-q4_k_m-20261206-181143,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q4_k_m-20261206-101259
+qwen2.5-1.5b-instruct-q8_0,50,48,96.0,21,21,1,1,1.0,b1-a105b19,vmlu-mqa-valid-format-a51-qwen2.5-1.5b-instruct-q8_0-20261206-182430,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q8_0-20261206-102707
+qwen2.5-3b-instruct-q4_k_m,50,47,94.0,25,25,1,1,1.0,b1-a105b19,vmlu-mqa-valid-format-a51-qwen2.5-3b-instruct-q4_k_m-20261206-192229,vmlu-mqa-devvalid-format-qwen2.5-3b-instruct-q4_k_m-20261206-105023
+tong,250,237,94.8,104,107,6,3,0.5078,,,
