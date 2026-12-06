@@ -24,11 +24,16 @@ dung câu hỏi hay đoạn văn.
 
 Chạy tiếp được như bench/vmlu_mqa.py (--resume auto).
 So sánh ghép cặp với FP16 cùng cỡ: --compare (bootstrap ghép cặp trên F1 và EM, McNemar chính xác trên EM).
+--backend cuda: chạy trên GPU NVIDIA bằng bản build CUDA chính thức của llama.cpp (cùng b13004), -ngl auto
+(llama.cpp tự đặt số lớp lên GPU cho vừa bộ nhớ). Thư mục kết quả có thêm chữ "cuda-" sau tên tập dữ liệu
+và --compare --backend cuda chỉ so các lần chạy GPU với nhau (không trộn CPU với GPU).
 
 Ví dụ:
   python -I -X utf8 bench/vimqa_eval.py --data C:/Users/doubl/dev/data/vimqa/test.jsonl \
       --model C:/Users/doubl/dev/models/qwen2.5-1.5b-instruct-q4_0.gguf --n 0 --resume auto
   python -I -X utf8 bench/vimqa_eval.py --compare
+  python -I -X utf8 bench/vimqa_eval.py --backend cuda --model ... --n 0 --resume auto
+  python -I -X utf8 bench/vimqa_eval.py --backend cuda --compare
 """
 
 import argparse
@@ -52,7 +57,8 @@ sys.path.insert(0, str(ROOT))  # python -I không thêm thư mục script vào s
 import vmlu_compare as vc  # noqa: E402  (dùng lại bootstrap, McNemar, Holm, tên mô hình)
 
 PROMPT_VERSION = "vimqa-gold-vi-short-v3"
-DEFAULT_SERVER = Path("C:/Users/doubl/dev/llama-bin/b13004-cpu-x64/llama-server.exe")
+DEFAULT_SERVERS = {"cpu": Path("C:/Users/doubl/dev/llama-bin/b13004-cpu-x64/llama-server.exe"),
+                   "cuda": Path("C:/Users/doubl/dev/llama-bin/b13004-cuda13.5-x64/llama-server.exe")}
 DEFAULT_DATA = Path("C:/Users/doubl/dev/data/vimqa/test.jsonl")
 DEFAULT_OUT = ROOT / "results"
 YES_WORDS = {"đúng", "có", "phải", "vâng", "đúng vậy", "có phải", "chính xác"}
@@ -181,7 +187,7 @@ def run_eval(args) -> int:
     if args.n and args.n < len(ids):
         ids = sorted(random.Random(args.seed).sample(ids, args.n))
     tag = "" if not args.n or args.n >= len(items) else f"n{args.n}-"
-    prefix = f"vimqa-{args.data.stem}-{tag}{args.model.stem}-"
+    prefix = f"vimqa-{args.data.stem}-{backend_tag(args)}{tag}{args.model.stem}-"
     run_dir = None
     if args.resume == "auto":
         olds = sorted(d for d in args.out.glob(prefix + "*")
@@ -225,7 +231,7 @@ def run_eval(args) -> int:
     if todo:
         log = (run_dir / "llama-server.log").open("a", encoding="utf-8")
         cmd = [str(args.server), "-m", str(args.model), "--port", str(args.port), "--host", "127.0.0.1",
-               "-c", str(args.ctx), "-t", str(args.threads), "-np", "1", "-ngl", "0",
+               "-c", str(args.ctx), "-t", str(args.threads), "-np", "1", "-ngl", str(args.ngl),
                "--temp", "0", "--seed", str(args.seed), "--no-webui"]
         proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         base = f"http://127.0.0.1:{args.port}"
@@ -269,7 +275,7 @@ def run_eval(args) -> int:
                "truncated_at_max_tokens": sum((r.get("completion_tokens") or 0) >= args.max_tokens for r in rows),
                "prompt_version": PROMPT_VERSION, "chat_template": True, "temperature": 0,
                "max_tokens": args.max_tokens, "seed": args.seed, "threads": args.threads, "parallel": 1,
-               "ngl": 0, "server": str(args.server), "server_build": props.get("build_info"),
+               "backend": args.backend, "ngl": args.ngl, "server": str(args.server), "server_build": props.get("build_info"),
                "wall_seconds_last_session": round(time.time() - t_start, 1), "run_dir": run_dir.name}
     (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
@@ -277,11 +283,11 @@ def run_eval(args) -> int:
 
 
 def run_compare(args) -> int:
-    prefix = f"vimqa-{args.data.stem}-"
+    prefix = f"vimqa-{args.data.stem}-{backend_tag(args)}"
     runs = {}
     for name, r in vc.load_runs(args.out, prefix).items():
-        if re.match(r"n\d+-", name):
-            continue  # lần chạy thử một phần
+        if re.match(r"n\d+-", name) or name.startswith("cuda-"):
+            continue  # lần chạy thử một phần, hoặc lần chạy GPU khi đang so các lần chạy CPU
         runs[name] = r
     if not runs:
         print("Không có kết quả VIMQA nào đã chạy xong.", file=sys.stderr)
@@ -346,7 +352,7 @@ def run_compare(args) -> int:
         for r, p in zip(sel, vc.holm([r["em_mcnemar_p"] for r in sel])):
             r["p_holm"] = p
 
-    stem = f"vimqa-{args.data.stem}"
+    stem = f"vimqa-{args.data.stem}" + ("-cuda" if args.backend == "cuda" else "")
     with (args.out / f"{stem}-models.csv").open("w", encoding="utf-8", newline="") as fo:
         w = csv.DictWriter(fo, fieldnames=list(model_rows[0]), lineterminator="\n")
         w.writeheader()
@@ -362,7 +368,7 @@ def run_compare(args) -> int:
                 w.writerow(r2)
     md = [f"# VIMQA gold_only test ({len(ids)} câu): đọc hiểu, so với FP16", "",
           "Tạo bởi `bench/vimqa_eval.py --compare`. Phép đo bổ sung, KHÁC bài 12. "
-          f"Prompt {PROMPT_VERSION}, chat template, nhiệt độ 0, tối đa {args.max_tokens} token, llama.cpp b13004 CPU x64.",
+          f"Prompt {PROMPT_VERSION}, chat template, nhiệt độ 0, tối đa {args.max_tokens} token, llama.cpp b13004 " + ("CUDA 13.5, GPU RTX 4050 Laptop 6 GB, -ngl auto." if args.backend == "cuda" else "CPU x64."),
           "", "## Từng mô hình", "",
           "| Cỡ | Mức nén | EM (%) | F1 (%) | KTC 95% F1 | F1 có/không | F1 cụm từ | Giây/câu |",
           "|---|---|---|---|---|---|---|---|"]
@@ -386,6 +392,10 @@ def run_compare(args) -> int:
     return 0
 
 
+def backend_tag(args) -> str:
+    return "" if args.backend == "cpu" else f"{args.backend}-"
+
+
 def vc_norm(s: str) -> str:
     return normalize(s or "")
 
@@ -396,7 +406,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA, help="tệp jsonl VIMQA gold_only (test)")
     ap.add_argument("--model", type=Path, help="tệp GGUF (tệp chia phần: trỏ vào phần 00001)")
-    ap.add_argument("--server", type=Path, default=DEFAULT_SERVER)
+    ap.add_argument("--backend", choices=["cpu", "cuda"], default="cpu",
+                    help="cpu (mặc định, như Vi-MQA) hoặc cuda (GPU NVIDIA)")
+    ap.add_argument("--server", type=Path, default=None, help="llama-server.exe (mặc định theo --backend)")
+    ap.add_argument("--ngl", default=None, help="số lớp lên GPU (mặc định: 0 với cpu, auto với cuda)")
     ap.add_argument("--n", type=int, default=0, help="số câu (0 = tất cả); chọn ngẫu nhiên cố định bằng seed")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--threads", type=int, default=8)
@@ -408,6 +421,8 @@ def main() -> int:
     ap.add_argument("--compare", action="store_true", help="so sánh ghép cặp các kết quả đã có với FP16")
     ap.add_argument("--reps", type=int, default=10000)
     args = ap.parse_args()
+    args.server = args.server or DEFAULT_SERVERS[args.backend]
+    args.ngl = args.ngl or ("0" if args.backend == "cpu" else "auto")
     if args.compare:
         return run_compare(args)
     if not args.model:

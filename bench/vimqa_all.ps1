@@ -10,6 +10,9 @@
 #   powershell -ExecutionPolicy Bypass -File bench\vimqa_all.ps1 -Models qwen2.5-1.5b-instruct-fp16
 # Gom kết quả khi xong hết:
 #   python -I -X utf8 bench\vimqa_eval.py --compare
+#   GPU NVIDIA (bản build CUDA của llama.cpp b13004, -ngl auto):
+#   powershell -ExecutionPolicy Bypass -File bench\vimqa_all.ps1 -Backend cuda
+#   python -I -X utf8 bench\vimqa_eval.py --backend cuda --compare
 param(
     [string]$Data = "C:\Users\doubl\dev\data\vimqa\test.jsonl",
     [string]$ModelDir = "C:\Users\doubl\dev\models",
@@ -31,6 +34,7 @@ param(
         "qwen2.5-3b-instruct-q4_0"
     ),
     [int]$Port = 8091,
+    [ValidateSet("cpu", "cuda")][string]$Backend = "cpu",
     [string]$Python = "python"
 )
 
@@ -59,7 +63,7 @@ foreach ($m in $Models) {
     $gguf = Join-Path $ModelDir "$m.gguf"
     Write-Host "=== $m  $(Get-Date -Format 'HH:mm:ss')"
     if (-not (Test-Path $gguf)) { Write-Warning "Không thấy $gguf, bỏ qua"; $failed += $m; continue }
-    & $Python -I -X utf8 bench\vimqa_eval.py --data $Data --model $gguf --n 0 --port $Port --resume auto
+    & $Python -I -X utf8 bench\vimqa_eval.py --backend $Backend --data $Data --model $gguf --n 0 --port $Port --resume auto
     # Một mô hình lỗi thì ghi lại và chấm tiếp mô hình sau (chạy qua đêm không bị kẹt); chạy lại lệnh sẽ làm tiếp phần dở.
     if ($LASTEXITCODE -ne 0) { Write-Warning "$m kết thúc với mã $LASTEXITCODE"; $failed += $m }
 }

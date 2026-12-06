@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_0.gguf",
+  "data": "test.jsonl",
+  "n": 1003,
+  "complete": true,
+  "all": {
+    "n": 1003,
+    "em": 49.65,
+    "f1": 65.06
+  },
+  "yesno": {
+    "n": 302,
+    "em": 83.77,
+    "f1": 83.77
+  },
+  "span": {
+    "n": 701,
+    "em": 34.95,
+    "f1": 57.0
+  },
+  "truncated_at_max_tokens": 6,
+  "prompt_version": "vimqa-gold-vi-short-v3",
+  "chat_template": true,
+  "temperature": 0,
+  "max_tokens": 32,
+  "seed": 2026,
+  "threads": 8,
+  "parallel": 1,
+  "ngl": 0,
+  "server": "C:\\Users\\doubl\\dev\\llama-bin\\b13004-cpu-x64\\llama-server.exe",
+  "server_build": "b13004-a105b1924",
+  "wall_seconds_last_session": 1816.1,
+  "run_dir": "vimqa-test-qwen2.5-1.5b-instruct-q4_0-20261206-151708"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "qwen2.5-3b-instruct-fp16-00001-of-00002.gguf",
+  "data": "test.jsonl",
+  "n": 1003,
+  "complete": true,
+  "all": {
+    "n": 1003,
+    "em": 39.88,
+    "f1": 55.83
+  },
+  "yesno": {
+    "n": 302,
+    "em": 30.79,
+    "f1": 30.79
+  },
+  "span": {
+    "n": 701,
+    "em": 43.79,
+    "f1": 66.61
+  },
+  "truncated_at_max_tokens": 10,
+  "prompt_version": "vimqa-gold-vi-short-v3",
+  "chat_template": true,
+  "temperature": 0,
+  "max_tokens": 32,
+  "seed": 2026,
+  "threads": 8,
+  "parallel": 1,
+  "backend": "cuda",
+  "ngl": "auto",
+  "server": "C:\\Users\\doubl\\dev\\llama-bin\\b13004-cuda13.5-x64\\llama-server.exe",
+  "server_build": "b13004-a105b1924",
+  "wall_seconds_last_session": 741.4,
+  "run_dir": "vimqa-test-cuda-qwen2.5-3b-instruct-fp16-00001-of-00002-20261206-160932"
+}

@@ -28,6 +28,10 @@ e16d94f3b1eb243f6f6be9eee51090ef5dfd741324394fd5b6e0e425c33df5c7  qwen2.5-1.5b-i
 # Công cụ tải về
 b77d931d78768aa0647e55a594d1fe3edb94f515d57c753e6e7e7c7d85820b94  llama-b13004-bin-win-cpu-x64.zip
 4f83a1a87ea0d33ae2b43812ce27b768be949bc78acf90b955134d19e3068f1c  android-ndk-r29-windows.zip
+# Bản CUDA của cùng llama.cpp b13004 (commit a105b19), chỉ dùng để chấm VIMQA trên GPU RTX 4050 (06/12/2026);
+# khớp digest trong trang release GitHub ggml-org/llama.cpp b13004
+1a7417911aab7ae5aa110b593e2e25aeac8422cb727806aa4d2513459944763c  llama-b13004-bin-win-cuda-13.5-x64.zip
+c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba  cudart-llama-bin-win-cuda-13.5-x64.zip
 
 # Dữ liệu Vi-MQA v1.5 (tải từ vmlu.ai, không phân phối lại)
 677e78e4270777c4649b717184d9bca5bee79147462333f5c4e905311abff6ef  vmlu_mqa_v1.5.zip

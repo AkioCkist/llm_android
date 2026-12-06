@@ -2,7 +2,8 @@
 
 Đọc bảng từng mô hình do bench/vmlu_compare.py và bench/vimqa_eval.py --compare tạo:
 - bench/results/vmlu-mqa-devvalid-models.csv  -> figures/vmlu-mqa-devvalid-accuracy.svg
-- bench/results/vimqa-test-models.csv         -> figures/vimqa-test-f1.svg
+- bench/results/vimqa-test-cuda-models.csv    -> figures/vimqa-test-f1.svg
+  (bản chạy GPU; nếu chưa có thì dùng vimqa-test-models.csv của bản chạy CPU)
 Trục ngang: dung lượng tệp GGUF (GB, thang log); trục dọc: độ chính xác (Vi-MQA) hoặc F1 (VIMQA).
 Mỗi cỡ mô hình một màu, các điểm nối theo dung lượng; thanh sai số là khoảng tin cậy 95%
 (Wilson cho độ chính xác, bootstrap cho F1). Điểm FP16 vẽ rỗng ruột. Nhãn ghi mức nén.
@@ -78,14 +79,17 @@ def plot(pts: list[dict], ylabel: str, title: str, out: Path) -> None:
         if len(ps) > 1:
             s.append('<polyline fill="none" stroke="{}" stroke-width="1.5" points="{}"/>'.format(
                 c, " ".join(f"{X(p['gb']):.1f},{Y(p['y']):.1f}" for p in ps)))
-        for p in ps:
+        for j, p in enumerate(ps):
             x = X(p["gb"])
             s.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{Y(p["lo"]):.1f}" y2="{Y(p["hi"]):.1f}" stroke="{c}" stroke-width="1.2"/>')
             for yy in (p["lo"], p["hi"]):
                 s.append(f'<line x1="{x - 4:.1f}" x2="{x + 4:.1f}" y1="{Y(yy):.1f}" y2="{Y(yy):.1f}" stroke="{c}" stroke-width="1.2"/>')
             fill = "#ffffff" if p["quant"] == "fp16" else c
             s.append(f'<circle cx="{x:.1f}" cy="{Y(p["y"]):.1f}" r="4.5" fill="{fill}" stroke="{c}" stroke-width="2"/>')
-            s.append(f'<text x="{x + 7:.1f}" y="{Y(p["y"]) - 7:.1f}" font-size="10" fill="{c}">{p["quant"].upper()}</text>')
+            # nhãn so le trên/dưới điểm để các mức nén có dung lượng gần nhau không đè lên nhau
+            ly_ = Y(p["y"]) - 9 if j % 2 == 0 else Y(p["y"]) + 17
+            s.append(f'<text x="{x + 6:.1f}" y="{ly_:.1f}" font-size="10" fill="{c}" stroke="#ffffff" '
+                     f'stroke-width="3" paint-order="stroke">{p["quant"].upper()}</text>')
         ly = T + 20 + 22 * k
         s.append(f'<circle cx="{W - R + 22}" cy="{ly}" r="5" fill="{c}"/>')
         s.append(f'<text x="{W - R + 34}" y="{ly + 4}" fill="#222">Qwen2.5-{SIZE_NAME.get(size, size)}</text>')
@@ -106,10 +110,14 @@ def main() -> int:
     if vm.exists():
         plot(load(vm, "all_acc", "all_ci_lo", "all_ci_hi"), "Độ chính xác (%)",
              "Vi-MQA dev + valid (1.047 câu): độ chính xác theo mức nén", OUT / "vmlu-mqa-devvalid-accuracy.svg")
-    vq = RES / "vimqa-test-models.csv"
+    # VIMQA chạy trên GPU (--backend cuda) thì dùng bảng của GPU; không trộn CPU với GPU trong một hình
+    vq = RES / "vimqa-test-cuda-models.csv"
+    if not vq.exists():
+        vq = RES / "vimqa-test-models.csv"
     if vq.exists():
         plot(load(vq, "all_f1", "all_f1_ci_lo", "all_f1_ci_hi"), "F1 (%)",
-             "VIMQA gold_only test (1.003 câu): F1 theo mức nén", OUT / "vimqa-test-f1.svg")
+             "VIMQA gold_only test (1.003 câu): F1 theo mức nén" + (" (chạy GPU)" if "cuda" in vq.name else ""),
+             OUT / "vimqa-test-f1.svg")
     return 0
 
 
