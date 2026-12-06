@@ -1,2 +1,3 @@
 time,model,data,n,correct,accuracy,unparsed,prompt_version,max_tokens,seed,run_dir
 20261205-221057,qwen2.5-1.5b-instruct-q4_0.gguf,valid.jsonl,50,25,50.0,1,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-qwen2.5-1.5b-instruct-q4_0-20261205-221057
+20261206-045143,qwen2.5-1.5b-instruct-q4_0.gguf,test.jsonl,9833,,,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-test-format-qwen2.5-1.5b-instruct-q4_0-20261206-045143,format
