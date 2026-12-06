@@ -80,3 +80,22 @@ Sau đó chạy đo bằng `bench/app_bench.sh` (một mô hình) hoặc `bench/
 ## 3. Chấm VMLU trên máy tính
 
 `bench/vmlu_mqa.py` chạy qua `llama-server` của bản build sẵn `b13004` (CPU x64). Dữ liệu Vi-MQA v1.5 tải từ vmlu.ai (cần đăng nhập) và không đưa vào kho này; kết quả trong `bench/results/` chỉ chứa mã câu, đáp án và câu trả lời của mô hình.
+
+VIMQA (đọc hiểu) chạy bằng `bench/vimqa_eval.py`; thêm `--backend cuda` để chạy trên GPU NVIDIA bằng bản build sẵn chính thức `llama-b13004-bin-win-cuda-13.5-x64.zip` cùng `cudart-llama-bin-win-cuda-13.5-x64.zip` (cùng commit, SHA256 trong `bench/models-sha256.txt`).
+
+## 4. llama-server cho Android (kiểm tra câu trả lời trên điện thoại)
+
+Dùng để chấm lại 50 câu Vi-MQA ngay trên A51 và so với máy tính (`bench/a51_vmlu_subset.sh`). Cùng commit và cùng cờ với mục 1, chỉ thêm `-DLLAMA_BUILD_SERVER=ON`, build trong thư mục riêng để không đụng bản llama-bench:
+
+```bash
+cmake -B build-android-server -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8-a -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF \
+  -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_SERVER=ON
+cmake --build build-android-server --target llama-server
+adb shell mkdir -p /data/local/tmp/llama/srv
+adb push build-android-server/bin/llama-server build-android-server/bin/*.so /data/local/tmp/llama/srv/
+```
+
+Quét `llvm-objdump` như mục 1 cũng ra 0 lệnh `sdot/udot/smmla/fmla.8h`. Server chạy trên điện thoại (`-t 4`, `-c 4096`), máy tính gọi qua `adb forward tcp:8095 tcp:8095` và `bench/vmlu_mqa.py --server-url http://127.0.0.1:8095 --tag a51`. Việc này chỉ để so câu trả lời, không dùng để đo tốc độ.

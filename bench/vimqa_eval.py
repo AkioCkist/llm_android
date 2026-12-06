@@ -81,13 +81,19 @@ def is_yesno_question(q: str) -> bool:
     return bool(re.search(r"không\s*\??\s*$", q.strip(), flags=re.IGNORECASE))
 
 
-def build_prompt(it: dict) -> str:
+# Lời dặn cho câu có/không. "dung" là bản chính (v3). "co" chỉ dùng để kiểm tra độ nhạy prompt:
+# đổi "đúng" thành "có" (postprocess vẫn quy "có" về "đúng"), mọi thứ khác giữ nguyên.
+YESNO_INSTR = {"dung": "Đây là câu hỏi có/không: chỉ trả lời \"đúng\" hoặc \"không\".",
+               "co": "Đây là câu hỏi có/không: chỉ trả lời \"có\" hoặc \"không\"."}
+
+
+def build_prompt(it: dict, yesno_instr: str = "dung") -> str:
     paras = []
     for k, (title, sents) in enumerate(zip(it["titles"], it["sentences"]), 1):
         text = " ".join(s.strip() for s in sents if s.strip())
         paras.append(f"Đoạn văn {k} ({title}): {text}")
     if is_yesno_question(it["question"]):
-        instr = "Đây là câu hỏi có/không: chỉ trả lời \"đúng\" hoặc \"không\"."
+        instr = YESNO_INSTR[yesno_instr]
     else:
         instr = "Chỉ trả lời bằng một cụm từ ngắn trích nguyên văn từ đoạn văn, không viết thành câu, không giải thích."
     return ("Đọc các đoạn văn sau rồi trả lời câu hỏi.\n\n" + "\n\n".join(paras) +
@@ -157,7 +163,7 @@ def wait_ready(base: str, proc: subprocess.Popen, timeout: float = 300) -> None:
 
 
 def ask_one(base: str, it: dict, args) -> dict:
-    payload = {"messages": [{"role": "user", "content": build_prompt(it)}], "temperature": 0, "top_k": 1,
+    payload = {"messages": [{"role": "user", "content": build_prompt(it, args.yesno_instr)}], "temperature": 0, "top_k": 1,
                "seed": args.seed, "max_tokens": args.max_tokens, "cache_prompt": False}
     t0 = time.time()
     res = post_json(base + "/v1/chat/completions", payload)
@@ -186,7 +192,11 @@ def run_eval(args) -> int:
     ids = sorted(by_id)
     if args.n and args.n < len(ids):
         ids = sorted(random.Random(args.seed).sample(ids, args.n))
+    if args.only_yesno:
+        ids = [i for i in ids if is_yesno_question(by_id[i]["question"])]
     tag = "" if not args.n or args.n >= len(items) else f"n{args.n}-"
+    if args.yesno_instr != "dung" or args.only_yesno:
+        tag += f"yn-{args.yesno_instr}{'-only' if args.only_yesno else ''}-"
     prefix = f"vimqa-{args.data.stem}-{backend_tag(args)}{tag}{args.model.stem}-"
     run_dir = None
     if args.resume == "auto":
@@ -273,7 +283,7 @@ def run_eval(args) -> int:
     summary = {"model": args.model.name, "data": args.data.name, "n": len(rows), "complete": len(rows) == len(ids),
                **summarize(rows),
                "truncated_at_max_tokens": sum((r.get("completion_tokens") or 0) >= args.max_tokens for r in rows),
-               "prompt_version": PROMPT_VERSION, "chat_template": True, "temperature": 0,
+               "prompt_version": PROMPT_VERSION, "yesno_instr": args.yesno_instr, "only_yesno": args.only_yesno, "chat_template": True, "temperature": 0,
                "max_tokens": args.max_tokens, "seed": args.seed, "threads": args.threads, "parallel": 1,
                "backend": args.backend, "ngl": args.ngl, "server": str(args.server), "server_build": props.get("build_info"),
                "wall_seconds_last_session": round(time.time() - t_start, 1), "run_dir": run_dir.name}
@@ -286,7 +296,7 @@ def run_compare(args) -> int:
     prefix = f"vimqa-{args.data.stem}-{backend_tag(args)}"
     runs = {}
     for name, r in vc.load_runs(args.out, prefix).items():
-        if re.match(r"n\d+-", name) or name.startswith("cuda-"):
+        if re.match(r"n\d+-", name) or name.startswith(("cuda-", "yn-")):
             continue  # lần chạy thử một phần, hoặc lần chạy GPU khi đang so các lần chạy CPU
         runs[name] = r
     if not runs:
@@ -410,6 +420,9 @@ def main() -> int:
                     help="cpu (mặc định, như Vi-MQA) hoặc cuda (GPU NVIDIA)")
     ap.add_argument("--server", type=Path, default=None, help="llama-server.exe (mặc định theo --backend)")
     ap.add_argument("--ngl", default=None, help="số lớp lên GPU (mặc định: 0 với cpu, auto với cuda)")
+    ap.add_argument("--yesno-instr", choices=sorted(YESNO_INSTR), default="dung",
+                    help="lời dặn cho câu có/không (dung = bản chính; co = kiểm tra độ nhạy)")
+    ap.add_argument("--only-yesno", action="store_true", help="chỉ chạy các câu có/không (kiểm tra độ nhạy)")
     ap.add_argument("--n", type=int, default=0, help="số câu (0 = tất cả); chọn ngẫu nhiên cố định bằng seed")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--threads", type=int, default=8)

@@ -196,6 +196,10 @@ def main() -> int:
                     help="free: sinh tự do rồi tách chữ cái; format: ép khuôn 'Đáp án đúng là: X'; "
                          "grammar: ép một chữ cái ngay token đầu")
     ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--server-url", default=None,
+                    help="dùng llama-server đang chạy sẵn (vd. trên điện thoại qua adb forward: http://127.0.0.1:8095); "
+                         "--model khi đó chỉ để ghi tên và kiểm tra server đang chạy đúng tệp")
+    ap.add_argument("--tag", default="", help="nhãn thiết bị chèn vào tên thư mục kết quả (vd. a51)")
     ap.add_argument("--ngl", type=int, default=0, help="số lớp đưa lên GPU (bản CPU: 0)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--resume", default=None,
@@ -226,7 +230,8 @@ def main() -> int:
     else:
         ids = sorted(by_id)
 
-    prefix = f"vmlu-mqa-{args.data.stem}-{args.answer_mode}-{args.model.stem}-"
+    tag = f"{args.tag}-" if args.tag else ""
+    prefix = f"vmlu-mqa-{args.data.stem}-{args.answer_mode}-{tag}{args.model.stem}-"
     run_dir = None
     if args.resume == "auto":
         olds = sorted(d for d in args.out.glob(prefix + "*")
@@ -275,21 +280,32 @@ def main() -> int:
         except json.JSONDecodeError:
             pass
 
-    log = (run_dir / "llama-server.log").open("a", encoding="utf-8")
-    cmd = [str(args.server), "-m", str(args.model), "--port", str(args.port), "--host", "127.0.0.1",
-           "-c", str(args.ctx * args.parallel), "-t", str(args.threads), "-np", str(args.parallel),
-           "-ngl", str(args.ngl), "--temp", "0", "--seed", str(args.seed), "--no-webui"]
-    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    base = f"http://127.0.0.1:{args.port}"
+    if args.server_url:
+        # llama-server chạy sẵn ở nơi khác (ví dụ trên điện thoại, qua adb forward): không tự mở server
+        log, proc = None, None
+        base = args.server_url.rstrip("/")
+    else:
+        log = (run_dir / "llama-server.log").open("a", encoding="utf-8")
+        cmd = [str(args.server), "-m", str(args.model), "--port", str(args.port), "--host", "127.0.0.1",
+               "-c", str(args.ctx * args.parallel), "-t", str(args.threads), "-np", str(args.parallel),
+               "-ngl", str(args.ngl), "--temp", "0", "--seed", str(args.seed), "--no-webui"]
+        proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+        base = f"http://127.0.0.1:{args.port}"
     props = {}
     t_start = time.time()
     try:
-        wait_ready(base, proc)
+        if proc is not None:
+            wait_ready(base, proc)
         try:
-            with urllib.request.urlopen(base + "/props", timeout=10) as r:
+            with urllib.request.urlopen(base + "/props", timeout=30) as r:
                 props = json.loads(r.read().decode("utf-8"))
         except Exception:
-            pass
+            if args.server_url:
+                raise
+        if args.server_url:
+            served = Path(str(props.get("model_path", "")).replace("\\", "/")).name
+            if served != args.model.name:
+                raise RuntimeError(f"Server {base} đang chạy mô hình {served or '?'}, không phải {args.model.name}")
         pool = cf.ThreadPoolExecutor(max_workers=args.parallel)
         try:
             with answers_path.open("a", encoding="utf-8") as fo:
@@ -311,12 +327,13 @@ def main() -> int:
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=20)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        log.close()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            log.close()
 
     rows = [done[i] for i in ids if i in done]
     n = len(rows)
@@ -343,7 +360,8 @@ def main() -> int:
     summary.update({
         "prompt_version": PROMPT_VERSION, "chat_template": True, "temperature": 0,
         "answer_mode": args.answer_mode, "max_tokens": 1 if args.answer_mode == "grammar" else args.max_tokens, "seed": args.seed, "threads": args.threads, "parallel": args.parallel,
-        "ngl": args.ngl, "server": str(args.server), "server_build": props.get("build_info"),
+        "ngl": args.ngl, "server": args.server_url or str(args.server), "server_build": props.get("build_info"),
+        "device": args.tag or "pc",
         "wall_seconds_last_session": round(time.time() - t_start, 1), "run_dir": run_dir.name})
     (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
