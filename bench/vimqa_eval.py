@@ -236,6 +236,12 @@ def run_eval(args) -> int:
                     props = json.loads(r.read().decode("utf-8"))
             except Exception:
                 pass
+            # Một llama-server mồ côi (từ lần chạy bị sập) có thể đang giữ cổng: khi đó server mới không mở
+            # được cổng và câu hỏi sẽ đi nhầm sang server cũ, có thể là MÔ HÌNH KHÁC. Kiểm tra trước khi chấm.
+            served = Path(str(props.get("model_path", ""))).name
+            if proc.poll() is not None or served != args.model.name:
+                raise RuntimeError(f"Cổng {args.port} đang bị một llama-server khác giữ (mô hình: {served or '?'}); "
+                                   f"tắt nó rồi chạy lại (bench/vimqa_all.ps1 tự tắt server mồ côi).")
             with answers_path.open("a", encoding="utf-8") as fo:
                 for k, q in enumerate(todo, 1):
                     row = ask_one(base, by_id[q], args)
