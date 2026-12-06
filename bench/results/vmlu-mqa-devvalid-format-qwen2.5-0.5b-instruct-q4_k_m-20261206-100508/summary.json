@@ -1,0 +1,50 @@
+{
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "data": "devvalid.jsonl",
+  "n": 1047,
+  "complete": true,
+  "unparsed": 0,
+  "pred_distribution": {
+    "B": 350,
+    "C": 188,
+    "A": 287,
+    "D": 222
+  },
+  "correct": 372,
+  "accuracy": 35.53,
+  "by_category": {
+    "Humanities": {
+      "correct": 116,
+      "n": 324,
+      "accuracy": 35.8
+    },
+    "Other": {
+      "correct": 59,
+      "n": 156,
+      "accuracy": 37.82
+    },
+    "STEM": {
+      "correct": 125,
+      "n": 383,
+      "accuracy": 32.64
+    },
+    "Social Science": {
+      "correct": 72,
+      "n": 184,
+      "accuracy": 39.13
+    }
+  },
+  "prompt_version": "vmlu-acl2025-bang10-0shot-nocot-v1",
+  "chat_template": true,
+  "temperature": 0,
+  "answer_mode": "format",
+  "max_tokens": 16,
+  "seed": 2026,
+  "threads": 8,
+  "parallel": 1,
+  "ngl": 0,
+  "server": "C:\\Users\\doubl\\dev\\llama-bin\\b13004-cpu-x64\\llama-server.exe",
+  "server_build": "b13004-a105b1924",
+  "wall_seconds_last_session": 471.1,
+  "run_dir": "vmlu-mqa-devvalid-format-qwen2.5-0.5b-instruct-q4_k_m-20261206-100508"
+}

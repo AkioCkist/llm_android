@@ -1,3 +1,16 @@
 time,model,data,n,correct,accuracy,unparsed,prompt_version,max_tokens,seed,run_dir
 20261205-221057,qwen2.5-1.5b-instruct-q4_0.gguf,valid.jsonl,50,25,50.0,1,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-qwen2.5-1.5b-instruct-q4_0-20261205-221057
 20261206-045143,qwen2.5-1.5b-instruct-q4_0.gguf,test.jsonl,9833,,,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-test-format-qwen2.5-1.5b-instruct-q4_0-20261206-045143,format
+20261206-095138,qwen2.5-1.5b-instruct-q4_0.gguf,devvalid.jsonl,1047,504,48.14,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q4_0-20261206-095138,format
+20261206-100508,qwen2.5-0.5b-instruct-q4_k_m.gguf,devvalid.jsonl,1047,372,35.53,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-0.5b-instruct-q4_k_m-20261206-100508,format
+20261206-101259,qwen2.5-1.5b-instruct-q4_k_m.gguf,devvalid.jsonl,1047,505,48.23,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q4_k_m-20261206-101259,format
+20261206-102707,qwen2.5-1.5b-instruct-q8_0.gguf,devvalid.jsonl,1047,510,48.71,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q8_0-20261206-102707,format
+20261206-105023,qwen2.5-3b-instruct-q4_k_m.gguf,devvalid.jsonl,1047,585,55.87,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-3b-instruct-q4_k_m-20261206-105023,format
+20261206-124032,qwen2.5-0.5b-instruct-fp16.gguf,devvalid.jsonl,1047,374,35.72,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-0.5b-instruct-fp16-20261206-124032,format
+20261206-125204,qwen2.5-1.5b-instruct-fp16.gguf,devvalid.jsonl,1047,507,48.42,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-fp16-20261206-125204,format
+20261206-131540,qwen2.5-3b-instruct-fp16-00001-of-00002.gguf,devvalid.jsonl,1047,590,56.35,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-3b-instruct-fp16-00001-of-00002-20261206-131540,format
+20261206-140324,qwen2.5-1.5b-instruct-q2_k.gguf,devvalid.jsonl,1047,384,36.68,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q2_k-20261206-140324,format
+20261206-141528,qwen2.5-1.5b-instruct-q3_k_m.gguf,devvalid.jsonl,1047,474,45.27,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q3_k_m-20261206-141528,format
+20261206-142650,qwen2.5-1.5b-instruct-q5_k_m.gguf,devvalid.jsonl,1047,498,47.56,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q5_k_m-20261206-142650,format
+20261206-143915,qwen2.5-1.5b-instruct-q6_k.gguf,devvalid.jsonl,1047,501,47.85,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-1.5b-instruct-q6_k-20261206-143915,format
+20261206-145233,qwen2.5-3b-instruct-q4_0.gguf,devvalid.jsonl,1047,579,55.3,0,vmlu-acl2025-bang10-0shot-nocot-v1,16,2026,vmlu-mqa-devvalid-format-qwen2.5-3b-instruct-q4_0-20261206-145233,format

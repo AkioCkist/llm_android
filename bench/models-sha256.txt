@@ -13,6 +13,17 @@ dcd819ff094852c38faba6873d8ff0c9d51eadb2844539e52042ae5d647bbfdb  qwen2.5-1.5b-i
 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  qwen2.5-1.5b-instruct-q4_k_m.gguf
 d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8  qwen2.5-1.5b-instruct-q8_0.gguf
 626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d  qwen2.5-3b-instruct-q4_k_m.gguf
+# Thêm ngày 06/12/2026 cho phần chất lượng (RQ1): FP16 làm mốc và các mức nén khác (cùng 3 repo trên;
+# SHA256 khớp lfs.oid của Hugging Face). Tệp 3B FP16 chia 2 phần, llama.cpp nạp bằng phần 00001.
+8e0ae26000627ed62de0e78e41860af70094558b9d2913385c842a6aa06cf3fc  qwen2.5-0.5b-instruct-fp16.gguf
+fc89e330deb3fd8fa560f1c0f35a1e2b8da96d59e13445559ed190307a6f5649  qwen2.5-1.5b-instruct-fp16.gguf
+abfbd7569b55de1549c95b052a8e933556e28676607dee3e4ee87920c005ac71  qwen2.5-3b-instruct-fp16-00001-of-00002.gguf
+f54c631133d77afa1b5e206cca90196652269be3e8992adb8289c6297afdd476  qwen2.5-3b-instruct-fp16-00002-of-00002.gguf
+5ede348e91ce1e7a330926ec5b202c27b864d065149dc463257fde1f98865b3a  qwen2.5-1.5b-instruct-q2_k.gguf
+58cb5c05ecef48e82961f1a2be6544145ea26136f69dddda4bbbd092f0e4b993  qwen2.5-1.5b-instruct-q3_k_m.gguf
+b46661073c18e5b56a41fa320975f866a00def1ff08feef4718e013258896f8c  qwen2.5-1.5b-instruct-q5_k_m.gguf
+e16d94f3b1eb243f6f6be9eee51090ef5dfd741324394fd5b6e0e425c33df5c7  qwen2.5-1.5b-instruct-q6_k.gguf
+670d82d0fbee6289b661eb323612c65bd2e97ec8c65cdbd9131aa44d30e9816a  qwen2.5-3b-instruct-q4_0.gguf
 
 # Công cụ tải về
 b77d931d78768aa0647e55a594d1fe3edb94f515d57c753e6e7e7c7d85820b94  llama-b13004-bin-win-cpu-x64.zip

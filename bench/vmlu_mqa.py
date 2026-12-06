@@ -22,7 +22,13 @@ của mô hình, không lưu nội dung câu hỏi.
 
 Tập test của VMLU ẩn đáp án: khi dữ liệu không có đáp án, script chỉ sinh câu trả lời và ghi
 submission.csv (id,answer) để sinh viên tự nộp lên https://vmlu.ai/submit (kết quả chỉ người nộp xem).
-Chạy dài có thể ngắt rồi chạy tiếp bằng --resume <thư mục kết quả>.
+Chạy dài có thể ngắt rồi chạy tiếp:
+- Câu trả lời được ghi xuống answers.jsonl ngay sau từng câu, nên Ctrl+C, đóng cửa sổ hay tắt máy
+  chỉ mất câu đang chạy dở.
+- --resume auto: tìm thư mục kết quả mới nhất cùng tệp dữ liệu, cùng mô hình, cùng --answer-mode
+  trong --out. Nếu chưa xong thì chạy tiếp các câu còn thiếu; nếu đã xong thì bỏ qua; nếu chưa có thì
+  chạy mới. Dùng được cho cả vòng lặp nhiều mô hình (xem bench/vmlu_mqa_all.ps1).
+- --resume <thư mục kết quả>: chạy tiếp đúng thư mục đó.
 
 Ví dụ:
   python -I bench/vmlu_mqa.py --data C:/Users/doubl/dev/data/vmlu/vi-mqa-v1.5/valid.jsonl \
@@ -192,7 +198,9 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--ngl", type=int, default=0, help="số lớp đưa lên GPU (bản CPU: 0)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--resume", type=Path, default=None, help="thư mục kết quả cũ để chạy tiếp")
+    ap.add_argument("--resume", default=None,
+                    help="'auto': chạy tiếp thư mục mới nhất cùng dữ liệu, mô hình, answer-mode (bỏ qua nếu đã xong, "
+                         "chạy mới nếu chưa có); hoặc đường dẫn thư mục kết quả cũ")
     args = ap.parse_args()
 
     items = load_items(args.data)
@@ -218,22 +226,54 @@ def main() -> int:
     else:
         ids = sorted(by_id)
 
-    if args.resume:
-        run_dir = args.resume
+    prefix = f"vmlu-mqa-{args.data.stem}-{args.answer_mode}-{args.model.stem}-"
+    run_dir = None
+    if args.resume == "auto":
+        olds = sorted(d for d in args.out.glob(prefix + "*")
+                      if d.is_dir() and re.fullmatch(r"\d{8}-\d{6}", d.name[len(prefix):]))
+        if olds:
+            run_dir = olds[-1]
+            print(f"--resume auto: dùng thư mục {run_dir.name}")
+        else:
+            print("--resume auto: chưa có lần chạy nào, chạy mới")
+    elif args.resume:
+        run_dir = Path(args.resume)
+        if not run_dir.is_dir():
+            print(f"Không thấy thư mục {run_dir}", file=sys.stderr)
+            return 2
+    if run_dir is not None:
         stamp = run_dir.name.rsplit("-", 2)[-2] + "-" + run_dir.name.rsplit("-", 1)[-1]
     else:
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        run_dir = args.out / f"vmlu-mqa-{args.data.stem}-{args.answer_mode}-{args.model.stem}-{stamp}"
+        run_dir = args.out / f"{prefix}{stamp}"
     run_dir.mkdir(parents=True, exist_ok=True)
     answers_path = run_dir / "answers.jsonl"
     done = {}
     if answers_path.exists():
-        for line in answers_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
+        raw = answers_path.read_text(encoding="utf-8")
+        bad = 0
+        for line in raw.splitlines():
+            if not line.strip():
+                continue
+            try:
                 r = json.loads(line)
                 done[r["id"]] = r
+            except (json.JSONDecodeError, KeyError):
+                bad += 1  # dòng ghi dở khi bị tắt ngang
+        if bad or (raw and not raw.endswith("\n")):
+            print(f"Bỏ {bad} dòng hỏng trong answers.jsonl (ghi dở khi bị ngắt), ghi lại tệp sạch")
+            answers_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in done.values()),
+                                    encoding="utf-8")
     todo = [i for i in ids if i not in done]
     print(f"{len(ids)} câu, đã có {len(done)}, còn {len(todo)}; kết quả: {run_dir}")
+    old_summary = run_dir / "summary.json"
+    if not todo and old_summary.exists():
+        try:
+            if json.loads(old_summary.read_text(encoding="utf-8")).get("complete"):
+                print("Đã chạy xong từ trước, bỏ qua.")
+                return 0
+        except json.JSONDecodeError:
+            pass
 
     log = (run_dir / "llama-server.log").open("a", encoding="utf-8")
     cmd = [str(args.server), "-m", str(args.model), "--port", str(args.port), "--host", "127.0.0.1",
@@ -250,20 +290,26 @@ def main() -> int:
                 props = json.loads(r.read().decode("utf-8"))
         except Exception:
             pass
-        with answers_path.open("a", encoding="utf-8") as fo, \
-                cf.ThreadPoolExecutor(max_workers=args.parallel) as pool:
-            futs = [pool.submit(ask_one, base, by_id[q], args) for q in todo]
-            for k, fut in enumerate(cf.as_completed(futs), 1):
-                row = fut.result()
-                done[row["id"]] = row
-                fo.write(json.dumps(row, ensure_ascii=False) + "\n")
-                fo.flush()
-                if k % 100 == 0 or len(todo) <= 200:
-                    rate = k / (time.time() - t_start)
-                    mark = {True: "✓", False: "✗", None: ""}[row["correct"]]
-                    print(f"[{len(done)}/{len(ids)}] {row['id']} gold={row['gold']} pred={row['pred']} {mark}"
-                          f"  {row['response'].strip()[:40]!r}  ({rate:.2f} câu/s, còn ~{(len(todo) - k) / rate / 60:.0f} phút)",
-                          flush=True)
+        pool = cf.ThreadPoolExecutor(max_workers=args.parallel)
+        try:
+            with answers_path.open("a", encoding="utf-8") as fo:
+                futs = [pool.submit(ask_one, base, by_id[q], args) for q in todo]
+                for k, fut in enumerate(cf.as_completed(futs), 1):
+                    row = fut.result()
+                    done[row["id"]] = row
+                    fo.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    fo.flush()
+                    if k % 100 == 0 or len(todo) <= 200:
+                        rate = k / (time.time() - t_start)
+                        mark = {True: "✓", False: "✗", None: ""}[row["correct"]]
+                        print(f"[{len(done)}/{len(ids)}] {row['id']} gold={row['gold']} pred={row['pred']} {mark}"
+                              f"  {row['response'].strip()[:40]!r}  ({rate:.2f} câu/s, còn ~{(len(todo) - k) / rate / 60:.0f} phút)",
+                              flush=True)
+        except KeyboardInterrupt:
+            print(f"\nĐã dừng (Ctrl+C) ở {len(done)}/{len(ids)} câu; chạy lại với --resume auto để làm tiếp.",
+                  flush=True)
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
     finally:
         proc.terminate()
         try:
