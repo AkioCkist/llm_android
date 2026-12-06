@@ -81,10 +81,12 @@ def is_yesno_question(q: str) -> bool:
     return bool(re.search(r"không\s*\??\s*$", q.strip(), flags=re.IGNORECASE))
 
 
-# Lời dặn cho câu có/không. "dung" là bản chính (v3). "co" chỉ dùng để kiểm tra độ nhạy prompt:
-# đổi "đúng" thành "có" (postprocess vẫn quy "có" về "đúng"), mọi thứ khác giữ nguyên.
+# Lời dặn cho câu có/không. "dung" là bản chính (v3). "co" và "sai" chỉ dùng để kiểm tra độ nhạy prompt:
+# "co" đổi "đúng" thành "có"; "sai" đổi "không" thành "sai" để từ trả lời "không" không trùng với chữ "không"
+# ở cuối câu hỏi (postprocess quy "có" về "đúng", "sai" về "không"), mọi thứ khác giữ nguyên.
 YESNO_INSTR = {"dung": "Đây là câu hỏi có/không: chỉ trả lời \"đúng\" hoặc \"không\".",
-               "co": "Đây là câu hỏi có/không: chỉ trả lời \"có\" hoặc \"không\"."}
+               "co": "Đây là câu hỏi có/không: chỉ trả lời \"có\" hoặc \"không\".",
+               "sai": "Đây là câu hỏi có/không: chỉ trả lời \"đúng\" hoặc \"sai\"."}
 
 
 def build_prompt(it: dict, yesno_instr: str = "dung") -> str:

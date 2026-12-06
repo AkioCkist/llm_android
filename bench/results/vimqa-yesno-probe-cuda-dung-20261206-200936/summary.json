@@ -1,0 +1,217 @@
+{
+  "yesno_instr": "dung",
+  "prompt_version": "vimqa-gold-vi-short-v3",
+  "backend": "cuda",
+  "top_logprobs": 20,
+  "data": "test.jsonl",
+  "results": {
+    "qwen2.5-0.5b-instruct-q4_k_m": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.6439,
+      "auc_ci": [
+        0.5631,
+        0.7238
+      ],
+      "median_score": 0.322,
+      "acc": 0.6546,
+      "acc_yes": 0.704,
+      "acc_no": 0.4259,
+      "balanced_acc": 0.565,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-0.5b-instruct-fp16": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.663,
+      "auc_ci": [
+        0.5835,
+        0.7427
+      ],
+      "median_score": 2.531,
+      "acc": 0.8257,
+      "acc_yes": 1.0,
+      "acc_no": 0.0185,
+      "balanced_acc": 0.5093,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q2_k": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.5102,
+      "auc_ci": [
+        0.4334,
+        0.5901
+      ],
+      "median_score": -0.438,
+      "acc": 0.3914,
+      "acc_yes": 0.32,
+      "acc_no": 0.7222,
+      "balanced_acc": 0.5211,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q3_k_m": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7243,
+      "auc_ci": [
+        0.649,
+        0.7962
+      ],
+      "median_score": 2.331,
+      "acc": 0.8059,
+      "acc_yes": 0.9,
+      "acc_no": 0.3704,
+      "balanced_acc": 0.6352,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q4_0": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7537,
+      "auc_ci": [
+        0.6742,
+        0.8291
+      ],
+      "median_score": 2.748,
+      "acc": 0.8454,
+      "acc_yes": 0.928,
+      "acc_no": 0.463,
+      "balanced_acc": 0.6955,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q4_k_m": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7776,
+      "auc_ci": [
+        0.7041,
+        0.8432
+      ],
+      "median_score": 2.276,
+      "acc": 0.8289,
+      "acc_yes": 0.892,
+      "acc_no": 0.537,
+      "balanced_acc": 0.7145,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q5_k_m": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7736,
+      "auc_ci": [
+        0.6999,
+        0.8422
+      ],
+      "median_score": 3.607,
+      "acc": 0.8322,
+      "acc_yes": 0.936,
+      "acc_no": 0.3519,
+      "balanced_acc": 0.6439,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q6_k": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7627,
+      "auc_ci": [
+        0.6902,
+        0.832
+      ],
+      "median_score": 4.172,
+      "acc": 0.8322,
+      "acc_yes": 0.932,
+      "acc_no": 0.3704,
+      "balanced_acc": 0.6512,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-q8_0": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7653,
+      "auc_ci": [
+        0.6927,
+        0.8353
+      ],
+      "median_score": 5.191,
+      "acc": 0.8421,
+      "acc_yes": 0.948,
+      "acc_no": 0.3519,
+      "balanced_acc": 0.6499,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-1.5b-instruct-fp16": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7655,
+      "auc_ci": [
+        0.6942,
+        0.834
+      ],
+      "median_score": 5.011,
+      "acc": 0.8388,
+      "acc_yes": 0.944,
+      "acc_no": 0.3519,
+      "balanced_acc": 0.6479,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-3b-instruct-q4_0": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7295,
+      "auc_ci": [
+        0.659,
+        0.7932
+      ],
+      "median_score": -7.168,
+      "acc": 0.2993,
+      "acc_yes": 0.156,
+      "acc_no": 0.963,
+      "balanced_acc": 0.5595,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-3b-instruct-q4_k_m": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.7516,
+      "auc_ci": [
+        0.6835,
+        0.8139
+      ],
+      "median_score": -5.937,
+      "acc": 0.3882,
+      "acc_yes": 0.26,
+      "acc_no": 0.9815,
+      "balanced_acc": 0.6207,
+      "no_class_in_topk": 0
+    },
+    "qwen2.5-3b-instruct-fp16-00001-of-00002": {
+      "n": 304,
+      "n_yes": 250,
+      "n_no": 54,
+      "auc": 0.705,
+      "auc_ci": [
+        0.6368,
+        0.7702
+      ],
+      "median_score": -7.606,
+      "acc": 0.3059,
+      "acc_yes": 0.16,
+      "acc_no": 0.9815,
+      "balanced_acc": 0.5707,
+      "no_class_in_topk": 0
+    }
+  }
+}

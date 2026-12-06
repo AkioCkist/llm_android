@@ -14,3 +14,4 @@ bench/results/device-settings-saved.txt
 
 # Log debug của llama-server (vmlu_mqa.py); kết quả đã có trong answers.jsonl / summary.json
 llama-server.log
+*.server.log
