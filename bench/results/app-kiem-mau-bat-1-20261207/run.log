@@ -1,0 +1,37 @@
+15:27:22 == Phiên kiem-mau-bat-1-20261207, chế độ rq2, nhãn pin, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3848404 kB
+pin: 89%  nhiet_pin: 337 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.6, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3873612 kB
+pin: 89%  nhiet_pin: 337 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.3, mType=3, mName=SKIN, mStatus=0}
+15:27:34 SHA256 khớp cho 1 tệp.
+15:27:34 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+15:27:34 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 34.4 °C (sau 0s).
+15:27:39 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: mở app (--es mode rq2 --es session kiem-mau-bat-1-20261207 --ei round 1 --ei order 1 --es label pin --es model qwen2.5-1.5b-instruct-q4_0.gguf --es prompts 128 --ei reps 5 --ei baseline_s 10 --ei after_s 5 --ei sample_ms 100)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 336
+WaitTime: 340
+Complete
+    topResumedActivity=ActivityRecord{2752ae0 u0 com.example.llama.aichat/com.example.llama.MainActivity} t56}
+15:30:22 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: DONE model= (sau 150s); 6 lượt
+Thermal Status: 2
+	Temperature{mValue=41.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.0, mType=3, mName=SKIN, mStatus=2}
+15:30:23 Đã kéo kết quả về bench/results/app-kiem-mau-bat-1-20261207
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0

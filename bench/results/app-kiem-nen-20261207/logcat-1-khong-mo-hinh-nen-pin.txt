@@ -1,0 +1,7 @@
+--------- beginning of main
+12-07 15:20:25.441 27453 27485 I ai-chat : Loading backends from /data/app/~~UMKtZzIgACzmZgk1jQwWtg==/com.example.llama.aichat-wfMA4prCqoJ7CM9-FZD4pQ==/lib/arm64
+12-07 15:20:25.466 27453 27485 I ai-chat : load_backend: loaded CPU backend from /data/app/~~UMKtZzIgACzmZgk1jQwWtg==/com.example.llama.aichat-wfMA4prCqoJ7CM9-FZD4pQ==/lib/arm64/libggml-cpu-android_armv8.0_1.so
+12-07 15:20:25.466 27453 27485 I ai-chat : Backend initiated; Log handler set.
+12-07 15:20:25.472 27453 27486 I ThesisBench: START mode=nen model= session=kiem-nen-20261207 round=1
+12-07 15:20:25.558 27453 27453 W ThesisBench: onTrimMemory level=15
+12-07 15:25:25.594 27453 27486 I ThesisBench: DONE model= tag=1-khong-mo-hinh-nen-pin

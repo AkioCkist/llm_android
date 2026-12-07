@@ -40,10 +40,10 @@ index 0000000..5a2a132
 +<|im_start|>assistant
 diff --git a/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
 new file mode 100644
-index 0000000..f5d52e6
+index 0000000..4ab951b
 --- /dev/null
 +++ b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
-@@ -0,0 +1,397 @@
+@@ -0,0 +1,400 @@
 +package com.example.llama
 +
 +import android.content.BroadcastReceiver
@@ -166,6 +166,9 @@ index 0000000..f5d52e6
 +    fun readInt(path: String): Int = try { File(path).readText().trim().toInt() } catch (_: Exception) { -1 }
 +}
 +
++/** JSONObject không nhận NaN: ghi null khi không có số (ví dụ tắt bộ lấy mẫu). */
++private fun JSONObject.putNum(key: String, v: Double): JSONObject = put(key, if (v.isNaN()) JSONObject.NULL else v)
++
 +private const val F0 = "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq"
 +private const val F4 = "/sys/devices/system/cpu/cpufreq/policy4/scaling_cur_freq"
 +
@@ -283,7 +286,7 @@ index 0000000..f5d52e6
 +        } finally {
 +            sampler?.let { s ->
 +                s.finish()
-+                meta.put("current_update_s", currentUpdateInterval(s))
++                meta.putNum("current_update_s", currentUpdateInterval(s))
 +                meta.put("samples", s.samples.size)
 +            }
 +            File(dir, "meta-${args.tag()}.json").writeText(meta.toString(2))
@@ -297,7 +300,7 @@ index 0000000..f5d52e6
 +        val t0 = SystemClock.elapsedRealtimeNanos()
 +        delay(args.nenS * 1000L)
 +        baselineW = meanPower(t0, SystemClock.elapsedRealtimeNanos())
-+        meta.put("cong_suat_nen_w", baselineW)
++        meta.putNum("cong_suat_nen_w", baselineW)
 +    }
 +
 +    private suspend fun runModel(meta: JSONObject) {
@@ -318,7 +321,7 @@ index 0000000..f5d52e6
 +        log("Đo công suất nền ${args.baselineS} giây")
 +        delay(args.baselineS * 1000L)
 +        baselineW = meanPower(tb, SystemClock.elapsedRealtimeNanos())
-+        meta.put("cong_suat_nen_w", baselineW)
++        meta.putNum("cong_suat_nen_w", baselineW)
 +
 +        repeat(args.warmup) { runRep(128, prompt128, warmup = true) }
 +        if (args.mode == "rq3") {
@@ -332,7 +335,7 @@ index 0000000..f5d52e6
 +        val ta = SystemClock.elapsedRealtimeNanos()
 +        delay(args.afterS * 1000L)
 +        afterW = meanPower(ta, SystemClock.elapsedRealtimeNanos())
-+        meta.put("cong_suat_nen_sau_w", afterW)
++        meta.putNum("cong_suat_nen_sau_w", afterW)
 +    }
 +
 +    private fun readPrompt(n: Int) =

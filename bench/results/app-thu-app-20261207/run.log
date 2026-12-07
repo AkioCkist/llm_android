@@ -47,3 +47,10 @@ Thermal Status: 0
   screen_off_timeout=30000
   screen_brightness_mode=1
   stay_on_while_plugged_in=0
+15:03:24 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: HET_GIO (sau 2700s); 0 lượt
+15:03:24 CẢNH BÁO: 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin chưa xong, chạy lại cùng lệnh để làm lại lần này.
+Thermal Status: 0
+	Temperature{mValue=33.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.1, mType=3, mName=SKIN, mStatus=0}
+15:03:26 Đã kéo kết quả về bench/results/app-thu-app-20261207
+Không có bản lưu bench/results/device-settings-saved.txt, không khôi phục gì.

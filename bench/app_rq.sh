@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Chạy một phiên đo RQ2/RQ3 bằng app benchmark (đặc tả: bench/android/dac-ta-app-benchmark.md).
-#   ANDROID_SERIAL=192.168.2.61:5555 bash bench/app_rq.sh <phiên> <rq2|rq3|nen> <pin|sac> [số vòng] [tệp.gguf ...]
+#   ANDROID_SERIAL=192.168.2.61:5555 bash bench/app_rq.sh <phiên> <rq2|rq2nghi|rq3|nen> <pin|sac> [số vòng] [tệp.gguf ...]
+# rq2 = bảng A (các lượt nối nhau, máy nóng dần); rq2nghi = bảng B (trước mỗi lượt chờ máy nguội về mức lúc đầu).
 # Ví dụ:
 #   bash bench/app_rq.sh 20270115-pin rq2 pin 2                 # 6 cấu hình RQ2 × 2 vòng, mỗi vòng xáo thứ tự
+#   bash bench/app_rq.sh 20270116-nghi rq2nghi pin 1            # cùng 6 cấu hình, có nghỉ cho nguội giữa các lượt
 #   bash bench/app_rq.sh 20270120-rq3 rq3 pin 1                 # 3 cấu hình RQ3, chạy liên tục 20 phút mỗi cấu hình
 #   REPS=1 bash bench/app_rq.sh thu-app rq2 pin 1 qwen2.5-1.5b-instruct-q4_0.gguf   # chạy thử một cấu hình
 # Biến tuỳ chọn: REPS (5), WARMUP (1), MINUTES (20), BASELINE_S (60), AFTER_S (30), SAMPLE_MS (100), NEN_S (300),
-# PROMPTS (128,512).
+# PROMPTS (128,512), NGHI_MIN_S (20), NGHI_MAX_S (600), NGHI_TOL (0.02; headroom được vượt mức tham chiếu).
 # Chạy lại đúng lệnh cũ sau khi bị ngắt: lần mở app nào đã xong (meta có "done": true) thì bỏ qua,
 # lần dở thì app tự xoá dòng cũ và chạy lại cả lần đó.
 set -uo pipefail
@@ -17,11 +19,11 @@ LABEL=${3:?Cần nhãn pin hoặc sac}
 ROUNDS=${4:-1}
 shift $(( $# < 4 ? $# : 4 ))
 case "$MODE" in
-  rq2) DEFAULT=(qwen2.5-0.5b-instruct-q4_k_m.gguf qwen2.5-1.5b-instruct-q4_0.gguf qwen2.5-1.5b-instruct-q4_k_m.gguf
+  rq2|rq2nghi) DEFAULT=(qwen2.5-0.5b-instruct-q4_k_m.gguf qwen2.5-1.5b-instruct-q4_0.gguf qwen2.5-1.5b-instruct-q4_k_m.gguf
                 qwen2.5-1.5b-instruct-q5_k_m.gguf qwen2.5-1.5b-instruct-q8_0.gguf qwen2.5-3b-instruct-q4_0.gguf) ;;
   rq3) DEFAULT=(qwen2.5-1.5b-instruct-q4_0.gguf qwen2.5-1.5b-instruct-q8_0.gguf qwen2.5-3b-instruct-q4_0.gguf) ;;
   nen) DEFAULT=("") ;;
-  *) echo "Chế độ không hợp lệ: $MODE"; exit 1 ;;
+  *) echo "Chế độ không hợp lệ: $MODE (rq2, rq2nghi, rq3, nen)"; exit 1 ;;
 esac
 if [ $# -gt 0 ]; then MODELS=("$@"); else MODELS=("${DEFAULT[@]}"); fi
 
@@ -77,12 +79,15 @@ for r in $(seq 1 "$ROUNDS"); do
     extras="--es mode $MODE --es session $SESSION --ei round $r --ei order $i --es label $LABEL"
     [ -n "$m" ] && extras="$extras --es model $m"
     [ -n "${PROMPTS:-}" ] && extras="$extras --es prompts $PROMPTS"
-    for v in REPS:reps WARMUP:warmup MINUTES:minutes BASELINE_S:baseline_s AFTER_S:after_s SAMPLE_MS:sample_ms NEN_S:nen_s; do
+    for v in REPS:reps WARMUP:warmup MINUTES:minutes BASELINE_S:baseline_s AFTER_S:after_s SAMPLE_MS:sample_ms NEN_S:nen_s NGHI_MIN_S:nghi_min_s NGHI_MAX_S:nghi_max_s; do
       name=${v%%:*}; [ -n "${!name:-}" ] && extras="$extras --ei ${v#*:} ${!name}"
     done
+    [ -n "${NGHI_TOL:-}" ] && extras="$extras --ef nghi_tol $NGHI_TOL"
     say "[$r/$i] $tag: mở app ($extras)"
     sh_ "am start -W -n $PKG/com.example.llama.MainActivity $extras" | tee -a "$LOG" >/dev/null
     lim=$((45*60)); [ "$MODE" = rq3 ] && lim=$(( (${MINUTES:-20} + 20) * 60 ))
+    # rq2nghi: thêm thời gian nghỉ tối đa cho mỗi lượt đo.
+    [ "$MODE" = rq2nghi ] && lim=$(( 45*60 + ${REPS:-5} * $(echo "${PROMPTS:-128,512}" | tr ',' ' ' | wc -w) * ${NGHI_MAX_S:-600} ))
     t=0; st=""
     until [ -n "$st" ]; do
       sleep 15; t=$((t+15))

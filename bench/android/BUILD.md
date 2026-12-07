@@ -62,7 +62,7 @@ Dùng app mẫu `examples/llama.android` của llama.cpp, áp bản sửa `llama
 - App benchmark RQ2/RQ3 (thêm ngày 07/12/2026, đặc tả `dac-ta-app-benchmark.md`):
   - `lib/src/main/cpp/ai_chat.cpp`: `prepareBench(n_ctx)` tạo context với n_ctx do phép đo đặt; `benchRequest0` đo một lượt (đọc prompt, sinh đúng n token greedy, mốc `CLOCK_BOOTTIME`); `benchPhase0` cho biết đang đọc prompt hay sinh; `benchInfo0` mô tả mô hình, context, biến thể CPU.
   - `InferenceEngine.kt`, `InferenceEngineImpl.kt`: đưa các hàm trên ra Kotlin.
-  - `app/.../BenchSession.kt` (mới): đọc tham số từ `am start`, luồng lấy mẫu định kỳ, chạy các lượt theo chế độ `rq2`, `rq3`, `nen`, ghi `luot.csv`, `mau-*.csv`, `meta-*.json` vào `files/results/<phiên>/`.
+  - `app/.../BenchSession.kt` (mới): đọc tham số từ `am start`, luồng lấy mẫu định kỳ, chạy các lượt theo chế độ `rq2`, `rq2nghi` (nghỉ cho nguội trước mỗi lượt), `rq3`, `nen`, ghi `luot.csv`, `mau-*.csv`, `meta-*.json` vào `files/results/<phiên>/`.
   - `MainActivity.kt`: mở phiên đo khi có `--es mode`, giữ màn hình sáng, theo dõi `onPause` và `onTrimMemory`.
   - `app/src/main/assets/prompts/vi-128.txt`, `vi-512.txt`: prompt cố định (bản sao và nguồn ở `prompts/` trong thư mục này).
 
@@ -81,7 +81,7 @@ adb shell am start -n com.example.llama.aichat/com.example.llama.MainActivity   
 adb push <tệp.gguf> /sdcard/Android/data/com.example.llama.aichat/files/
 ```
 
-Sau đó chạy đo bằng `bench/app_bench.sh` (một mô hình) hoặc `bench/app_bench_all.sh` (cả 5 mô hình) cho kiểu đo thử Lần 4–5, hoặc `bench/app_rq.sh` cho phiên đo RQ2/RQ3 (cách dùng ở đầu script). Bản build app trong `bench/models-sha256.txt` ghi theo ngày.
+Sau đó chạy đo bằng `bench/app_bench.sh` (một mô hình) hoặc `bench/app_bench_all.sh` (cả 5 mô hình) cho kiểu đo thử Lần 4–5, hoặc `bench/app_rq.sh` cho phiên đo RQ2/RQ3 (cách dùng ở đầu script); tổng hợp bảng A/B của RQ2 bằng `bench/tong_hop_rq2.py`. Bản build app trong `bench/models-sha256.txt` ghi theo ngày.
 
 ## 3. Chấm VMLU trên máy tính
 

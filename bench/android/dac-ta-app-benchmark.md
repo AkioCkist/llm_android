@@ -85,6 +85,10 @@ Máy tính (script mới `bench/app_rq.sh`, dựa trên `app_bench.sh`) làm tr�
 
 Một **vòng** là 6 cấu hình RQ2 theo thứ tự xáo ngẫu nhiên (ghi seed vào tệp tổng hợp). Chạy **2 vòng**, mỗi vòng xáo lại, nên mỗi cấu hình có 10 lượt cho mỗi độ dài prompt như đề cương. Được cắm sạc giữa hai vòng; sau khi sạc phải chờ nguội lại.
 
+**Chế độ `rq2nghi`** (bảng B, thêm ngày 07/12/2026 sau bước 10): như `rq2`, nhưng trước mỗi lượt đo app chờ máy nguội về mức lúc bắt đầu. Mức tham chiếu là `getThermalHeadroom(10)` đọc ngay sau pha nền (ghi `headroom_ref` vào `meta.json`). App nghỉ tới khi trạng thái nhiệt bằng 0 và headroom không quá mức tham chiếu + 0,02, ít nhất 20 giây, nhiều nhất 600 giây; lượt hết 600 giây mà chưa nguội vẫn đo, ghi `nghi_dat = 0`. Pha nghỉ ghi trong `mau.csv` là `nghi_cho`. Lý do: bước 10 cho thấy máy giảm xung vì nhiệt chỉ sau khoảng 1 phút, nên tốc độ ở `rq2` tụt 5–9% qua các lượt (mục 12).
+
+**Báo kết quả RQ2 thành 2 bảng** (chốt 07/12/2026): bảng A từ `rq2` (dùng liên tục, máy nóng dần, giống người dùng chat liên tục) và bảng B từ `rq2nghi` (mỗi lượt bắt đầu từ máy nguội, là giới hạn trên). Cùng 6 cấu hình, 2 vòng, cùng prompt. Kết luận "dùng được" lấy theo bảng A; bảng B để so với các bài báo đo ngắn lúc máy nguội và để biết nhiệt làm mất bao nhiêu tốc độ. Bảng tổng hợp do `bench/tong_hop_rq2.py` tính (J/token theo mục 3, tích phân hình thang từ `mau.csv`), đưa vào tab "Kết quả RQ2" của sheet.
+
 **Chế độ `rq3`** (chạy liên tục): sau công suất nền và lượt khởi động, lặp prompt 128 + sinh 128 không nghỉ trong 20 phút (cố định thời gian để các cấu hình chịu nhiệt như nhau; số lượt khác nhau giữa cấu hình). Mỗi cấu hình RQ3 chạy riêng, máy nguội hoàn toàn trước mỗi lần, pin ≥ 50%. Phân tích: tốc độ sinh mỗi lượt so với trung bình 3 lượt đầu; "bắt đầu giảm" là lượt đầu tiên mà 2 lượt liên tiếp thấp hơn 90% mức đó.
 
 **Chế độ `nen`**: chỉ đo công suất nền 5 phút với app mở, không nạp mô hình, để kiểm tra bộ đo (bước 10).
@@ -102,7 +106,7 @@ adb shell am start -n com.example.llama.aichat/com.example.llama.MainActivity \
   --ei gen 128 --es prompts 128,512 --ei baseline_s 60 --ei sample_ms 100 --es label pin
 ```
 
-`mode`: `rq2` | `rq3` | `nen`; với `rq3` thêm `--ei minutes 20`. Thiếu tham số thì dùng giá trị ở trên.
+`mode`: `rq2` | `rq2nghi` | `rq3` | `nen`; với `rq3` thêm `--ei minutes 20`; với `rq2nghi` có thể đổi `--ei nghi_min_s 20 --ei nghi_max_s 600 --ef nghi_tol 0.02`. Thiếu tham số thì dùng giá trị ở trên.
 
 ## 7. Tệp kết quả
 
@@ -114,7 +118,7 @@ Mỗi phiên một thư mục `files/results/<session>/` trên máy, script kéo
 
 | Cột | Ý nghĩa |
 | --- | --- |
-| `phien, vong, thu_tu, mo_hinh, nhan, che_do` | Mã phiên, số vòng, thứ tự cấu hình trong vòng, tệp GGUF, `pin`/`sac`, `rq2`/`rq3` |
+| `phien, vong, thu_tu, mo_hinh, nhan, che_do` | Mã phiên, số vòng, thứ tự cấu hình trong vòng, tệp GGUF, `pin`/`sac`, `rq2`/`rq2nghi`/`rq3` |
 | `luot, khoi_dong, prompt_muc_tieu, hop_le, ly_do` | Số lượt; 1 nếu là lượt khởi động; 128 hoặc 512; 1/0 và lý do nếu không hợp lệ |
 | `t_bat_dau_ns, t_tach_xong_ns, t_doc_xong_ns, t_token_dau_ns, t_ket_thuc_ns` | Mốc `CLOCK_BOOTTIME` |
 | `n_prompt, n_sinh, n_eog, bam_token` | Số token prompt thực tế, số token sinh, số lần greedy chọn token kết thúc (vẫn sinh tiếp), mã băm FNV-1a của dãy token sinh ra (cùng prompt phải ra cùng mã) |
@@ -124,8 +128,9 @@ Mỗi phiên một thư mục `files/results/<session>/` trên máy, script kéo
 | `pin_dau, pin_cuoi, sac_dau, sac_cuoi` | Mức pin (%), trạng thái sạc (`EXTRA_PLUGGED`, 0 là không sạc) |
 | `nhiet_tt_dau, nhiet_tt_cuoi, headroom_dau, headroom_cuoi, nhiet_pin_dau, nhiet_pin_cuoi` | Nhiệt. `headroom_dau` lấy giá trị cuối lượt trước vì Android trả NaN nếu gọi lại trong khoảng 1 giây |
 | `xung_a73_tb_mhz, xung_a73_min_mhz` | Xung nhân lớn trong pha sinh (để trống nếu xung chỉ có qua adb) |
+| `nghi_s, nghi_dat` | Chỉ ở `rq2nghi`: số giây đã nghỉ trước lượt; 1 nếu đã nguội về mức tham chiếu, 0 nếu hết thời gian nghỉ tối đa |
 
-**`mau-<vòng>-<mô hình>-<chế độ>-<nhãn>.csv`** (mẫu 100 ms, một tệp mỗi lần mở app): `t_ns, pha, dong_ma, dien_ap_mv, cong_suat_w, rss_mb, rss_anon_mb, rss_file_mb, memavail_mb, nhiet_tt, nhiet_pin, xung_a53_mhz, xung_a73_mhz`. `pha` là `nap`, `nen`, `doc`, `sinh`, `nghi`, `nen_sau`.
+**`mau-<vòng>-<mô hình>-<chế độ>-<nhãn>.csv`** (mẫu 100 ms, một tệp mỗi lần mở app): `t_ns, pha, dong_ma, dien_ap_mv, cong_suat_w, rss_mb, rss_anon_mb, rss_file_mb, memavail_mb, nhiet_tt, nhiet_pin, xung_a53_mhz, xung_a73_mhz`. `pha` là `nap`, `nen`, `doc`, `sinh`, `nghi`, `nghi_cho` (chờ nguội ở `rq2nghi`), `nen_sau`.
 
 Trên máy tính thêm `ap.txt` (nhiệt chip qua adb), `freq.txt` nếu bật bộ ghi xung dự phòng, và `run.log` như các lần đo thử.
 
@@ -186,7 +191,7 @@ Sau khi đo, máy vẫn được điều khiển qua adb Wi-Fi (192.168.2.61:555
 
 ## 11. Chạy thử app (07/12/2026)
 
-APK SHA256 `adf9e612…043a8` (ghi trong `bench/models-sha256.txt`). Chạy `REPS=1 BASELINE_S=10 bash bench/app_rq.sh thu-app-20261207b rq2 pin 1 qwen2.5-1.5b-instruct-q4_0.gguf` qua adb Wi-Fi, máy chạy pin (100%), nguội (34 °C). Trọn một lần mở app mất 105 giây. Kết quả trong `bench/results/app-thu-app-20261207*` (lần `…07` là lần đầu với nền 20 giây; lần `…07b` sau khi sửa lỗi headroom).
+APK SHA256 `adf9e612…043a8` (bản trước khi sửa lỗi NaN ở mục 12; nay `bench/models-sha256.txt` ghi bản mới). Chạy `REPS=1 BASELINE_S=10 bash bench/app_rq.sh thu-app-20261207b rq2 pin 1 qwen2.5-1.5b-instruct-q4_0.gguf` qua adb Wi-Fi, máy chạy pin (100%), nguội (34 °C). Trọn một lần mở app mất 105 giây. Kết quả trong `bench/results/app-thu-app-20261207*` (lần `…07` là lần đầu với nền 20 giây; lần `…07b` sau khi sửa lỗi headroom).
 
 | Lượt | Prompt | Chờ chữ đầu (s) | Đọc prompt (token/s) | Sinh (token/s) | RAM đỉnh (MB): tổng / ẩn danh / tệp |
 | --- | --- | --- | --- | --- | --- |
@@ -201,4 +206,34 @@ Tốc độ lấy từ lần `…07b`; lần `…07` ra gần như cùng số (s
 - Bộ lấy mẫu: 1.175 mẫu, khoảng cách trung vị 100,0 ms, lớn nhất 228 ms. Công suất trung vị: nền 0,48 W, đọc prompt 3,6 W, sinh 3,6 W, nền sau 0,53 W. Năng lượng thô lượt prompt 128 khoảng 81–85 J, prompt 512 khoảng 145 J. Dòng điện trong app đổi giá trị trung bình mỗi 0,42 giây.
 - RAM: phần ẩn danh khoảng 880 MB với Q4_0 lớn hơn nhiều so với KV cache (khoảng 60 MB ở n_ctx 2048). `system_info` báo `REPACK = 1`: llama.cpp chép lại trọng số Q4_0 sang dạng xếp xen kẽ cho NEON, nên trọng số nằm hai lần (ánh xạ tệp + bản chép). Đây có thể là một lý do Q4_0 đọc prompt nhanh; khi phân tích RAM cần báo cả hai phần. Chưa kiểm chứng.
 - Đã sửa sau lần đầu: script không nhận dòng DONE (bộ lọc logcat ghi tag hai lần), `headroom_dau` trống.
-- Chưa làm (bước 10): đo chi phí bộ lấy mẫu (`SAMPLE_MS=0`), chế độ `nen` 5 phút, thử dừng giữa chừng trong lúc app đang chạy, chép 1,5B Q5_K_M và 3B Q4_0 lên máy (chưa có trên máy).
+- Các phép kiểm còn lại làm ở bước 10 (mục 12).
+
+## 12. Kiểm tra app, bước 10 (07/12/2026)
+
+APK SHA256 `0eb4adf4…c45d9` (`bench/models-sha256.txt`). Máy chạy pin (88% xuống 73%), adb Wi-Fi, chờ nguội trước mỗi lần mở app. Kết quả trong `bench/results/app-kiem-*-20261207`.
+
+| Kiểm tra (mục 8) | Kết quả |
+| --- | --- |
+| Dừng rồi chạy tiếp | **Đạt.** `am force-stop` sau lượt 2; script báo `APP_DA_TAT`; chạy lại đúng lệnh thì app xoá 2 dòng dở, đo lại trọn lần mở app, ra đúng 5 lượt, không trùng (`app-kiem-dung2`). |
+| Công suất nền | **Đạt.** Chế độ `nen` 5 phút: 0,51 W, độ lệch chuẩn của 30 trung bình 10 giây 9,0% (< 10%) (`app-kiem-nen`). |
+| Dấu, đơn vị, chu kỳ dòng điện | **Đạt.** Dòng âm ở cả 3.001 mẫu khi chạy pin (trung vị −121 mA); đổi giá trị mỗi 0,30 giây trong app. |
+| Bộ lấy mẫu không làm chậm | **Đạt.** 1,5B Q4_0, prompt 128, 1 khởi động + 5 lượt, thứ tự tắt → bật → bật → tắt (`app-kiem-mau3-*`): sinh trung bình tắt 7,35, bật 7,31 token/s, chậm hơn 0,6% (< 2%). |
+| Tốc độ khớp Lần 5 | **Đạt một phần** (bảng dưới). Đọc prompt đạt ở cả 4. Sinh ở lượt khởi động (máy nguội) đạt ở cả 4; trung bình 5 lượt chỉ Q8_0 đạt. |
+| Đọc được từ app | **Đạt.** `xung_a73_*`, `rss_*`, `memavail_*` có số khi bật bộ lấy mẫu; `meta.json` ghi nguồn. |
+
+Tốc độ so với Lần 5 (prompt 128, sinh 128; Lần 5 sinh 64 từ context trống), token/s:
+
+| Cấu hình | Đọc Lần 5 | Đọc khởi động / TB 5 lượt | Sinh Lần 5 | Sinh khởi động | Sinh TB 5 lượt | Xung A73 TB (MHz), lượt đầu → cuối | RAM đỉnh (MB): tổng / ẩn danh |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0,5B Q4_K_M | 30,2 | 32,5 / 29,3 | 17,3 | 16,49 (−4,7%) | 15,73 (−9,1%) | 1.961 → 1.846 | 629 / 248 |
+| 1,5B Q4_0 | 23,1 | 24,8 / 22,3 | 7,88 | 7,71 (−2,2%) | 7,33 (−7,0%) | 1.962 → 1.823 | ≈1.950 / 876 |
+| 1,5B Q4_K_M | 10,5 | 11,0 / 10,2 | 6,71 | 6,48 (−3,5%) | 6,25 (−6,9%) | 1.852 → 1.749 | 1.265 / 149 |
+| 1,5B Q8_0 | 17,3 | 18,4 / 16,6 | 5,25 | 5,16 (−1,8%) | 5,01 (−4,6%) | 2.034 → 1.923 | 3.286 / 1.676 |
+
+1,5B Q4_0 lấy trung bình 4 lần mở app của phép kiểm bộ lấy mẫu; xung chỉ từ 2 lần bật.
+
+- **Máy giảm xung vì nhiệt ngay trong một lần mở app.** Mọi cấu hình, kể cả khi tắt bộ lấy mẫu, sinh chậm dần đều qua 6 lượt (khoảng 6% với 1,5B Q4_0). Mức nhiệt lên 2 (moderate) sau 1–2 lượt (khoảng 1 phút), Q8_0 lên 3; xung A73 trung bình tụt 100–150 MHz. App không tự làm chậm: lượt đầu khớp Lần 5, bộ lấy mẫu tốn 0,6%. Phần còn lại của độ lệch là do nay sinh 128 token sau 128 token prompt (0,5B bị nhiều nhất vì attention chiếm tỉ lệ lớn hơn).
+- **Đã chốt (07/12/2026):** coi giảm tốc do nhiệt là hiện tượng thật, không phải lỗi app, và báo RQ2 thành 2 bảng: A dùng liên tục (`rq2`), B nghỉ cho nguội trước mỗi lượt (`rq2nghi`), mục 5.
+- **RAM:** Q4_0 và Q8_0 có phần ẩn danh gần bằng dung lượng tệp, Q4_K_M thì không (149 MB, cỡ KV cache và bộ đệm). Điều này củng cố giả thuyết REPACK ở mục 11 (llama.cpp chép lại trọng số Q4_0, Q8_0 sang dạng xếp xen kẽ).
+- **3B Q4_0 chạy được** (`app-kiem-3b`, 1 lượt mỗi độ dài prompt): nạp 7,6 giây; RAM đỉnh 3.626 MB (1.686 ẩn danh + 1.939 tệp), RAM trống thấp nhất 2.393 MB, không có `onTrimMemory`. Prompt 128: chờ chữ đầu 12,2 s, đọc 10,5, sinh 3,87 token/s; prompt 512: chờ 50,4 s, sinh 3,44 token/s.
+- **Đã sửa:** khi `sample_ms=0`, app ghi NaN vào `meta.json` (JSONException), dừng ngay sau pha nền. Nay ghi `null`. Hai lần chạy `app-kiem-mau-tat-*` (không số `3`) hỏng vì lỗi này; hai lần `app-kiem-mau-bat-*` chạy với APK cũ, giữ để tham khảo.

@@ -1,0 +1,36 @@
+15:18:05 == Phiên kiem-nen-20261207, chế độ nen, nhãn pin, 1 vòng, mô hình: 
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3956168 kB
+pin: 90%  nhiet_pin: 342 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=40.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=3, mName=SKIN, mStatus=1}
+-- Sau khi chuẩn bị
+MemAvailable: 3962076 kB
+pin: 90%  nhiet_pin: 343 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 1
+	Temperature{mValue=39.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.7, mType=3, mName=SKIN, mStatus=1}
+15:18:15 == Vòng 1, thứ tự: 
+15:18:15 [1/1] 1-khong-mo-hinh-nen-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 35.7 °C (sau 120s).
+15:20:22 [1/1] 1-khong-mo-hinh-nen-pin: mở app (--es mode nen --es session kiem-nen-20261207 --ei round 1 --ei order 1 --es label pin)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 320
+WaitTime: 326
+Complete
+    topResumedActivity=ActivityRecord{71aeaef u0 com.example.llama.aichat/com.example.llama.MainActivity} t54}
+15:25:40 [1/1] 1-khong-mo-hinh-nen-pin: DONE model= (sau 300s); 0 lượt
+Thermal Status: 0
+	Temperature{mValue=33.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=34.2, mType=3, mName=SKIN, mStatus=0}
+15:25:40 Đã kéo kết quả về bench/results/app-kiem-nen-20261207
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0

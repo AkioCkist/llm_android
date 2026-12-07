@@ -40,7 +40,7 @@ c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba  cudart-llama-b
 ff48035bf39576cff105c3a5f86a062ffa507c9fe5506658500204266d61c103  llama-bench
 6ded2682e78eb79770e2398663d794c8e8fa4ff9a4aed00211fa4f1fd702ddd5  app-release.apk
 # App benchmark RQ2/RQ3 (07/12/2026, patch có BenchSession.kt; vẫn chạy được chế độ bench_model của Lần 4–5)
-adf9e612e2338f92cb59cf63f94323b6e0af2117561ef0cdb915c75c831043a8  app-release.apk
+0eb4adf42bc6615600d43b67565af48300aba77b154fe0b0ea5f5685071c45d9  app-release.apk
 # llama-server cho Android (BUILD.md mục 4), chỉ dùng để so câu trả lời Vi-MQA trên A51 với máy tính
 fa951928aeefd8b682d87f7c11d79fc0025b6aba7ba320a8118cb333deab358d  llama-server
 6f22e1aa1dfb511e9faf546cc5b6e8e08d89000d35d0f4dcf483adccb097d91d  libllama-server-impl.so

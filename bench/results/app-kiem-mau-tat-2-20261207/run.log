@@ -1,0 +1,38 @@
+15:35:02 == Phiên kiem-mau-tat-2-20261207, chế độ rq2, nhãn pin, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3867380 kB
+pin: 86%  nhiet_pin: 346 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 2
+	Temperature{mValue=42.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=3, mName=SKIN, mStatus=2}
+-- Sau khi chuẩn bị
+MemAvailable: 3872572 kB
+pin: 86%  nhiet_pin: 346 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 2
+	Temperature{mValue=42.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=38.8, mType=3, mName=SKIN, mStatus=2}
+15:35:14 SHA256 khớp cho 1 tệp.
+15:35:14 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+15:35:14 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 35.8 °C (sau 150s).
+15:37:52 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: mở app (--es mode rq2 --es session kiem-mau-tat-2-20261207 --ei round 1 --ei order 1 --es label pin --es model qwen2.5-1.5b-instruct-q4_0.gguf --es prompts 128 --ei reps 5 --ei baseline_s 10 --ei after_s 5 --ei sample_ms 0)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 334
+WaitTime: 340
+Complete
+    topResumedActivity=ActivityRecord{510102 u0 com.example.llama.aichat/com.example.llama.MainActivity} t58}
+15:38:15 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: LOI Forbidden numeric value: NaN (sau 15s); 0 lượt
+15:38:15 CẢNH BÁO: 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin chưa xong, chạy lại cùng lệnh để làm lại lần này.
+Thermal Status: 0
+	Temperature{mValue=35.7, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.8, mType=3, mName=SKIN, mStatus=0}
+15:38:15 Đã kéo kết quả về bench/results/app-kiem-mau-tat-2-20261207
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
