@@ -24,3 +24,14 @@ Activity: com.example.llama.aichat/com.example.llama.MainActivity
 TotalTime: 505
 WaitTime: 515
 Complete
+    topResumedActivity=ActivityRecord{20977e3 u0 com.example.llama.aichat/com.example.llama.MainActivity} t67}
+17:25:28 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-sac: DONE model= (sau 630s); 5 lượt
+Thermal Status: 1
+	Temperature{mValue=39.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.6, mType=3, mName=SKIN, mStatus=1}
+17:25:29 Đã kéo kết quả về bench/results/app-thu-nghi-20261207
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0

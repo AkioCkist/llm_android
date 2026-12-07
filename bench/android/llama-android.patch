@@ -40,10 +40,10 @@ index 0000000..5a2a132
 +<|im_start|>assistant
 diff --git a/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
 new file mode 100644
-index 0000000..4ab951b
+index 0000000..ad1bbe1
 --- /dev/null
 +++ b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
-@@ -0,0 +1,400 @@
+@@ -0,0 +1,453 @@
 +package com.example.llama
 +
 +import android.content.BroadcastReceiver
@@ -76,7 +76,7 @@ index 0000000..4ab951b
 +}
 +
 +class BenchArgs(intent: Intent) {
-+    val mode: String = intent.getStringExtra("mode") ?: "rq2"           // rq2 | rq3 | nen
++    val mode: String = intent.getStringExtra("mode") ?: "rq2"           // rq2 | rq2nghi | rq3 | nen
 +    val model: String = intent.getStringExtra("model") ?: ""
 +    val session: String = intent.getStringExtra("session") ?: "thu"
 +    val round: Int = intent.getIntExtra("round", 1)
@@ -92,6 +92,10 @@ index 0000000..4ab951b
 +    val minutes: Int = intent.getIntExtra("minutes", 20)
 +    val nCtx: Int = intent.getIntExtra("n_ctx", 2048)
 +    val nenS: Int = intent.getIntExtra("nen_s", 300)                   // chế độ nen
++    // Chế độ rq2nghi: trước mỗi lượt đo, chờ máy nguội về mức lúc bắt đầu (headroom đo sau pha nền).
++    val restMinS: Int = intent.getIntExtra("nghi_min_s", 20)
++    val restMaxS: Int = intent.getIntExtra("nghi_max_s", 600)
++    val restTol: Float = intent.getFloatExtra("nghi_tol", 0.02f)
 +
 +    fun tag() = "$round-${model.removeSuffix(".gguf").ifEmpty { "khong-mo-hinh" }}-$mode-$label"
 +
@@ -101,6 +105,7 @@ index 0000000..4ab951b
 +        put("prompts", prompts.joinToString(",")); put("baseline_s", baselineS); put("after_s", afterS)
 +        put("sample_ms", sampleMs); put("label", label); put("minutes", minutes); put("n_ctx", nCtx)
 +        put("nen_s", nenS)
++        put("nghi_min_s", restMinS); put("nghi_max_s", restMaxS); put("nghi_tol", restTol.toDouble())
 +    }
 +}
 +
@@ -241,6 +246,7 @@ index 0000000..4ab951b
 +    private var afterW = Double.NaN
 +    private var rep = 0
 +    private var lastHeadroom = Float.NaN // getThermalHeadroom trả NaN nếu gọi lại trong khoảng 1 giây
++    private var headroomRef = Float.NaN  // rq2nghi: mức headroom lúc máy nguội (cuối pha nền)
 +
 +    private fun log(msg: String) { Log.i(TAG, msg); show(msg) }
 +
@@ -323,12 +329,24 @@ index 0000000..4ab951b
 +        baselineW = meanPower(tb, SystemClock.elapsedRealtimeNanos())
 +        meta.putNum("cong_suat_nen_w", baselineW)
 +
++        val rest = args.mode == "rq2nghi"
++        if (rest) {
++            headroomRef = headroom()
++            meta.putNum("headroom_ref", headroomRef.toDouble())
++            log("Mức nguội tham chiếu: headroom ${f(headroomRef.toDouble(), 3)}")
++        }
++
 +        repeat(args.warmup) { runRep(128, prompt128, warmup = true) }
 +        if (args.mode == "rq3") {
 +            val end = SystemClock.elapsedRealtimeNanos() + args.minutes * 60_000_000_000L
 +            while (SystemClock.elapsedRealtimeNanos() < end) runRep(128, prompt128, warmup = false)
 +        } else {
-+            repeat(args.reps) { for (p in needed) runRep(p, texts.getValue(p), warmup = false) }
++            repeat(args.reps) {
++                for (p in needed) {
++                    val c = if (rest) coolDown() else null
++                    runRep(p, texts.getValue(p), warmup = false, rest = c)
++                }
++            }
 +        }
 +
 +        sampler?.phase = "nen_sau"
@@ -341,7 +359,41 @@ index 0000000..4ab951b
 +    private fun readPrompt(n: Int) =
 +        context.assets.open("prompts/vi-$n.txt").bufferedReader(Charsets.UTF_8).use { it.readText() }
 +
-+    private suspend fun runRep(target: Int, text: String, warmup: Boolean) {
++    /** Đọc headroom, thử lại nếu gọi quá sớm (NaN). */
++    private suspend fun headroom(): Float {
++        repeat(3) {
++            val h = pm.getThermalHeadroom(10)
++            if (!h.isNaN()) { lastHeadroom = h; return h }
++            delay(1100)
++        }
++        return lastHeadroom
++    }
++
++    /**
++     * rq2nghi: chờ tới khi trạng thái nhiệt về 0 và headroom về không quá mức tham chiếu + nghi_tol,
++     * ít nhất nghi_min_s, nhiều nhất nghi_max_s. Trả về (số giây đã nghỉ, đạt mức nguội hay hết giờ).
++     */
++    private suspend fun coolDown(): Pair<Double, Boolean> {
++        sampler?.phase = "nghi_cho"
++        val t0 = SystemClock.elapsedRealtimeNanos()
++        var ok: Boolean
++        while (true) {
++            val h = headroom()
++            val el = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
++            val cool = pm.currentThermalStatus == 0 &&
++                (headroomRef.isNaN() || (!h.isNaN() && h <= headroomRef + args.restTol))
++            ok = cool && el >= args.restMinS
++            if (ok || el >= args.restMaxS) break
++            show("Nghỉ ${el.toInt()} s: headroom ${f(h.toDouble(), 3)} (cần ≤ ${f((headroomRef + args.restTol).toDouble(), 3)}), " +
++                "mức nhiệt ${pm.currentThermalStatus}")
++            delay(2000)
++        }
++        val s = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
++        Log.i(TAG, "NGHI ${f(s, 1)} s dat=$ok headroom=${f(lastHeadroom.toDouble(), 3)}")
++        return Pair(s, ok)
++    }
++
++    private suspend fun runRep(target: Int, text: String, warmup: Boolean, rest: Pair<Double, Boolean>? = null) {
 +        rep++
 +        sampler?.phase = "nghi"
 +        val lvl0 = battery.level; val plug0 = battery.plugged; val th0 = pm.currentThermalStatus
@@ -385,6 +437,7 @@ index 0000000..4ab951b
 +            f(if (w.size > 1) energy else Double.NaN, 3), f(if (w.size > 1) energy / dur else Double.NaN, 4), f(baselineW, 4), w.size,
 +            lvl0, lvl1, plug0, plug1, th0, th1, f(hr0.toDouble(), 3), f(hr1.toDouble(), 3), bt0 / 10.0, bt1 / 10.0,
 +            f(gen.map { it.f4.toDouble() }.average().takeIf { gen.isNotEmpty() }, 0), gen.minOfOrNull { it.f4 } ?: "",
++            f(rest?.first, 1), rest?.let { if (it.second) 1 else 0 } ?: "",
 +        )
 +        appendRow(row)
 +        sampler?.phase = "nghi"
@@ -441,7 +494,7 @@ index 0000000..4ab951b
 +            "ttft_ms,doc_tps,sinh_tps,rss_dinh_mb,rss_anon_dinh_mb,rss_file_dinh_mb,memavail_min_mb,trim_max," +
 +            "nang_luong_tho_j,cong_suat_tb_w,cong_suat_nen_w,so_mau,pin_dau,pin_cuoi,sac_dau,sac_cuoi," +
 +            "nhiet_tt_dau,nhiet_tt_cuoi,headroom_dau,headroom_cuoi,nhiet_pin_dau,nhiet_pin_cuoi," +
-+            "xung_a73_tb_mhz,xung_a73_min_mhz"
++            "xung_a73_tb_mhz,xung_a73_min_mhz,nghi_s,nghi_dat"
 +    }
 +}
 diff --git a/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt b/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt

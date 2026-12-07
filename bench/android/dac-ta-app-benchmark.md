@@ -210,7 +210,7 @@ Tốc độ lấy từ lần `…07b`; lần `…07` ra gần như cùng số (s
 
 ## 12. Kiểm tra app, bước 10 (07/12/2026)
 
-APK SHA256 `0eb4adf4…c45d9` (`bench/models-sha256.txt`). Máy chạy pin (88% xuống 73%), adb Wi-Fi, chờ nguội trước mỗi lần mở app. Kết quả trong `bench/results/app-kiem-*-20261207`.
+APK SHA256 `0eb4adf4…c45d9` (sau đó thêm chế độ `rq2nghi`, bản mới `3fd32e89…dedd7` ghi trong `bench/models-sha256.txt`). Máy chạy pin (88% xuống 73%), adb Wi-Fi, chờ nguội trước mỗi lần mở app. Kết quả trong `bench/results/app-kiem-*-20261207`.
 
 | Kiểm tra (mục 8) | Kết quả |
 | --- | --- |
