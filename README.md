@@ -65,7 +65,6 @@ llm_android/
     ├── a51_vmlu_subset.sh         # Chạy 50 câu Vi-MQA ngay trên A51
     ├── a51_compare.py             # So câu trả lời A51 với máy tính
     ├── thesis_figures.py          # Vẽ hình cho đề cương (matplotlib; PNG và SVG trong results/figures)
-    ├── quality_figures.py         # Bản vẽ hình cũ, chỉ dùng thư viện chuẩn (SVG)
     ├── models-sha256.txt          # SHA256 của mô hình, công cụ và dữ liệu đã dùng
     ├── android/
     │   ├── BUILD.md               # Cách build llama-bench và app llama.android
