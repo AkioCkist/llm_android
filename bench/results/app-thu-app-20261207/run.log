@@ -1,0 +1,49 @@
+14:16:15 == Phiên thu-app-20261207, chế độ rq2, nhãn pin, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3049632 kB
+pin: 100%  nhiet_pin: 325 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=33.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.1, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3397308 kB
+pin: 100%  nhiet_pin: 325 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.5, mType=3, mName=SKIN, mStatus=0}
+14:16:38 SHA256 khớp cho 1 tệp.
+14:16:38 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+14:16:38 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 34.4 °C (sau 0s).
+14:16:46 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin: mở app (--es mode rq2 --es session thu-app-20261207 --ei round 1 --ei order 1 --es label pin --es model qwen2.5-1.5b-instruct-q4_0.gguf --ei reps 1 --ei baseline_s 20 --ei after_s 10)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 462
+WaitTime: 472
+Complete
+14:43:53 == Phiên thu-app-20261207, chế độ rq2, nhãn pin, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã có bản lưu cài đặt gốc từ lần trước, giữ nguyên: bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 2742436 kB
+pin: 97%  nhiet_pin: 334 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=33.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.6, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3789436 kB
+pin: 97%  nhiet_pin: 334 (x0.1 C)  sac_usb: false  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=34.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=33.9, mType=3, mName=SKIN, mStatus=0}
+14:44:04 SHA256 khớp cho 1 tệp.
+14:44:04 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+14:44:05 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-pin đã xong, bỏ qua.
+14:44:05 Đã kéo kết quả về bench/results/app-thu-app-20261207
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0

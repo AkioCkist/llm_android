@@ -1,0 +1,49 @@
+{
+  "args": {
+    "mode": "rq2",
+    "model": "qwen2.5-1.5b-instruct-q4_0.gguf",
+    "session": "thu-app-20261207",
+    "round": 1,
+    "order": 1,
+    "reps": 1,
+    "warmup": 1,
+    "gen": 128,
+    "prompts": "128,512",
+    "baseline_s": 20,
+    "after_s": 10,
+    "sample_ms": 100,
+    "label": "pin",
+    "minutes": 20,
+    "n_ctx": 2048,
+    "nen_s": 300
+  },
+  "device": {
+    "model": "SM-A515F",
+    "android": "13",
+    "sdk": 33,
+    "security_patch": "2023-08-01",
+    "fingerprint": "samsung\/a51nsxx\/a51:13\/TP1A.220624.014\/A515FXXU8HWI1:user\/release-keys"
+  },
+  "t_start_ns": 1494156789226,
+  "wall_start": "2026-12-07T07:16:49.261425Z",
+  "sources": {
+    "current": "BatteryManager.BATTERY_PROPERTY_CURRENT_NOW (mA tren A51)",
+    "voltage": "ACTION_BATTERY_CHANGED EXTRA_VOLTAGE (mV)",
+    "cpufreq_readable": true,
+    "proc_status_readable": true,
+    "thermal": "PowerManager thermal status listener + getThermalHeadroom(10)"
+  },
+  "nap_ms": 1924.201152,
+  "model_file_bytes": 1066227232,
+  "bench_info": "model_desc=qwen2 1.5B Q4_0\nmodel_size_bytes=1060276736\nmodel_n_params=1777088000\nn_ctx=2048\nn_batch=512\nn_threads=4\nn_threads_batch=4\nbackend=CPU\nsystem_info=CPU : NEON = 1 | ARM_FMA = 1 | OPENMP = 1 | KLEIDIAI = 1 | REPACK = 1 | ",
+  "cong_suat_nen_w": 0.5401638277502282,
+  "cong_suat_nen_sau_w": 0.6206775137621,
+  "vm_hwm_mb": 1996.265625,
+  "t_end_ns": 1611672062834,
+  "wall_end": "2026-12-07T07:18:46.776700Z",
+  "battery_broadcasts": 4,
+  "pause_count": 0,
+  "done": true,
+  "current_update_s": 0.41646274462142857,
+  "samples": 1175
+}

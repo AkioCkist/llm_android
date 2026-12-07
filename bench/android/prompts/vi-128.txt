@@ -1,0 +1,7 @@
+<|im_start|>system
+Bạn là trợ lý AI hữu ích, trả lời bằng tiếng Việt.<|im_end|>
+<|im_start|>user
+Tóm tắt đoạn văn sau trong khoảng 100 chữ.
+
+Vịnh Hạ Long nằm ở phía Đông Bắc Việt Nam, thuộc địa phận thành phố Quảng Ninh, cách thủ đô Hà Nội về phía tây 165 km. Vịnh Hạ Long có diện tích 1553 km vuông bao gồm 1969 hòn đảo (trong đó 980 hòn đảo đã được đặt tên). Phía Bắc và Tây Bắc kéo dài qua các<|im_end|>
+<|im_start|>assistant

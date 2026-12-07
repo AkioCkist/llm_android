@@ -1,3 +1,5 @@
 # Giữ LF cho patch và script để git apply / bash chạy đúng trên mọi máy
 *.patch text eol=lf
 *.sh text eol=lf
+# Prompt của app benchmark: đổi sang CRLF sẽ làm sai số token
+bench/android/prompts/*.txt text eol=lf

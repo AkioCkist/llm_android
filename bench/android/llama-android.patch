@@ -11,11 +11,449 @@ index 2edfe98..5004e1a 100644
              isMinifyEnabled = true
              isShrinkResources = true
              proguardFiles(
+diff --git a/examples/llama.android/app/src/main/assets/prompts/vi-128.txt b/examples/llama.android/app/src/main/assets/prompts/vi-128.txt
+new file mode 100644
+index 0000000..928ae58
+--- /dev/null
++++ b/examples/llama.android/app/src/main/assets/prompts/vi-128.txt
+@@ -0,0 +1,7 @@
++<|im_start|>system
++Bạn là trợ lý AI hữu ích, trả lời bằng tiếng Việt.<|im_end|>
++<|im_start|>user
++Tóm tắt đoạn văn sau trong khoảng 100 chữ.
++
++Vịnh Hạ Long nằm ở phía Đông Bắc Việt Nam, thuộc địa phận thành phố Quảng Ninh, cách thủ đô Hà Nội về phía tây 165 km. Vịnh Hạ Long có diện tích 1553 km vuông bao gồm 1969 hòn đảo (trong đó 980 hòn đảo đã được đặt tên). Phía Bắc và Tây Bắc kéo dài qua các<|im_end|>
++<|im_start|>assistant
+diff --git a/examples/llama.android/app/src/main/assets/prompts/vi-512.txt b/examples/llama.android/app/src/main/assets/prompts/vi-512.txt
+new file mode 100644
+index 0000000..5a2a132
+--- /dev/null
++++ b/examples/llama.android/app/src/main/assets/prompts/vi-512.txt
+@@ -0,0 +1,8 @@
++<|im_start|>system
++Bạn là trợ lý AI hữu ích, trả lời bằng tiếng Việt.<|im_end|>
++<|im_start|>user
++Tóm tắt đoạn văn sau trong khoảng 100 chữ.
++
++Vịnh Hạ Long nằm ở phía Đông Bắc Việt Nam, thuộc địa phận thành phố Quảng Ninh, cách thủ đô Hà Nội về phía tây 165 km. Vịnh Hạ Long có diện tích 1553 km vuông bao gồm 1969 hòn đảo (trong đó 980 hòn đảo đã được đặt tên). Phía Bắc và Tây Bắc kéo dài qua các phường Hà An, Tuần Châu, Bãi Cháy, Hồng Gai, Hạ Long, Hà Tu, Quang Hanh và đặc khu Vân Đồn. Phía Nam giáp vịnh Bắc Bộ. Phía Tây Nam giáp đặc khu Cát Hải, thành phố Hải Phòng. Khu vực được UNESCO công nhận di sản (một bộ phận thuộc Di sản Thiên nhiên Thế giới Vịnh Hạ Long – Quần đảo Cát Bà) có diện tích 434 km vuông với 775 hòn đảo (441 hòn đảo đã được đặt tên) là khu vực trung tâm của vịnh, quy tụ hàng loạt đảo đá, hang động, bãi tắm đẹp và nổi tiếng thế giới.
++Đây là một khu vực rộng lớn có những yếu tố ít nhiều tương đồng về địa chất, địa mạo, cảnh quan, khí hậu và văn hóa, với vịnh Bái Tử Long phía Đông Bắc và quần đảo Cát Bà phía Tây Nam, vịnh Hạ Long giới hạn trong diện tích khoảng 1.553 km vuông bao gồm 1.969 hòn đảo lớn nhỏ, phần lớn là đảo đá vôi, trong đó vùng lõi của vịnh có diện tích 335 km vuông quần tụ dày đặc 775 hòn đảo. Lịch sử kiến tạo địa chất đá vôi của vịnh đã trải qua khoảng 500 triệu năm với những hoàn cảnh cổ địa lý rất khác nhau; và quá trình tiến hóa karst đầy đủ trải qua trên 20 triệu năm với sự kết hợp các yếu tố như tầng đá vôi dày, khí hậu nóng ẩm và tiến trình nâng kiến tạo chậm chạp trên tổng thể. Sự kết hợp của môi trường, khí hậu, địa chất, địa mạo, đã khiến vị<|im_end|>
++<|im_start|>assistant
+diff --git a/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
+new file mode 100644
+index 0000000..f5d52e6
+--- /dev/null
++++ b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
+@@ -0,0 +1,397 @@
++package com.example.llama
++
++import android.content.BroadcastReceiver
++import android.content.Context
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.BatteryManager
++import android.os.Build
++import android.os.PowerManager
++import android.os.SystemClock
++import android.util.Log
++import com.arm.aichat.InferenceEngine
++import kotlinx.coroutines.delay
++import org.json.JSONObject
++import java.io.BufferedWriter
++import java.io.File
++import java.util.Locale
++import java.util.concurrent.locks.LockSupport
++import kotlin.math.abs
++
++/**
++ * Thesis benchmark session (đặc tả: bench/android/dac-ta-app-benchmark.md trong kho khoá luận).
++ * Một lần mở app = một cấu hình: nạp mô hình, đo công suất nền, lượt khởi động, các lượt đo, nền sau.
++ * Ghi luot.csv (một dòng mỗi lượt), mau-<...>.csv (mẫu định kỳ), meta-<...>.json.
++ */
++object BenchMonitor {
++    @Volatile var foreground = false
++    @Volatile var pauseCount = 0
++    @Volatile var trimMax = 0
++}
++
++class BenchArgs(intent: Intent) {
++    val mode: String = intent.getStringExtra("mode") ?: "rq2"           // rq2 | rq3 | nen
++    val model: String = intent.getStringExtra("model") ?: ""
++    val session: String = intent.getStringExtra("session") ?: "thu"
++    val round: Int = intent.getIntExtra("round", 1)
++    val order: Int = intent.getIntExtra("order", 0)
++    val reps: Int = intent.getIntExtra("reps", 5)
++    val warmup: Int = intent.getIntExtra("warmup", 1)
++    val gen: Int = intent.getIntExtra("gen", 128)
++    val prompts: List<Int> = (intent.getStringExtra("prompts") ?: "128,512").split(",").map { it.trim().toInt() }
++    val baselineS: Int = intent.getIntExtra("baseline_s", 60)
++    val afterS: Int = intent.getIntExtra("after_s", 30)
++    val sampleMs: Int = intent.getIntExtra("sample_ms", 100)          // 0 = tắt bộ lấy mẫu (kiểm tra chi phí)
++    val label: String = intent.getStringExtra("label") ?: "pin"        // pin | sac
++    val minutes: Int = intent.getIntExtra("minutes", 20)
++    val nCtx: Int = intent.getIntExtra("n_ctx", 2048)
++    val nenS: Int = intent.getIntExtra("nen_s", 300)                   // chế độ nen
++
++    fun tag() = "$round-${model.removeSuffix(".gguf").ifEmpty { "khong-mo-hinh" }}-$mode-$label"
++
++    fun toJson() = JSONObject().apply {
++        put("mode", mode); put("model", model); put("session", session); put("round", round)
++        put("order", order); put("reps", reps); put("warmup", warmup); put("gen", gen)
++        put("prompts", prompts.joinToString(",")); put("baseline_s", baselineS); put("after_s", afterS)
++        put("sample_ms", sampleMs); put("label", label); put("minutes", minutes); put("n_ctx", nCtx)
++        put("nen_s", nenS)
++    }
++}
++
++private data class Sample(
++    val t: Long, val phase: String, val ma: Int, val mv: Int,
++    val rssKb: Long, val anonKb: Long, val fileKb: Long, val memAvailKb: Long,
++    val thermal: Int, val battTemp: Int, val f0: Int, val f4: Int,
++) {
++    val watts: Double get() = abs(ma.toDouble()) * mv / 1e6
++}
++
++/** Trạng thái pin cập nhật qua ACTION_BATTERY_CHANGED (app không đọc được /sys/class/power_supply). */
++private class BatteryState(context: Context) : BroadcastReceiver() {
++    @Volatile var voltageMv = 0
++    @Volatile var tempTenths = 0
++    @Volatile var plugged = 0
++    @Volatile var level = 0
++    @Volatile var updates = 0
++
++    init {
++        context.registerReceiver(this, IntentFilter(Intent.ACTION_BATTERY_CHANGED), Context.RECEIVER_NOT_EXPORTED)
++            ?.let { update(it) }
++    }
++
++    override fun onReceive(context: Context, intent: Intent) = update(intent)
++
++    private fun update(i: Intent) {
++        voltageMv = i.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0)
++        tempTenths = i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0)
++        plugged = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
++        val lv = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
++        val sc = i.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
++        level = if (lv >= 0 && sc > 0) lv * 100 / sc else -1
++        updates++
++    }
++}
++
++private object Proc {
++    /** VmRSS, RssAnon, RssFile, VmHWM (kB) của chính tiến trình app. */
++    fun status(): LongArray {
++        val r = LongArray(4)
++        try {
++            File("/proc/self/status").forEachLine { line ->
++                val idx = when {
++                    line.startsWith("VmRSS:") -> 0
++                    line.startsWith("RssAnon:") -> 1
++                    line.startsWith("RssFile:") -> 2
++                    line.startsWith("VmHWM:") -> 3
++                    else -> -1
++                }
++                if (idx >= 0) r[idx] = line.substringAfter(':').trim().substringBefore(' ').toLongOrNull() ?: 0
++            }
++        } catch (_: Exception) { }
++        return r
++    }
++
++    fun memAvailableKb(): Long = try {
++        File("/proc/meminfo").useLines { seq ->
++            seq.first { it.startsWith("MemAvailable:") }.substringAfter(':').trim().substringBefore(' ').toLong()
++        }
++    } catch (_: Exception) { -1 }
++
++    fun readInt(path: String): Int = try { File(path).readText().trim().toInt() } catch (_: Exception) { -1 }
++}
++
++private const val F0 = "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq"
++private const val F4 = "/sys/devices/system/cpu/cpufreq/policy4/scaling_cur_freq"
++
++/** Luồng lấy mẫu định kỳ, chạy ngoài 4 luồng tính toán của llama.cpp. */
++private class Sampler(
++    private val engine: InferenceEngine,
++    private val battery: BatteryState,
++    private val bm: BatteryManager,
++    private val pm: PowerManager,
++    private val periodMs: Int,
++    out: File,
++) : Thread("ThesisSampler") {
++    @Volatile var phase = "nap"
++    @Volatile private var running = true
++    @Volatile var thermalStatus = pm.currentThermalStatus
++    val samples = ArrayList<Sample>()
++    private val writer: BufferedWriter = out.bufferedWriter()
++
++    init {
++        writer.write("t_ns,pha,dong_ma,dien_ap_mv,cong_suat_w,rss_mb,rss_anon_mb,rss_file_mb,memavail_mb,nhiet_tt,nhiet_pin,xung_a53_mhz,xung_a73_mhz\n")
++        pm.addThermalStatusListener(Runnable::run) { thermalStatus = it }
++    }
++
++    fun now(): Sample {
++        val st = Proc.status()
++        val p = when (engine.benchPhase()) { 1 -> "doc"; 2 -> "sinh"; else -> phase }
++        return Sample(
++            SystemClock.elapsedRealtimeNanos(), p,
++            bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW), battery.voltageMv,
++            st[0], st[1], st[2], Proc.memAvailableKb(), thermalStatus, battery.tempTenths,
++            Proc.readInt(F0) / 1000, Proc.readInt(F4) / 1000,
++        )
++    }
++
++    override fun run() {
++        var next = SystemClock.elapsedRealtimeNanos()
++        var n = 0
++        while (running) {
++            val s = now()
++            synchronized(samples) { samples.add(s) }
++            writer.write(String.format(Locale.US, "%d,%s,%d,%d,%.4f,%.1f,%.1f,%.1f,%.1f,%d,%.1f,%d,%d\n",
++                s.t, s.phase, s.ma, s.mv, s.watts, s.rssKb / 1024.0, s.anonKb / 1024.0, s.fileKb / 1024.0,
++                s.memAvailKb / 1024.0, s.thermal, s.battTemp / 10.0, s.f0, s.f4))
++            if (++n % 10 == 0) writer.flush()
++            next += periodMs * 1_000_000L
++            val wait = next - SystemClock.elapsedRealtimeNanos()
++            if (wait > 0) LockSupport.parkNanos(wait) else next = SystemClock.elapsedRealtimeNanos()
++        }
++        writer.flush(); writer.close()
++    }
++
++    fun finish() { running = false; join(2000) }
++
++    fun window(t0: Long, t1: Long): List<Sample> = synchronized(samples) { samples.filter { it.t in t0..t1 } }
++}
++
++class BenchSession(
++    private val context: Context,
++    private val engine: InferenceEngine,
++    private val args: BenchArgs,
++    private val show: (String) -> Unit,
++) {
++    private val bm = context.getSystemService(BatteryManager::class.java)
++    private val pm = context.getSystemService(PowerManager::class.java)
++    private val battery = BatteryState(context)
++    private val dir = File(context.getExternalFilesDir(null), "results/${args.session}").apply { mkdirs() }
++    private val luot = File(dir, "luot.csv")
++    private var sampler: Sampler? = null
++    private var baselineW = Double.NaN
++    private var afterW = Double.NaN
++    private var rep = 0
++    private var lastHeadroom = Float.NaN // getThermalHeadroom trả NaN nếu gọi lại trong khoảng 1 giây
++
++    private fun log(msg: String) { Log.i(TAG, msg); show(msg) }
++
++    suspend fun run() {
++        log("START mode=${args.mode} model=${args.model} session=${args.session} round=${args.round}")
++        val meta = JSONObject()
++        meta.put("args", args.toJson())
++        meta.put("device", JSONObject().apply {
++            put("model", Build.MODEL); put("android", Build.VERSION.RELEASE); put("sdk", Build.VERSION.SDK_INT)
++            put("security_patch", Build.VERSION.SECURITY_PATCH); put("fingerprint", Build.FINGERPRINT)
++        })
++        meta.put("t_start_ns", SystemClock.elapsedRealtimeNanos())
++        meta.put("wall_start", java.time.Instant.now().toString())
++        meta.put("sources", JSONObject().apply {
++            put("current", "BatteryManager.BATTERY_PROPERTY_CURRENT_NOW (mA tren A51)")
++            put("voltage", "ACTION_BATTERY_CHANGED EXTRA_VOLTAGE (mV)")
++            put("cpufreq_readable", Proc.readInt(F4) > 0)
++            put("proc_status_readable", Proc.status()[0] > 0)
++            put("thermal", "PowerManager thermal status listener + getThermalHeadroom(10)")
++        })
++        removeOldRows()
++
++        if (args.sampleMs > 0) {
++            sampler = Sampler(engine, battery, bm, pm, args.sampleMs, File(dir, "mau-${args.tag()}.csv")).also { it.start() }
++        }
++        try {
++            if (args.mode == "nen") {
++                runIdleOnly(meta)
++            } else {
++                runModel(meta)
++            }
++            meta.put("vm_hwm_mb", Proc.status()[3] / 1024.0)
++            meta.put("t_end_ns", SystemClock.elapsedRealtimeNanos())
++            meta.put("wall_end", java.time.Instant.now().toString())
++            meta.put("battery_broadcasts", battery.updates)
++            meta.put("pause_count", BenchMonitor.pauseCount)
++            meta.put("done", true)
++        } catch (e: Exception) {
++            Log.e(TAG, "LOI", e)
++            meta.put("error", e.toString())
++            meta.put("done", false)
++            log("LOI ${e.message}")
++        } finally {
++            sampler?.let { s ->
++                s.finish()
++                meta.put("current_update_s", currentUpdateInterval(s))
++                meta.put("samples", s.samples.size)
++            }
++            File(dir, "meta-${args.tag()}.json").writeText(meta.toString(2))
++            context.unregisterReceiver(battery)
++        }
++        if (meta.optBoolean("done")) log("DONE model=${args.model} tag=${args.tag()}")
++    }
++
++    private suspend fun runIdleOnly(meta: JSONObject) {
++        sampler?.phase = "nen"
++        val t0 = SystemClock.elapsedRealtimeNanos()
++        delay(args.nenS * 1000L)
++        baselineW = meanPower(t0, SystemClock.elapsedRealtimeNanos())
++        meta.put("cong_suat_nen_w", baselineW)
++    }
++
++    private suspend fun runModel(meta: JSONObject) {
++        val path = File(context.getExternalFilesDir(null), args.model).path
++        val tLoad = SystemClock.elapsedRealtimeNanos()
++        engine.loadModelForBench(path, args.nCtx)
++        meta.put("nap_ms", (SystemClock.elapsedRealtimeNanos() - tLoad) / 1e6)
++        meta.put("model_file_bytes", File(path).length())
++        meta.put("bench_info", engine.benchInfo())
++        log("Đã nạp ${args.model}")
++
++        val texts = args.prompts.associateWith { readPrompt(it) }
++        val needed = if (args.mode == "rq3") listOf(128) else args.prompts
++        val prompt128 = texts[128] ?: readPrompt(128)
++
++        sampler?.phase = "nen"
++        val tb = SystemClock.elapsedRealtimeNanos()
++        log("Đo công suất nền ${args.baselineS} giây")
++        delay(args.baselineS * 1000L)
++        baselineW = meanPower(tb, SystemClock.elapsedRealtimeNanos())
++        meta.put("cong_suat_nen_w", baselineW)
++
++        repeat(args.warmup) { runRep(128, prompt128, warmup = true) }
++        if (args.mode == "rq3") {
++            val end = SystemClock.elapsedRealtimeNanos() + args.minutes * 60_000_000_000L
++            while (SystemClock.elapsedRealtimeNanos() < end) runRep(128, prompt128, warmup = false)
++        } else {
++            repeat(args.reps) { for (p in needed) runRep(p, texts.getValue(p), warmup = false) }
++        }
++
++        sampler?.phase = "nen_sau"
++        val ta = SystemClock.elapsedRealtimeNanos()
++        delay(args.afterS * 1000L)
++        afterW = meanPower(ta, SystemClock.elapsedRealtimeNanos())
++        meta.put("cong_suat_nen_sau_w", afterW)
++    }
++
++    private fun readPrompt(n: Int) =
++        context.assets.open("prompts/vi-$n.txt").bufferedReader(Charsets.UTF_8).use { it.readText() }
++
++    private suspend fun runRep(target: Int, text: String, warmup: Boolean) {
++        rep++
++        sampler?.phase = "nghi"
++        val lvl0 = battery.level; val plug0 = battery.plugged; val th0 = pm.currentThermalStatus
++        val hr0 = pm.getThermalHeadroom(10).let { if (it.isNaN()) lastHeadroom else it }; val bt0 = battery.tempTenths
++        val pause0 = BenchMonitor.pauseCount
++        BenchMonitor.trimMax = 0
++        val inter0 = pm.isInteractive
++
++        val r = engine.benchRequest(text, args.gen)
++
++        val lvl1 = battery.level; val plug1 = battery.plugged; val th1 = pm.currentThermalStatus
++        val hr1 = pm.getThermalHeadroom(10).also { if (!it.isNaN()) lastHeadroom = it }; val bt1 = battery.tempTenths
++        val inter1 = pm.isInteractive
++        val nPrompt = r[0]; val t0 = r[1]; val tTok = r[2]; val tPre = r[3]; val tFirst = r[4]; val tEnd = r[5]
++        val nGen = r[6]; val nEog = r[7]; val hash = r[8]; val err = r[9]
++
++        val reasons = mutableListOf<String>()
++        if (err != 0L) reasons += "loi_$err"
++        if (nPrompt != target.toLong()) reasons += "so_token_$nPrompt"
++        if (BenchMonitor.pauseCount != pause0 || !BenchMonitor.foreground) reasons += "roi_tien_canh"
++        if (!inter0 || !inter1) reasons += "man_hinh_tat"
++        if (args.label == "pin" && (plug0 != 0 || plug1 != 0)) reasons += "dang_sac"
++        if (BenchMonitor.trimMax >= 15) reasons += "thieu_bo_nho"
++
++        val w = sampler?.window(t0, tEnd).orEmpty()
++        val gen = w.filter { it.t in tFirst..tEnd && it.f4 > 0 }
++        val energy = integrate(w)
++        val dur = (tEnd - t0) / 1e9
++        val ttft = (tFirst - t0) / 1e6
++        val docTps = if (tPre > tTok) nPrompt / ((tPre - tTok) / 1e9) else Double.NaN
++        val sinhTps = if (tEnd > tFirst && nGen > 1) (nGen - 1) / ((tEnd - tFirst) / 1e9) else Double.NaN
++
++        val row = listOf(
++            args.session, args.round, args.order, args.model, args.label, args.mode, rep, if (warmup) 1 else 0,
++            target, if (reasons.isEmpty()) 1 else 0, reasons.joinToString("|"),
++            t0, tTok, tPre, tFirst, tEnd, nPrompt, nGen, nEog, java.lang.Long.toHexString(hash),
++            f(ttft, 1), f(docTps, 2), f(sinhTps, 3),
++            f(w.maxOfOrNull { it.rssKb / 1024.0 }, 1), f(w.maxOfOrNull { it.anonKb / 1024.0 }, 1),
++            f(w.maxOfOrNull { it.fileKb / 1024.0 }, 1), f(w.minOfOrNull { it.memAvailKb / 1024.0 }, 1),
++            BenchMonitor.trimMax,
++            f(if (w.size > 1) energy else Double.NaN, 3), f(if (w.size > 1) energy / dur else Double.NaN, 4), f(baselineW, 4), w.size,
++            lvl0, lvl1, plug0, plug1, th0, th1, f(hr0.toDouble(), 3), f(hr1.toDouble(), 3), bt0 / 10.0, bt1 / 10.0,
++            f(gen.map { it.f4.toDouble() }.average().takeIf { gen.isNotEmpty() }, 0), gen.minOfOrNull { it.f4 } ?: "",
++        )
++        appendRow(row)
++        sampler?.phase = "nghi"
++        Log.i(TAG, "LUOT rep=$rep target=$target warmup=$warmup ttft_ms=${f(ttft, 1)} doc_tps=${f(docTps, 2)} " +
++            "sinh_tps=${f(sinhTps, 3)} hop_le=${reasons.isEmpty()} ${reasons.joinToString("|")}")
++        show("Lượt $rep (prompt $target): chờ ${f(ttft / 1000, 1)} s, sinh ${f(sinhTps, 2)} token/s")
++    }
++
++    /** Năng lượng thô (J): công suất mỗi mẫu giữ tới mẫu sau. */
++    private fun integrate(w: List<Sample>): Double {
++        var e = 0.0
++        for (i in 0 until w.size - 1) e += w[i].watts * (w[i + 1].t - w[i].t) / 1e9
++        return e
++    }
++
++    private fun meanPower(t0: Long, t1: Long): Double {
++        val w = sampler?.window(t0, t1).orEmpty()
++        if (w.size < 2) return Double.NaN
++        return integrate(w) / ((w.last().t - w.first().t) / 1e9)
++    }
++
++    /** Khoảng thời gian trung bình giữa hai lần giá trị dòng điện đổi (giây). */
++    private fun currentUpdateInterval(s: Sampler): Double {
++        val ch = synchronized(s.samples) { s.samples.zipWithNext().filter { it.first.ma != it.second.ma }.map { it.second.t } }
++        if (ch.size < 2) return Double.NaN
++        return (ch.last() - ch.first()) / 1e9 / (ch.size - 1)
++    }
++
++    private fun removeOldRows() {
++        // Lần mở app dở trước đó (cùng phiên, vòng, mô hình, chế độ, nhãn) bị xoá để chạy lại trọn.
++        if (!luot.exists()) return
++        val lines = luot.readLines()
++        val keep = lines.filterIndexed { i, l ->
++            if (i == 0) return@filterIndexed true
++            val c = l.split(",")
++            !(c.size > 5 && c[0] == args.session && c[1] == args.round.toString() && c[3] == args.model &&
++                c[4] == args.label && c[5] == args.mode)
++        }
++        if (keep.size != lines.size) luot.writeText(keep.joinToString("\n", postfix = "\n"))
++    }
++
++    private fun appendRow(values: List<Any?>) {
++        if (!luot.exists() || luot.length() == 0L) luot.writeText(HEADER + "\n")
++        luot.appendText(values.joinToString(",") { it?.toString() ?: "" } + "\n")
++    }
++
++    private fun f(v: Double?, d: Int): String =
++        if (v == null || v.isNaN()) "" else String.format(Locale.US, "%.${d}f", v)
++
++    companion object {
++        const val TAG = "ThesisBench"
++        const val HEADER = "phien,vong,thu_tu,mo_hinh,nhan,che_do,luot,khoi_dong,prompt_muc_tieu,hop_le,ly_do," +
++            "t_bat_dau_ns,t_tach_xong_ns,t_doc_xong_ns,t_token_dau_ns,t_ket_thuc_ns,n_prompt,n_sinh,n_eog,bam_token," +
++            "ttft_ms,doc_tps,sinh_tps,rss_dinh_mb,rss_anon_dinh_mb,rss_file_dinh_mb,memavail_min_mb,trim_max," +
++            "nang_luong_tho_j,cong_suat_tb_w,cong_suat_nen_w,so_mau,pin_dau,pin_cuoi,sac_dau,sac_cuoi," +
++            "nhiet_tt_dau,nhiet_tt_cuoi,headroom_dau,headroom_cuoi,nhiet_pin_dau,nhiet_pin_cuoi," +
++            "xung_a73_tb_mhz,xung_a73_min_mhz"
++    }
++}
 diff --git a/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt b/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
-index 872ec2b..9776a50 100644
+index 872ec2b..5ba3c2e 100644
 --- a/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
 +++ b/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt
-@@ -20,6 +20,7 @@ import com.arm.aichat.gguf.GgufMetadataReader
+@@ -3,6 +3,7 @@ package com.example.llama
+ import android.net.Uri
+ import android.os.Bundle
+ import android.util.Log
++import android.view.WindowManager
+ import android.widget.EditText
+ import android.widget.TextView
+ import android.widget.Toast
+@@ -20,6 +21,7 @@ import com.arm.aichat.gguf.GgufMetadataReader
  import com.google.android.material.floatingactionbutton.FloatingActionButton
  import kotlinx.coroutines.Dispatchers
  import kotlinx.coroutines.Job
@@ -23,19 +461,47 @@ index 872ec2b..9776a50 100644
  import kotlinx.coroutines.flow.onCompletion
  import kotlinx.coroutines.launch
  import kotlinx.coroutines.withContext
-@@ -64,6 +65,8 @@ class MainActivity : AppCompatActivity() {
+@@ -64,7 +66,12 @@ class MainActivity : AppCompatActivity() {
          // Arm AI Chat initialization
          lifecycleScope.launch(Dispatchers.Default) {
              engine = AiChat.getInferenceEngine(applicationContext)
 +            // Thesis benchmark: started from adb with --es bench_model <file in external files dir>
 +            intent.getStringExtra("bench_model")?.let { autoBench(it) }
++            // Thesis benchmark session: --es mode rq2|rq3|nen (bench/android/dac-ta-app-benchmark.md)
++            if (intent.hasExtra("mode")) runBenchSession()
          }
++        if (intent.hasExtra("mode")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
  
          // Upon CTA button tapped
-@@ -222,6 +225,29 @@ class MainActivity : AppCompatActivity() {
+         userActionFab.setOnClickListener {
+@@ -222,6 +229,53 @@ class MainActivity : AppCompatActivity() {
              }
          }
  
++    private suspend fun runBenchSession() {
++        engine.state.first { it is InferenceEngine.State.Initialized }
++        BenchSession(applicationContext, engine, BenchArgs(intent)) { msg ->
++            lifecycleScope.launch(Dispatchers.Main) { ggufTv.text = msg }
++        }.run()
++    }
++
++    override fun onResume() {
++        super.onResume()
++        BenchMonitor.foreground = true
++    }
++
++    override fun onPause() {
++        BenchMonitor.foreground = false
++        BenchMonitor.pauseCount++
++        super.onPause()
++    }
++
++    override fun onTrimMemory(level: Int) {
++        super.onTrimMemory(level)
++        if (level > BenchMonitor.trimMax) BenchMonitor.trimMax = level
++        Log.w(BENCH_TAG, "onTrimMemory level=$level")
++    }
++
 +    /**
 +     * Thesis benchmark mode: load a GGUF pushed by adb into the app's external files dir,
 +     * run the built-in bench while the app stays in the foreground, and log the result.
@@ -62,7 +528,7 @@ index 872ec2b..9776a50 100644
      /**
       * Create the `models` directory if not exist.
       */
-@@ -243,6 +269,7 @@ class MainActivity : AppCompatActivity() {
+@@ -243,6 +297,7 @@ class MainActivity : AppCompatActivity() {
  
      companion object {
          private val TAG = MainActivity::class.java.simpleName
@@ -92,3 +558,264 @@ index ae95f41..5880913 100644
          }
          externalNativeBuild {
              cmake {
+diff --git a/examples/llama.android/lib/src/main/cpp/ai_chat.cpp b/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
+index 3315120..424670c 100644
+--- a/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
++++ b/examples/llama.android/lib/src/main/cpp/ai_chat.cpp
+@@ -1,4 +1,7 @@
+ #include <android/log.h>
++#include <atomic>
++#include <ctime>
++#include <sstream>
+ #include <jni.h>
+ #include <iomanip>
+ #include <cmath>
+@@ -122,6 +125,146 @@ Java_com_arm_aichat_internal_InferenceEngineImpl_prepare(JNIEnv * /*env*/, jobje
+     return 0;
+ }
+ 
++/**
++ * Thesis benchmark (bench/android/dac-ta-app-benchmark.md trong kho khoá luận).
++ * Đo một lượt yêu cầu: đọc prompt rồi sinh đúng n_gen token greedy, bỏ qua token kết thúc.
++ * Mọi mốc thời gian là CLOCK_BOOTTIME (ns), cùng đồng hồ với SystemClock.elapsedRealtimeNanos().
++ */
++static std::string get_backend();
++static std::atomic<int> g_bench_phase{0}; // 0: không đo, 1: đọc prompt, 2: sinh token
++
++static int64_t boottime_ns() {
++    timespec ts{};
++    clock_gettime(CLOCK_BOOTTIME, &ts);
++    return int64_t(ts.tv_sec) * 1000000000LL + int64_t(ts.tv_nsec);
++}
++
++static llama_token argmax_last_logits(llama_context *ctx) {
++    const float *logits = llama_get_logits_ith(ctx, -1);
++    const int n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(g_model));
++    int best = 0;
++    for (int i = 1; i < n_vocab; i++) {
++        if (logits[i] > logits[best]) { best = i; }
++    }
++    return best;
++}
++
++extern "C"
++JNIEXPORT jint JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_prepareBench(JNIEnv * /*env*/, jobject /*unused*/, jint n_ctx) {
++    // Như prepare() nhưng n_ctx do phép đo đặt (mặc định của app là 8192, KV cache lớn làm sai RAM đỉnh).
++    auto *context = init_context(g_model, n_ctx);
++    if (!context) { return 1; }
++    g_context = context;
++    g_batch = common_batch(context);
++    g_chat_templates = common_chat_templates_init(g_model, "");
++    g_sampler = new_sampler(DEFAULT_SAMPLER_TEMP); // benchRequest không dùng; giữ để unload() giải phóng như cũ
++    return 0;
++}
++
++extern "C"
++JNIEXPORT jint JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_benchPhase0(JNIEnv * /*env*/, jobject /*unused*/) {
++    return g_bench_phase.load(std::memory_order_relaxed);
++}
++
++extern "C"
++JNIEXPORT jstring JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_benchInfo0(JNIEnv *env, jobject /*unused*/) {
++    char model_desc[128];
++    llama_model_desc(g_model, model_desc, sizeof(model_desc));
++    std::ostringstream s;
++    s << "model_desc=" << model_desc
++      << "\nmodel_size_bytes=" << llama_model_size(g_model)
++      << "\nmodel_n_params=" << llama_model_n_params(g_model)
++      << "\nn_ctx=" << llama_n_ctx(g_context)
++      << "\nn_batch=" << llama_n_batch(g_context)
++      << "\nn_threads=" << llama_n_threads(g_context)
++      << "\nn_threads_batch=" << llama_n_threads_batch(g_context)
++      << "\nbackend=" << get_backend()
++      << "\nsystem_info=" << llama_print_system_info();
++    return env->NewStringUTF(s.str().c_str());
++}
++
++/**
++ * Trả về mảng 10 số: n_prompt, t_bat_dau, t_tach_xong, t_doc_xong, t_token_dau, t_ket_thuc,
++ * n_sinh, n_eog (số lần greedy chọn token kết thúc), bam (FNV-1a của dãy token sinh ra), loi (0 = ổn).
++ */
++extern "C"
++JNIEXPORT jlongArray JNICALL
++Java_com_arm_aichat_internal_InferenceEngineImpl_benchRequest0(JNIEnv *env, jobject /*unused*/,
++                                                              jstring jprompt, jint n_gen) {
++    jlong out[10] = {0};
++    auto finish = [&]() {
++        g_bench_phase.store(0, std::memory_order_relaxed);
++        jlongArray arr = env->NewLongArray(10);
++        env->SetLongArrayRegion(arr, 0, 10, out);
++        return arr;
++    };
++
++    llama_memory_clear(llama_get_memory(g_context), true);
++    const llama_vocab *vocab = llama_model_get_vocab(g_model);
++
++    const int64_t t0 = boottime_ns();
++    const char *p = env->GetStringUTFChars(jprompt, nullptr);
++    const std::string prompt(p);
++    env->ReleaseStringUTFChars(jprompt, p);
++    // Prompt đã áp chat template sẵn: không thêm BOS, có tách token đặc biệt (giống llama-tokenize lúc soạn prompt).
++    const llama_tokens tokens = common_tokenize(g_context, prompt, false, true);
++    const int n_prompt = (int) tokens.size();
++    const int64_t t_tok = boottime_ns();
++    out[0] = n_prompt; out[1] = t0; out[2] = t_tok;
++
++    if (n_prompt == 0 || n_prompt + n_gen > (int) llama_n_ctx(g_context)) {
++        LOGe("%s: prompt %d + sinh %d token không vừa n_ctx %d", __func__, n_prompt, n_gen, llama_n_ctx(g_context));
++        out[9] = 1;
++        return finish();
++    }
++
++    g_bench_phase.store(1, std::memory_order_relaxed);
++    for (int i = 0; i < n_prompt; i += BATCH_SIZE) {
++        const int n = std::min(n_prompt - i, BATCH_SIZE);
++        g_batch.clear();
++        for (int j = 0; j < n; j++) {
++            g_batch.add(tokens[i + j], i + j, 0, i + j == n_prompt - 1);
++        }
++        if (llama_process(g_context, LLAMA_PROCESS_TYPE_DECODE, g_batch.get()) != 0) {
++            LOGe("%s: llama_decode lỗi khi đọc prompt", __func__);
++            out[9] = 2;
++            return finish();
++        }
++    }
++    const int64_t t_prefill = boottime_ns();
++
++    uint64_t hash = 1469598103934665603ULL;
++    auto mix = [&](llama_token t) { hash ^= (uint32_t) t; hash *= 1099511628211ULL; };
++
++    llama_token tok = argmax_last_logits(g_context);
++    const int64_t t_first = boottime_ns();
++    g_bench_phase.store(2, std::memory_order_relaxed);
++    mix(tok);
++    int n_eog = llama_vocab_is_eog(vocab, tok) ? 1 : 0;
++    int generated = 1;
++    llama_pos pos = n_prompt;
++    for (; generated < n_gen; generated++) {
++        g_batch.clear();
++        g_batch.add(tok, pos++, 0, true);
++        if (llama_process(g_context, LLAMA_PROCESS_TYPE_DECODE, g_batch.get()) != 0) {
++            LOGe("%s: llama_decode lỗi khi sinh token %d", __func__, generated);
++            out[9] = 3;
++            break;
++        }
++        tok = argmax_last_logits(g_context);
++        mix(tok);
++        if (llama_vocab_is_eog(vocab, tok)) { n_eog++; }
++    }
++    const int64_t t_end = boottime_ns();
++
++    out[3] = t_prefill; out[4] = t_first; out[5] = t_end;
++    out[6] = generated; out[7] = n_eog; out[8] = (jlong) hash;
++    return finish();
++}
++
+ static std::string get_backend() {
+     std::vector<std::string> backends;
+     for (size_t i = 0; i < ggml_backend_reg_count(); i++) {
+diff --git a/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt b/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
+index 26c1668..8f90b14 100644
+--- a/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
++++ b/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt
+@@ -35,6 +35,28 @@ interface InferenceEngine {
+      */
+     suspend fun bench(pp: Int, tg: Int, pl: Int, nr: Int = 1): String
+ 
++    /**
++     * Thesis benchmark: load a model with a fixed context size for measurements.
++     */
++    suspend fun loadModelForBench(pathToModel: String, nCtx: Int)
++
++    /**
++     * Thesis benchmark: one request (read prompt, generate exactly [nGen] greedy tokens).
++     * Returns n_prompt, t_start, t_tokenized, t_prefilled, t_first_token, t_end (CLOCK_BOOTTIME ns),
++     * n_generated, n_eog, token hash, error code.
++     */
++    suspend fun benchRequest(prompt: String, nGen: Int): LongArray
++
++    /**
++     * Thesis benchmark: current phase of [benchRequest] (0 idle, 1 prompt, 2 generation). Safe from any thread.
++     */
++    fun benchPhase(): Int
++
++    /**
++     * Thesis benchmark: model, context and CPU backend description.
++     */
++    suspend fun benchInfo(): String
++
+     /**
+      * Unloads the currently loaded model.
+      */
+diff --git a/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt b/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
+index a293796..dd11e40 100644
+--- a/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
++++ b/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt
+@@ -94,6 +94,17 @@ internal class InferenceEngineImpl private constructor(
+     @FastNative
+     private external fun benchModel(pp: Int, tg: Int, pl: Int, nr: Int): String
+ 
++    @FastNative
++    private external fun prepareBench(nCtx: Int): Int
++
++    @FastNative
++    private external fun benchPhase0(): Int
++
++    @FastNative
++    private external fun benchInfo0(): String
++
++    private external fun benchRequest0(prompt: String, nGen: Int): LongArray
++
+     @FastNative
+     private external fun processSystemPrompt(systemPrompt: String): Int
+ 
+@@ -275,6 +286,46 @@ internal class InferenceEngineImpl private constructor(
+             }
+         }
+ 
++    /**
++     * Thesis benchmark: load model with a fixed context size (see ai_chat.cpp prepareBench)
++     */
++    override suspend fun loadModelForBench(pathToModel: String, nCtx: Int) =
++        withContext(llamaDispatcher) {
++            check(_state.value is InferenceEngine.State.Initialized) {
++                "Cannot load model in ${_state.value.javaClass.simpleName}!"
++            }
++            File(pathToModel).let {
++                require(it.isFile && it.canRead()) { "Cannot read model file $pathToModel" }
++            }
++            _readyForSystemPrompt = false
++            _state.value = InferenceEngine.State.LoadingModel
++            try {
++                if (load(pathToModel) != 0) throw UnsupportedArchitectureException()
++                if (prepareBench(nCtx) != 0) throw IOException("Failed to prepare bench context")
++            } catch (e: Exception) {
++                _state.value = InferenceEngine.State.Error(e)
++                throw e
++            }
++            _state.value = InferenceEngine.State.ModelReady
++        }
++
++    override suspend fun benchRequest(prompt: String, nGen: Int): LongArray =
++        withContext(llamaDispatcher) {
++            check(_state.value is InferenceEngine.State.ModelReady) {
++                "Bench request discarded due to: ${_state.value.javaClass.simpleName}"
++            }
++            _state.value = InferenceEngine.State.Benchmarking
++            try {
++                benchRequest0(prompt, nGen)
++            } finally {
++                _state.value = InferenceEngine.State.ModelReady
++            }
++        }
++
++    override fun benchPhase(): Int = benchPhase0()
++
++    override suspend fun benchInfo(): String = withContext(llamaDispatcher) { benchInfo0() }
++
+     /**
+      * Unloads the model and frees resources, or reset error states
+      */

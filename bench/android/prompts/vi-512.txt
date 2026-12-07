@@ -1,0 +1,8 @@
+<|im_start|>system
+Bạn là trợ lý AI hữu ích, trả lời bằng tiếng Việt.<|im_end|>
+<|im_start|>user
+Tóm tắt đoạn văn sau trong khoảng 100 chữ.
+
+Vịnh Hạ Long nằm ở phía Đông Bắc Việt Nam, thuộc địa phận thành phố Quảng Ninh, cách thủ đô Hà Nội về phía tây 165 km. Vịnh Hạ Long có diện tích 1553 km vuông bao gồm 1969 hòn đảo (trong đó 980 hòn đảo đã được đặt tên). Phía Bắc và Tây Bắc kéo dài qua các phường Hà An, Tuần Châu, Bãi Cháy, Hồng Gai, Hạ Long, Hà Tu, Quang Hanh và đặc khu Vân Đồn. Phía Nam giáp vịnh Bắc Bộ. Phía Tây Nam giáp đặc khu Cát Hải, thành phố Hải Phòng. Khu vực được UNESCO công nhận di sản (một bộ phận thuộc Di sản Thiên nhiên Thế giới Vịnh Hạ Long – Quần đảo Cát Bà) có diện tích 434 km vuông với 775 hòn đảo (441 hòn đảo đã được đặt tên) là khu vực trung tâm của vịnh, quy tụ hàng loạt đảo đá, hang động, bãi tắm đẹp và nổi tiếng thế giới.
+Đây là một khu vực rộng lớn có những yếu tố ít nhiều tương đồng về địa chất, địa mạo, cảnh quan, khí hậu và văn hóa, với vịnh Bái Tử Long phía Đông Bắc và quần đảo Cát Bà phía Tây Nam, vịnh Hạ Long giới hạn trong diện tích khoảng 1.553 km vuông bao gồm 1.969 hòn đảo lớn nhỏ, phần lớn là đảo đá vôi, trong đó vùng lõi của vịnh có diện tích 335 km vuông quần tụ dày đặc 775 hòn đảo. Lịch sử kiến tạo địa chất đá vôi của vịnh đã trải qua khoảng 500 triệu năm với những hoàn cảnh cổ địa lý rất khác nhau; và quá trình tiến hóa karst đầy đủ trải qua trên 20 triệu năm với sự kết hợp các yếu tố như tầng đá vôi dày, khí hậu nóng ẩm và tiến trình nâng kiến tạo chậm chạp trên tổng thể. Sự kết hợp của môi trường, khí hậu, địa chất, địa mạo, đã khiến vị<|im_end|>
+<|im_start|>assistant
