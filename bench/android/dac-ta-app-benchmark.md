@@ -72,7 +72,7 @@ Giữ nguyên chế độ `bench_model` cũ để chạy lại được Lần 5.
 
 ## 5. Quy trình một lần mở app (một cấu hình)
 
-Máy tính (script mới `bench/app_rq.sh`, dựa trên `app_bench.sh`) làm trước khi mở app: `device.sh prepare`, chờ trạng thái nhiệt 0 và chip ≤ 40 °C (`wait_cool`), đánh thức và mở khoá màn hình, bật bộ ghi xung và nhiệt AP qua adb, kiểm tra không sạc (chế độ `pin`) và pin ≥ 50%.
+Máy tính (script mới `bench/app_rq.sh`, dựa trên `app_bench.sh`) làm trước khi mở app: `device.sh prepare`, chờ trạng thái nhiệt 0, chip ≤ 40 °C và trần xung A73 không bị hạ (`wait_cool`, đo 10 giây một lần), đánh thức và mở khoá màn hình, bật bộ ghi xung và nhiệt AP qua adb, kiểm tra không sạc (chế độ `pin`) và pin ≥ 30% (`MIN_PIN`; hạ từ 50% ngày 07/12/2026 để một lần sạc đầy chạy trọn một vòng; mức pin đầu và cuối mỗi lượt đã ghi trong `luot.csv` nên khi phân tích kiểm được tốc độ có phụ thuộc mức pin không).
 
 **Chế độ `rq2`** (mỗi lần mở app khoảng 5–12 phút tuỳ cấu hình):
 
@@ -83,19 +83,26 @@ Máy tính (script mới `bench/app_rq.sh`, dựa trên `app_bench.sh`) làm tr�
 5. Đo công suất nền sau 30 giây (pha `nen_sau`).
 6. Ghi `VmHWM`, dòng `DONE`, đóng app (`am force-stop`) để lần mở sau bắt đầu từ tiến trình mới (RAM đỉnh tính riêng từng cấu hình).
 
-Một **vòng** là 6 cấu hình RQ2 theo thứ tự xáo ngẫu nhiên (ghi seed vào tệp tổng hợp). Chạy **2 vòng**, mỗi vòng xáo lại, nên mỗi cấu hình có 10 lượt cho mỗi độ dài prompt như đề cương. Được cắm sạc giữa hai vòng; sau khi sạc phải chờ nguội lại.
+Một **vòng** là 6 cấu hình RQ2 theo thứ tự xáo ngẫu nhiên (ghi seed vào tệp tổng hợp). Chạy **2 vòng**, mỗi vòng xáo lại, nên mỗi cấu hình có 10 lượt cho mỗi độ dài prompt như đề cương. Seed là chuỗi `<phiên>-<vòng>`; `app_rq.sh` biến nó thành dòng số ngẫu nhiên bằng AES-CTR (`openssl enc`) rồi đưa cho `shuf`, nên chạy lại ra đúng thứ tự cũ và thứ tự được in ra `run.log`. Lỗi đã sửa 08/12/2026: bản trước đưa thẳng chuỗi lặp `yes "<phiên>-<vòng>"` cho `shuf`, mà `shuf` chỉ đọc vài byte đầu giống nhau, nên vòng 1 của bảng A (`rq2a`) và bảng B (`rq2b`) cùng chạy theo một thứ tự: 0,5B Q4_K_M, 3B Q4_0, 1,5B Q4_0, Q4_K_M, Q5_K_M, Q8_0. Vòng 2 (bản đã sửa) xáo thật, nên mỗi cấu hình không còn luôn đứng cùng một chỗ. Được cắm sạc giữa hai vòng; sau khi sạc phải chờ nguội lại.
 
-**Chế độ `rq2nghi`** (bảng B, thêm ngày 07/12/2026 sau bước 10): như `rq2`, nhưng trước mỗi lượt đo app chờ máy nguội về mức lúc bắt đầu. Mức tham chiếu là `getThermalHeadroom(10)` đọc ngay sau pha nền (ghi `headroom_ref` vào `meta.json`). App nghỉ tới khi trạng thái nhiệt bằng 0 và headroom không quá mức tham chiếu + 0,02, ít nhất 20 giây, nhiều nhất 600 giây; lượt hết 600 giây mà chưa nguội vẫn đo, ghi `nghi_dat = 0`. Pha nghỉ ghi trong `mau.csv` là `nghi_cho`. Lý do: bước 10 cho thấy máy giảm xung vì nhiệt chỉ sau khoảng 1 phút, nên tốc độ ở `rq2` tụt 5–9% qua các lượt (mục 12).
+**Chế độ `rq2nghi`** (bảng B, thêm ngày 07/12/2026 sau bước 10): như `rq2`, nhưng trước mỗi lượt đo app chờ máy nguội về mức lúc bắt đầu. Mức tham chiếu là `getThermalHeadroom(10)` đọc ngay sau pha nền (ghi `headroom_ref` vào `meta.json`). Từ bảng B vòng 1 (phiên `rq2b`, 07/12/2026) app không nghỉ cố định: đo 2 giây một lần và chạy lượt kế ngay khi trạng thái nhiệt bằng 0, trần xung A73 (`policy4/scaling_max_freq`) bằng xung tối đa phần cứng (`cpuinfo_max_freq`, 2314 MHz) ở 2 lần đo liên tiếp (không còn bị hạ xung), và thêm một trong hai: (1) headroom không quá mức tham chiếu + 0,03 (`nghi_tol`), ghi `nghi_dat = 1`; (2) máy không nguội thêm: headroom giảm ít hơn 0,005 (`nghi_phang`) trong 20 giây gần nhất (`nghi_cua_so_s`) và không quá mức tham chiếu + 0,05 (`nghi_tran`), ghi `nghi_dat = 2`. Nghỉ ít nhất 0 giây (`nghi_min_s`), nhiều nhất 600 giây; lượt hết 600 giây mà chưa đạt vẫn đo, ghi `nghi_dat = 0`. Điều kiện (2) thêm sau khi xem đường nguội của 0,5B ở lần chạy đầu phiên `rq2b`: headroom giảm nhanh trong 60–90 giây đầu (0,82 xuống 0,73) rồi gần như đứng yên ở 0,722–0,726, ngay trên ngưỡng 0,720, khiến một lượt nghỉ tới 184 giây chỉ để giảm thêm 0,005 (khoảng 0,2% tốc độ). Lần chạy đó dừng khi 0,5B còn dở và chạy lại từ đầu để mọi cấu hình đo cùng một cách. Mỗi lần đo lúc nghỉ ghi một dòng `NGHI_MAU` vào logcat (headroom, trạng thái nhiệt, trần xung) để xem đường nguội. Bản chạy thử trước đó (bước 10) dùng nghỉ ít nhất 20 giây và ngưỡng + 0,02, nghỉ 100–128 giây mỗi lượt.
+Lý do chọn ngưỡng: app không đọc được nhiệt độ chip (`/sys/class/thermal` bị chặn cả với adb shell), chỉ có trạng thái nhiệt, headroom (Android tính từ cảm biến nhiệt vỏ máy) và nhiệt pin. Trần xung đọc được nhưng chỉ phản ánh nhiệt tức thời: thử chạy 4 vòng lặp bận trên A73, trần nhảy giữa 1768 và 2314 MHz mỗi vài giây và về 2314 MHz gần như ngay khi hết tải, nên một mình nó không cho biết máy đã nguội. Headroom mới là thước đo độ nóng còn tích lại trong máy. Số liệu bảng A cho thấy với 1,5B Q4_0 tốc độ sinh giảm khoảng 0,4% mỗi 0,01 headroom, nên ngưỡng + 0,03 làm lượt chậm hơn máy nguội hẳn khoảng 1%, đổi lại nghỉ ngắn hơn ngưỡng + 0,02. Pha nghỉ ghi trong `mau.csv` là `nghi_cho`. Lý do: bước 10 cho thấy máy giảm xung vì nhiệt chỉ sau khoảng 1 phút, nên tốc độ ở `rq2` tụt 5–9% qua các lượt (mục 12).
 
 **Báo kết quả RQ2 thành 2 bảng** (chốt 07/12/2026): bảng A từ `rq2` (dùng liên tục, máy nóng dần, giống người dùng chat liên tục) và bảng B từ `rq2nghi` (mỗi lượt bắt đầu từ máy nguội, là giới hạn trên). Cùng 6 cấu hình, 2 vòng, cùng prompt. Kết luận "dùng được" lấy theo bảng A; bảng B để so với các bài báo đo ngắn lúc máy nguội và để biết nhiệt làm mất bao nhiêu tốc độ. Bảng tổng hợp do `bench/tong_hop_rq2.py` tính (J/token theo mục 3, tích phân hình thang từ `mau.csv`), đưa vào tab "Kết quả RQ2" của sheet.
 
-**Chế độ `rq3`** (chạy liên tục): sau công suất nền và lượt khởi động, lặp prompt 128 + sinh 128 không nghỉ trong 20 phút (cố định thời gian để các cấu hình chịu nhiệt như nhau; số lượt khác nhau giữa cấu hình). Mỗi cấu hình RQ3 chạy riêng, máy nguội hoàn toàn trước mỗi lần, pin ≥ 50%. Phân tích: tốc độ sinh mỗi lượt so với trung bình 3 lượt đầu; "bắt đầu giảm" là lượt đầu tiên mà 2 lượt liên tiếp thấp hơn 90% mức đó.
+**Chế độ `rq3`** (chạy liên tục): sau công suất nền và lượt khởi động, lặp prompt 128 + sinh 128 không nghỉ trong 20 phút (cố định thời gian để các cấu hình chịu nhiệt như nhau; số lượt khác nhau giữa cấu hình). Mỗi cấu hình RQ3 chạy riêng, máy nguội hoàn toàn trước mỗi lần, pin ≥ 30%. Phân tích: tốc độ sinh mỗi lượt so với trung bình 3 lượt đầu; "bắt đầu giảm" là lượt đầu tiên mà 2 lượt liên tiếp thấp hơn 90% mức đó.
 
 **Chế độ `nen`**: chỉ đo công suất nền 5 phút với app mở, không nạp mô hình, để kiểm tra bộ đo (bước 10).
 
 **Lặp khi cắm sạc** (vế "trạng thái sạc" của RQ2): chạy lại chế độ `rq2` một vòng cho 1,5B Q4_0 và 1,5B Q8_0 với nhãn `sac`; bỏ các cột năng lượng.
 
-Dừng giữa chừng: chạy lại cùng lệnh thì script bỏ qua các lần mở app đã có dòng `DONE` trong cùng phiên, lần mở dở thì xoá và chạy lại cả lần đó.
+Dừng giữa chừng, máy tính hoặc điện thoại bị sập: chạy lại đúng lệnh cũ (cùng mã phiên).
+- Lần mở app đã xong (`meta` có `"done": true`) thì bỏ qua.
+- Máy tính sập nhưng app trên điện thoại vẫn đang đo đúng cấu hình đó thì script nối vào và chờ app xong, không mở lại. Đã thử ngày 07/12/2026: `kill -9` script giữa lúc đo 0,5B, chạy lại thì script nối vào đúng lần mở app đang chạy.
+- Lần mở dở (app bị tắt, điện thoại khởi động lại) thì app xoá dòng cũ và đo lại trọn lần đó. Đơn vị chạy lại là một lần mở app, không phải từng lượt: ở bảng A các lượt nối nhau và nóng dần, ghép lượt của hai lần mở app sẽ làm sai điều kiện nhiệt.
+- Kết quả được kéo về máy tính sau mỗi lần mở app.
+- Script luôn tự dừng: mọi lệnh adb có giới hạn thời gian (`ADB_TIMEOUT_S`, 300 giây), chờ nguội tối đa 30 phút, chờ một lần mở app tối đa 45 phút (`rq3`: số phút + 20; `rq2nghi`: thêm thời gian nghỉ tối đa), chờ adb nối lại tối đa 30 phút; xong phiên ghi `XONG PHIÊN` vào `run.log`. Áp dụng cho mọi chế độ (`rq2`, `rq2nghi`, `rq3`, `nen`) vì cùng một script.
+- Mất adb: script thử nối lại mỗi 30 giây, tối đa 30 phút (`ADB_WAIT_S`), rồi dừng và nhắc chạy lại. Điện thoại khởi động lại thì phải bật lại adb qua Wi-Fi bằng USB (`adb tcpip 5555`).
 
 ## 6. Tham số khởi động
 
@@ -106,7 +113,7 @@ adb shell am start -n com.example.llama.aichat/com.example.llama.MainActivity \
   --ei gen 128 --es prompts 128,512 --ei baseline_s 60 --ei sample_ms 100 --es label pin
 ```
 
-`mode`: `rq2` | `rq2nghi` | `rq3` | `nen`; với `rq3` thêm `--ei minutes 20`; với `rq2nghi` có thể đổi `--ei nghi_min_s 20 --ei nghi_max_s 600 --ef nghi_tol 0.02`. Thiếu tham số thì dùng giá trị ở trên.
+`mode`: `rq2` | `rq2nghi` | `rq3` | `nen`; với `rq3` thêm `--ei minutes 20`; với `rq2nghi` có thể đổi `--ei nghi_min_s 0 --ei nghi_max_s 600 --ef nghi_tol 0.03` (script `app_rq.sh` luôn truyền `nghi_tol`, mặc định 0.03); thêm `--ef nghi_phang 0.005 --ei nghi_cua_so_s 20 --ef nghi_tran 0.05`. Thiếu tham số thì dùng giá trị ở trên.
 
 ## 7. Tệp kết quả
 
@@ -128,9 +135,9 @@ Mỗi phiên một thư mục `files/results/<session>/` trên máy, script kéo
 | `pin_dau, pin_cuoi, sac_dau, sac_cuoi` | Mức pin (%), trạng thái sạc (`EXTRA_PLUGGED`, 0 là không sạc) |
 | `nhiet_tt_dau, nhiet_tt_cuoi, headroom_dau, headroom_cuoi, nhiet_pin_dau, nhiet_pin_cuoi` | Nhiệt. `headroom_dau` lấy giá trị cuối lượt trước vì Android trả NaN nếu gọi lại trong khoảng 1 giây |
 | `xung_a73_tb_mhz, xung_a73_min_mhz` | Xung nhân lớn trong pha sinh (để trống nếu xung chỉ có qua adb) |
-| `nghi_s, nghi_dat` | Chỉ ở `rq2nghi`: số giây đã nghỉ trước lượt; 1 nếu đã nguội về mức tham chiếu, 0 nếu hết thời gian nghỉ tối đa |
+| `nghi_s, nghi_dat` | Chỉ ở `rq2nghi`: số giây đã nghỉ trước lượt; `nghi_dat` 1 nếu đã nguội về mức tham chiếu + `nghi_tol`, 2 nếu máy không nguội thêm (trong mức tham chiếu + `nghi_tran`), 0 nếu hết thời gian nghỉ tối đa |
 
-**`mau-<vòng>-<mô hình>-<chế độ>-<nhãn>.csv`** (mẫu 100 ms, một tệp mỗi lần mở app): `t_ns, pha, dong_ma, dien_ap_mv, cong_suat_w, rss_mb, rss_anon_mb, rss_file_mb, memavail_mb, nhiet_tt, nhiet_pin, xung_a53_mhz, xung_a73_mhz`. `pha` là `nap`, `nen`, `doc`, `sinh`, `nghi`, `nghi_cho` (chờ nguội ở `rq2nghi`), `nen_sau`.
+**`mau-<vòng>-<mô hình>-<chế độ>-<nhãn>.csv`** (mẫu 100 ms, một tệp mỗi lần mở app): `t_ns, pha, dong_ma, dien_ap_mv, cong_suat_w, rss_mb, rss_anon_mb, rss_file_mb, memavail_mb, nhiet_tt, nhiet_pin, xung_a53_mhz, xung_a73_mhz, tran_a73_mhz` (cột cuối có từ phiên `rq2b`: trần xung A73 do bộ điều nhiệt đặt). `pha` là `nap`, `nen`, `doc`, `sinh`, `nghi`, `nghi_cho` (chờ nguội ở `rq2nghi`), `nen_sau`.
 
 Trên máy tính thêm `ap.txt` (nhiệt chip qua adb), `freq.txt` nếu bật bộ ghi xung dự phòng, và `run.log` như các lần đo thử.
 

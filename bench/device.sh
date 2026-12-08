@@ -3,7 +3,7 @@
 #   bash bench/device.sh prepare            # lưu cài đặt hiện tại, dừng app nền, tắt mạng di động, giữ màn hình sáng
 #   bash bench/device.sh restore            # trả lại cài đặt đã lưu
 #   bash bench/device.sh status             # in RAM trống, pin, nhiệt
-#   bash bench/device.sh wait_cool [giây] [°C]   # chờ Thermal Status 0 và nhiệt độ chip <= ngưỡng
+#   bash bench/device.sh wait_cool [giây] [°C]   # chờ Thermal Status 0, nhiệt độ chip <= ngưỡng, xung A73 không bị hạ trần
 # Chạy qua adb Wi-Fi để rút được cáp (máy không sạc khi đo), nên KHÔNG bật chế độ máy bay
 # (sẽ cắt Wi-Fi và mất kết nối adb). Thay vào đó tắt mạng di động; Bluetooth và định vị đã tắt sẵn.
 # Không gỡ hay vô hiệu hoá (pm disable) gói hệ thống nào: dễ làm lỗi máy mà lợi rất ít.
@@ -13,7 +13,7 @@ SAVE="$(dirname "$0")/results/device-settings-saved.txt"
 mkdir -p "$(dirname "$SAVE")"
 
 # </dev/null: adb shell không được đọc stdin, nếu không nó nuốt mất các dòng còn lại của vòng lặp "while read" trong restore.
-sh_() { adb shell "$@" </dev/null | tr -d '\r'; }
+sh_() { timeout "${ADB_TIMEOUT_S:-120}" adb shell "$@" </dev/null | tr -d '\r'; }
 
 ap_temp() { sh_ 'dumpsys thermalservice | grep -m1 "mName=AP" | sed "s/.*mValue=\([0-9.]*\).*/\1/"'; }
 
@@ -58,16 +58,18 @@ restore() {
   sh_ 'for k in "global mobile_data" "system screen_off_timeout" "system screen_brightness_mode" "global stay_on_while_plugged_in"; do set -- $k; echo "  $2=$(settings get $1 $2)"; done'
 }
 
-wait_cool() {  # chờ Thermal Status 0 và chip <= $2 °C, tối đa $1 giây
-  local max=${1:-1200} lim=${2:-40} t=0 s a
+wait_cool() {  # chờ Thermal Status 0, chip <= $2 °C và trần xung A73 không bị hạ; đo 10 giây một lần, tối đa $1 giây
+  local max=${1:-1200} lim=${2:-40} t=0 s a c hw
+  hw=$(sh_ 'cat /sys/devices/system/cpu/cpufreq/policy4/cpuinfo_max_freq')
   while :; do
     s=$(sh_ 'dumpsys thermalservice | grep "^Thermal Status" | tr -dc 0-9')
     a=$(ap_temp)
-    if [ "$s" = "0" ] && awk -v a="$a" -v l="$lim" 'BEGIN{exit !(a<=l)}'; then
-      echo "Máy đã nguội: Thermal Status 0, chip ${a} °C (sau ${t}s)."; return 0
+    c=$(sh_ 'cat /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq')
+    if [ "$s" = "0" ] && [ "${c:-0}" = "${hw:-1}" ] && awk -v a="$a" -v l="$lim" 'BEGIN{exit !(a<=l)}'; then
+      echo "Máy đã nguội: Thermal Status 0, chip ${a} °C, trần xung A73 $((c/1000)) MHz (sau ${t}s)."; return 0
     fi
-    [ $t -ge $max ] && { echo "CẢNH BÁO: hết ${max}s chờ, Thermal Status $s, chip ${a} °C."; return 1; }
-    echo "Thermal Status $s, chip ${a} °C, chờ nguội... (${t}s)"; sleep 30; t=$((t+30))
+    [ $t -ge $max ] && { echo "CẢNH BÁO: hết ${max}s chờ, Thermal Status $s, chip ${a} °C, trần xung A73 $((${c:-0}/1000)) MHz."; return 1; }
+    echo "Thermal Status $s, chip ${a} °C, trần xung A73 $((${c:-0}/1000)) MHz, chờ nguội... (${t}s)"; sleep 10; t=$((t+10))
   done
 }
 

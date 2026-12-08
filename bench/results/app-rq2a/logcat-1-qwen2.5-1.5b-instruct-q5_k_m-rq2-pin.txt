@@ -1,0 +1,171 @@
+--------- beginning of main
+12-07 18:57:23.134 20822 20854 I ai-chat : Loading backends from /data/app/~~JWwfzDOXi6XRma5iVk2HXw==/com.example.llama.aichat-uoMahQdUtOYKcJdRfuURqQ==/lib/arm64
+12-07 18:57:23.158 20822 20854 I ai-chat : load_backend: loaded CPU backend from /data/app/~~JWwfzDOXi6XRma5iVk2HXw==/com.example.llama.aichat-uoMahQdUtOYKcJdRfuURqQ==/lib/arm64/libggml-cpu-android_armv8.0_1.so
+12-07 18:57:23.158 20822 20854 I ai-chat : Backend initiated; Log handler set.
+12-07 18:57:23.164 20822 20853 I ThesisBench: START mode=rq2 model=qwen2.5-1.5b-instruct-q5_k_m.gguf session=rq2a round=1
+12-07 18:57:23.258 20822 20822 W ThesisBench: onTrimMemory level=5
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: loaded meta data with 26 key-value pairs and 339 tensors from /storage/emulated/0/Android/data/com.example.llama.aichat/files/qwen2.5-1.5b-instruct-q5_k_m.gguf (version GGUF V3 (latest))
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   1:                               general.type str              = model
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   2:                               general.name str              = qwen2.5-1.5b-instruct
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   3:                            general.version str              = v0.1
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   4:                           general.finetune str              = qwen2.5-1.5b-instruct
+12-07 18:57:23.289 20822 20853 I ai-chat : llama_model_loader: - kv   5:                         general.size_label str              = 1.8B
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv   6:                          qwen2.block_count u32              = 28
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv   7:                       qwen2.context_length u32              = 32768
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 1536
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 8960
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 12
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 2
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  14:                          general.file_type u32              = 17
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - type  f32:  141 tensors
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - type q5_K:  169 tensors
+12-07 18:57:23.290 20822 20853 I ai-chat : llama_model_loader: - type q6_K:   29 tensors
+12-07 18:57:23.290 20822 20853 I ai-chat : print_info: file format = GGUF V3 (latest)
+12-07 18:57:23.290 20822 20853 I ai-chat : print_info: file type   = Q5_K - Medium
+12-07 18:57:23.290 20822 20853 I ai-chat : print_info: file size   = 1.19 GiB (5.76 BPW) 
+12-07 18:57:23.485 20822 20853 I ai-chat : load: 0 unused tokens
+12-07 18:57:23.488 20822 20853 W ai-chat : load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-07 18:57:23.540 20822 20853 I ai-chat : load: printing all EOG tokens:
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 128247 ('</s>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 151643 ('<|endoftext|>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 151645 ('<|im_end|>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 151662 ('<|fim_pad|>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 151663 ('<|repo_name|>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load:   - 151664 ('<|file_sep|>')
+12-07 18:57:23.540 20822 20853 I ai-chat : load: special tokens cache size = 23
+12-07 18:57:23.599 20822 20853 I ai-chat : load: token to piece cache size = 0.9310 MB
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: arch                  = qwen2
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: vocab_only            = 0
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: no_alloc              = 0
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: n_ctx_train           = 32768
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: n_embd_inp            = 1536
+12-07 18:57:23.599 20822 20853 I ai-chat : print_info: n_embd                = 1536
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_embd_out            = 1536
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_layer               = 28
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_layer_all           = 28
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_head                = 12
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_head_kv             = 2
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_rot                 = 128
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_swa                 = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: is_swa_any            = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: non_causal_type       = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_embd_head_k         = 128
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_embd_head_v         = 128
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_gqa                 = 6
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_embd_k_gqa          = 256
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_embd_v_gqa          = 256
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_norm_eps            = 0.0e+00
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_norm_rms_eps        = 1.0e-06
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_clamp_kqv           = 0.0e+00
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_max_alibi_bias      = 0.0e+00
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_logit_scale         = 0.0e+00
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_attn_scale          = 0.0e+00
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: f_attn_value_scale    = 0.0000
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_ff                  = 8960
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_expert              = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_expert_used         = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_expert_groups       = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_group_used          = 0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: causal attn           = 1
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: pooling type          = -1
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: rope type             = 2
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: rope scaling          = linear
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: freq_base_train       = 1000000.0
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: freq_scale_train      = 1
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_ctx_orig_yarn       = 32768
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: rope_yarn_log_mul     = 0.0000
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: rope_finetuned        = unknown
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: model type            = 1.5B
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: model params          = 1.78 B
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: general.name          = qwen2.5-1.5b-instruct
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: vocab type            = BPE
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_vocab               = 151936
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: n_merges              = 151387
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: BOS token             = 151643 '<|endoftext|>'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: EOS token             = 151645 '<|im_end|>'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: EOT token             = 151645 '<|im_end|>'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: PAD token             = 151643 '<|endoftext|>'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: LF token              = 198 'Ċ'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+12-07 18:57:23.600 20822 20853 I ai-chat : print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: FIM MID token         = 151660 '<|fim_middle|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: FIM REP token         = 151663 '<|repo_name|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: FIM SEP token         = 151664 '<|file_sep|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 128247 '</s>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 151643 '<|endoftext|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 151645 '<|im_end|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 151662 '<|fim_pad|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 151663 '<|repo_name|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: EOG token             = 151664 '<|file_sep|>'
+12-07 18:57:23.601 20822 20853 I ai-chat : print_info: max token length      = 256
+12-07 18:57:23.601 20822 20853 I ai-chat : load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+12-07 18:57:23.601 20822 20853 I ai-chat : kleidiai: no compatible q4 kernels found for CPU features mask 0
+12-07 18:57:23.601 20822 20853 I ai-chat : kleidiai: no compatible q8 kernels found for CPU features mask 0
+12-07 18:57:23.601 20822 20853 I ai-chat : kleidiai: no compatible q4_k kernels found for CPU features mask 0
+12-07 18:57:23.601 20822 20853 I ai-chat : kleidiai: no compatible f32 kernels found for CPU features mask 0
+12-07 18:57:23.601 20822 20853 I ai-chat : kleidiai: SME disabled
+12-07 18:57:26.021 20822 20822 W ThesisBench: onTrimMemory level=10
+12-07 18:57:26.123 20822 20822 W ThesisBench: onTrimMemory level=15
+12-07 18:57:26.208 20822 20853 I ai-chat : load_tensors:   CPU_Mapped model buffer size =  1220.27 MiB
+12-07 18:57:26.216 20822 20853 I ai-chat : init_context: Using 4 threads
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: constructing llama_context
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_seq_max             = 1
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_ctx                 = 2048
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_ctx_seq             = 2048
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_batch               = 512
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_ubatch              = 512
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: causal_attn           = 1
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: flash_attn            = auto
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: kv_unified            = false
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: freq_base             = 1000000.0
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: freq_scale            = 1
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_rs_seq              = 0
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: rs_replay             = false
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_outputs_max         = 512
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_outputs_max_per_seq = 1
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context: n_ctx_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+12-07 18:57:26.217 20822 20853 I ai-chat : llama_context:        CPU  output buffer size =     0.58 MiB
+12-07 18:57:26.255 20822 20853 I ai-chat : llama_kv_cache:        CPU KV buffer size =    56.00 MiB
+12-07 18:57:26.256 20822 20853 I ai-chat : llama_kv_cache: size =   56.00 MiB (  2048 cells,  28 layers,  1/1 seqs), K (f16):   28.00 MiB, V (f16):   28.00 MiB
+12-07 18:57:26.256 20822 20853 I ai-chat : llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+12-07 18:57:26.256 20822 20853 I ai-chat : llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+12-07 18:57:26.256 20822 20853 I ai-chat : sched_reserve: reserving ...
+12-07 18:57:26.259 20822 20853 I ai-chat : resolve_fused_ops: Flash Attention enabled
+12-07 18:57:26.259 20822 20853 I ai-chat : resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+12-07 18:57:26.261 20822 20853 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+12-07 18:57:26.263 20822 20853 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+12-07 18:57:26.265 20822 20853 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC post enabled
+12-07 18:57:26.275 20822 20853 I ai-chat : sched_reserve:        CPU compute buffer size =   313.77 MiB
+12-07 18:57:26.275 20822 20853 I ai-chat : sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9
+12-07 18:57:26.275 20822 20853 I ai-chat : sched_reserve: reserve took 19.29 ms, sched copies = 1
+12-07 18:57:26.289 20822 20853 I ThesisBench: Đã nạp qwen2.5-1.5b-instruct-q5_k_m.gguf
+12-07 18:57:26.290 20822 20853 I ThesisBench: Đo công suất nền 60 giây
+12-07 18:58:26.309 20822 20853 W ai-chat : kleidiai: no kernel for tensor type q5_K, not accelerated by KleidiAI (kernels available for Q4_0, Q4_K, Q8_0 and Q6_K)
+12-07 18:59:04.939 20822 20854 I ThesisBench: LUOT rep=1 target=128 warmup=true ttft_ms=15449.8 doc_tps=8.29 sinh_tps=5.479 hop_le=true 
+12-07 18:59:44.964 20822 20854 I ThesisBench: LUOT rep=2 target=128 warmup=false ttft_ms=16413.5 doc_tps=7.80 sinh_tps=5.383 hop_le=true 
+12-07 19:01:17.470 20822 20854 I ThesisBench: LUOT rep=3 target=512 warmup=false ttft_ms=66520.2 doc_tps=7.70 sinh_tps=4.890 hop_le=true 
+12-07 19:01:58.203 20822 20854 I ThesisBench: LUOT rep=4 target=128 warmup=false ttft_ms=16695.9 doc_tps=7.67 sinh_tps=5.287 hop_le=true 
+12-07 19:03:31.740 20822 20854 I ThesisBench: LUOT rep=5 target=512 warmup=false ttft_ms=67307.4 doc_tps=7.61 sinh_tps=4.845 hop_le=true 
+12-07 19:04:12.731 20822 20854 I ThesisBench: LUOT rep=6 target=128 warmup=false ttft_ms=16806.6 doc_tps=7.62 sinh_tps=5.254 hop_le=true 
+12-07 19:05:46.630 20822 20854 I ThesisBench: LUOT rep=7 target=512 warmup=false ttft_ms=67598.9 doc_tps=7.57 sinh_tps=4.832 hop_le=true 
+12-07 19:06:27.766 20822 20854 I ThesisBench: LUOT rep=8 target=128 warmup=false ttft_ms=16859.6 doc_tps=7.59 sinh_tps=5.235 hop_le=true 
+12-07 19:08:01.833 20822 20854 I ThesisBench: LUOT rep=9 target=512 warmup=false ttft_ms=67723.6 doc_tps=7.56 sinh_tps=4.823 hop_le=true 
+12-07 19:08:43.017 20822 20854 I ThesisBench: LUOT rep=10 target=128 warmup=false ttft_ms=16895.2 doc_tps=7.58 sinh_tps=5.231 hop_le=true 
+12-07 19:10:17.484 20822 20854 I ThesisBench: LUOT rep=11 target=512 warmup=false ttft_ms=68004.1 doc_tps=7.53 sinh_tps=4.802 hop_le=true 
+12-07 19:10:47.594 20822 20854 I ThesisBench: DONE model=qwen2.5-1.5b-instruct-q5_k_m.gguf tag=1-qwen2.5-1.5b-instruct-q5_k_m-rq2-pin

@@ -142,6 +142,7 @@ def tong_hop(rows):
             "nhiet_tt_max": max(f("nhiet_tt_cuoi")), "headroom_dau_tb": tb_sd(f("headroom_dau"))[0],
             "nghi_s_tb": tb_sd(f("nghi_s"))[0] if mode == "rq2nghi" else float("nan"),
             "nghi_chua_nguoi": sum(1 for r in ok if r.get("nghi_dat") == "0"),
+            "nghi_het_nguoi_them": sum(1 for r in ok if r.get("nghi_dat") == "2"),
         }
         if p == 128:
             d["dung_duoc"] = "có" if sinh >= NGUONG_SINH and d["ttft_s_trung_vi"] <= NGUONG_TTFT else "không"

@@ -1,0 +1,63 @@
+19:40:31 == Phiên thu-nghi2, chế độ rq2nghi, nhãn pin, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3554808 kB
+pin: 75%  nhiet_pin: 354 (x0.1 C)  sac_usb: false  sac_ac: true
+Thermal Status: 1
+	Temperature{mValue=38.8, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.3, mType=3, mName=SKIN, mStatus=1}
+-- Sau khi chuẩn bị
+MemAvailable: 3844380 kB
+pin: 75%  nhiet_pin: 355 (x0.1 C)  sac_usb: false  sac_ac: true
+Thermal Status: 1
+	Temperature{mValue=38.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.5, mType=3, mName=SKIN, mStatus=1}
+19:40:49 SHA256 khớp cho 1 tệp.
+19:40:49 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+19:40:50 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-pin: chờ nguội
+19:41:08 == Phiên thu-nghi2, chế độ rq2nghi, nhãn sac, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf
+Đã có bản lưu cài đặt gốc từ lần trước, giữ nguyên: bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3901360 kB
+pin: 75%  nhiet_pin: 356 (x0.1 C)  sac_usb: false  sac_ac: true
+Thermal Status: 1
+	Temperature{mValue=39.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.5, mType=3, mName=SKIN, mStatus=1}
+-- Sau khi chuẩn bị
+MemAvailable: 3909144 kB
+pin: 75%  nhiet_pin: 356 (x0.1 C)  sac_usb: false  sac_ac: true
+Thermal Status: 1
+	Temperature{mValue=39.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.5, mType=3, mName=SKIN, mStatus=1}
+19:41:21 SHA256 khớp cho 1 tệp.
+19:41:21 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf
+19:41:21 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-sac: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 35.7 °C, trần xung A73 2314 MHz (sau 230s).
+19:45:30 Nhãn sac nhưng máy không sạc: cắm sạc rồi chạy lại.
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
+19:45:39 == Script dừng.
+Máy đã nguội: Thermal Status 0, chip 35.1 °C (sau 300s).
+19:46:03 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-pin: mở app, pin 77% (--es mode rq2nghi --es session thu-nghi2 --ei round 1 --ei order 1 --es label pin --es model qwen2.5-1.5b-instruct-q4_0.gguf --es prompts 128 --ei reps 2 --ei nghi_max_s 240 --ef nghi_tol 0)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 494
+WaitTime: 504
+Complete
+      topResumedActivity=ActivityRecord{b7b0a3e u0 com.sec.android.app.launcher/.activities.LauncherActivity} t44}
+19:46:45 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-pin: APP_DA_TAT (sau 30s); 0 lượt
+19:46:45 CẢNH BÁO: 1-qwen2.5-1.5b-instruct-q4_0-rq2nghi-pin chưa xong, chạy lại cùng lệnh để làm lại lần này.
+Thermal Status: 0
+	Temperature{mValue=38.3, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.1, mType=3, mName=SKIN, mStatus=0}
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
+19:46:50 == Script dừng.

@@ -40,10 +40,10 @@ index 0000000..5a2a132
 +<|im_start|>assistant
 diff --git a/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
 new file mode 100644
-index 0000000..ad1bbe1
+index 0000000..bca0ec8
 --- /dev/null
 +++ b/examples/llama.android/app/src/main/java/com/example/llama/BenchSession.kt
-@@ -0,0 +1,453 @@
+@@ -0,0 +1,486 @@
 +package com.example.llama
 +
 +import android.content.BroadcastReceiver
@@ -92,10 +92,16 @@ index 0000000..ad1bbe1
 +    val minutes: Int = intent.getIntExtra("minutes", 20)
 +    val nCtx: Int = intent.getIntExtra("n_ctx", 2048)
 +    val nenS: Int = intent.getIntExtra("nen_s", 300)                   // chế độ nen
-+    // Chế độ rq2nghi: trước mỗi lượt đo, chờ máy nguội về mức lúc bắt đầu (headroom đo sau pha nền).
-+    val restMinS: Int = intent.getIntExtra("nghi_min_s", 20)
++    // Chế độ rq2nghi: trước mỗi lượt đo, đo liên tục và chạy tiếp ngay khi máy hết nóng: mức nhiệt 0,
++    // trần xung A73 không bị hạ, headroom về gần mức lúc bắt đầu (đo sau pha nền). Không có thời gian nghỉ cố định.
++    val restMinS: Int = intent.getIntExtra("nghi_min_s", 0)
 +    val restMaxS: Int = intent.getIntExtra("nghi_max_s", 600)
-+    val restTol: Float = intent.getFloatExtra("nghi_tol", 0.02f)
++    val restTol: Float = intent.getFloatExtra("nghi_tol", 0.03f)
++    // Máy không nguội thêm: headroom giảm ít hơn nghi_phang trong nghi_cua_so_s giây gần nhất,
++    // thì chạy tiếp nếu headroom không quá mức tham chiếu + nghi_tran.
++    val restFlat: Float = intent.getFloatExtra("nghi_phang", 0.005f)
++    val restWinS: Int = intent.getIntExtra("nghi_cua_so_s", 20)
++    val restCeil: Float = intent.getFloatExtra("nghi_tran", 0.05f)
 +
 +    fun tag() = "$round-${model.removeSuffix(".gguf").ifEmpty { "khong-mo-hinh" }}-$mode-$label"
 +
@@ -106,13 +112,14 @@ index 0000000..ad1bbe1
 +        put("sample_ms", sampleMs); put("label", label); put("minutes", minutes); put("n_ctx", nCtx)
 +        put("nen_s", nenS)
 +        put("nghi_min_s", restMinS); put("nghi_max_s", restMaxS); put("nghi_tol", restTol.toDouble())
++        put("nghi_phang", restFlat.toDouble()); put("nghi_cua_so_s", restWinS); put("nghi_tran", restCeil.toDouble())
 +    }
 +}
 +
 +private data class Sample(
 +    val t: Long, val phase: String, val ma: Int, val mv: Int,
 +    val rssKb: Long, val anonKb: Long, val fileKb: Long, val memAvailKb: Long,
-+    val thermal: Int, val battTemp: Int, val f0: Int, val f4: Int,
++    val thermal: Int, val battTemp: Int, val f0: Int, val f4: Int, val cap4: Int,
 +) {
 +    val watts: Double get() = abs(ma.toDouble()) * mv / 1e6
 +}
@@ -176,6 +183,9 @@ index 0000000..ad1bbe1
 +
 +private const val F0 = "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq"
 +private const val F4 = "/sys/devices/system/cpu/cpufreq/policy4/scaling_cur_freq"
++// Trần xung A73 do bộ điều nhiệt đặt (hạ xuống khi chip nóng) và xung tối đa của phần cứng.
++private const val F4_CAP = "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq"
++private const val F4_HW = "/sys/devices/system/cpu/cpufreq/policy4/cpuinfo_max_freq"
 +
 +/** Luồng lấy mẫu định kỳ, chạy ngoài 4 luồng tính toán của llama.cpp. */
 +private class Sampler(
@@ -193,7 +203,7 @@ index 0000000..ad1bbe1
 +    private val writer: BufferedWriter = out.bufferedWriter()
 +
 +    init {
-+        writer.write("t_ns,pha,dong_ma,dien_ap_mv,cong_suat_w,rss_mb,rss_anon_mb,rss_file_mb,memavail_mb,nhiet_tt,nhiet_pin,xung_a53_mhz,xung_a73_mhz\n")
++        writer.write("t_ns,pha,dong_ma,dien_ap_mv,cong_suat_w,rss_mb,rss_anon_mb,rss_file_mb,memavail_mb,nhiet_tt,nhiet_pin,xung_a53_mhz,xung_a73_mhz,tran_a73_mhz\n")
 +        pm.addThermalStatusListener(Runnable::run) { thermalStatus = it }
 +    }
 +
@@ -204,7 +214,7 @@ index 0000000..ad1bbe1
 +            SystemClock.elapsedRealtimeNanos(), p,
 +            bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW), battery.voltageMv,
 +            st[0], st[1], st[2], Proc.memAvailableKb(), thermalStatus, battery.tempTenths,
-+            Proc.readInt(F0) / 1000, Proc.readInt(F4) / 1000,
++            Proc.readInt(F0) / 1000, Proc.readInt(F4) / 1000, Proc.readInt(F4_CAP) / 1000,
 +        )
 +    }
 +
@@ -214,9 +224,9 @@ index 0000000..ad1bbe1
 +        while (running) {
 +            val s = now()
 +            synchronized(samples) { samples.add(s) }
-+            writer.write(String.format(Locale.US, "%d,%s,%d,%d,%.4f,%.1f,%.1f,%.1f,%.1f,%d,%.1f,%d,%d\n",
++            writer.write(String.format(Locale.US, "%d,%s,%d,%d,%.4f,%.1f,%.1f,%.1f,%.1f,%d,%.1f,%d,%d,%d\n",
 +                s.t, s.phase, s.ma, s.mv, s.watts, s.rssKb / 1024.0, s.anonKb / 1024.0, s.fileKb / 1024.0,
-+                s.memAvailKb / 1024.0, s.thermal, s.battTemp / 10.0, s.f0, s.f4))
++                s.memAvailKb / 1024.0, s.thermal, s.battTemp / 10.0, s.f0, s.f4, s.cap4))
 +            if (++n % 10 == 0) writer.flush()
 +            next += periodMs * 1_000_000L
 +            val wait = next - SystemClock.elapsedRealtimeNanos()
@@ -264,6 +274,8 @@ index 0000000..ad1bbe1
 +            put("current", "BatteryManager.BATTERY_PROPERTY_CURRENT_NOW (mA tren A51)")
 +            put("voltage", "ACTION_BATTERY_CHANGED EXTRA_VOLTAGE (mV)")
 +            put("cpufreq_readable", Proc.readInt(F4) > 0)
++            put("cpufreq_cap_readable", Proc.readInt(F4_CAP) > 0 && Proc.readInt(F4_HW) > 0)
++            put("a73_hw_max_mhz", Proc.readInt(F4_HW) / 1000)
 +            put("proc_status_readable", Proc.status()[0] > 0)
 +            put("thermal", "PowerManager thermal status listener + getThermalHeadroom(10)")
 +        })
@@ -370,30 +382,51 @@ index 0000000..ad1bbe1
 +    }
 +
 +    /**
-+     * rq2nghi: chờ tới khi trạng thái nhiệt về 0 và headroom về không quá mức tham chiếu + nghi_tol,
-+     * ít nhất nghi_min_s, nhiều nhất nghi_max_s. Trả về (số giây đã nghỉ, đạt mức nguội hay hết giờ).
++     * rq2nghi: đo liên tục (khoảng 2 giây một lần) và chạy tiếp ngay khi máy hết nóng, không chờ cố định.
++     * Điều kiện chung: mức nhiệt Android (thermal status) = 0 và trần xung A73 (scaling_max_freq) bằng xung tối đa
++     * phần cứng ở 2 lần đo liên tiếp, tức không còn bị hạ xung. Thêm một trong hai:
++     *  1. headroom không quá mức tham chiếu + nghi_tol (về gần mức lúc đầu);
++     *  2. máy không nguội thêm: headroom giảm ít hơn nghi_phang trong nghi_cua_so_s giây gần nhất,
++     *     và không quá mức tham chiếu + nghi_tran.
++     * (headroom là chỉ số nhiệt Android tính từ cảm biến nhiệt vỏ máy.) Ít nhất nghi_min_s, nhiều nhất nghi_max_s.
++     * Mỗi lần đo ghi một dòng NGHI_MAU vào logcat (đường nguội).
++     * Trả về (số giây đã nghỉ, mã: 1 về mức đầu, 2 không nguội thêm, 0 hết giờ).
 +     */
-+    private suspend fun coolDown(): Pair<Double, Boolean> {
++    private suspend fun coolDown(): Pair<Double, Int> {
 +        sampler?.phase = "nghi_cho"
 +        val t0 = SystemClock.elapsedRealtimeNanos()
-+        var ok: Boolean
++        val hwMax = Proc.readInt(F4_HW)
++        val hist = ArrayList<Pair<Double, Float>>()
++        var capOkRuns = 0
++        var code: Int
++        var cap: Int
++        var el: Double
 +        while (true) {
 +            val h = headroom()
-+            val el = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
-+            val cool = pm.currentThermalStatus == 0 &&
-+                (headroomRef.isNaN() || (!h.isNaN() && h <= headroomRef + args.restTol))
-+            ok = cool && el >= args.restMinS
-+            if (ok || el >= args.restMaxS) break
-+            show("Nghỉ ${el.toInt()} s: headroom ${f(h.toDouble(), 3)} (cần ≤ ${f((headroomRef + args.restTol).toDouble(), 3)}), " +
-+                "mức nhiệt ${pm.currentThermalStatus}")
++            cap = Proc.readInt(F4_CAP)
++            val tt = pm.currentThermalStatus
++            el = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
++            if (!h.isNaN()) hist.add(Pair(el, h))
++            capOkRuns = if (hwMax <= 0 || cap <= 0 || cap >= hwMax) capOkRuns + 1 else 0
++            val base = tt == 0 && capOkRuns >= 2 && el >= args.restMinS
++            val back = headroomRef.isNaN() || (!h.isNaN() && h <= headroomRef + args.restTol)
++            // headroom cách đây ít nhất nghi_cua_so_s giây (lần đo gần nhất trước mốc đó)
++            val old = hist.lastOrNull { it.first <= el - args.restWinS }?.second
++            val flat = old != null && !h.isNaN() && old - h < args.restFlat &&
++                (headroomRef.isNaN() || h <= headroomRef + args.restCeil)
++            code = if (!base) 0 else if (back) 1 else if (flat) 2 else 0
++            Log.i(TAG, "NGHI_MAU ${f(el, 1)} s headroom=${f(h.toDouble(), 3)} tt=$tt tran=${cap / 1000} ma=$code")
++            if (code != 0 || el >= args.restMaxS) break
++            show("Nghỉ ${el.toInt()} s: headroom ${f(h.toDouble(), 3)} (cần ≤ ${f((headroomRef + args.restTol).toDouble(), 3)} " +
++                "hoặc hết nguội thêm), mức nhiệt $tt, trần xung A73 ${cap / 1000} MHz")
 +            delay(2000)
 +        }
 +        val s = (SystemClock.elapsedRealtimeNanos() - t0) / 1e9
-+        Log.i(TAG, "NGHI ${f(s, 1)} s dat=$ok headroom=${f(lastHeadroom.toDouble(), 3)}")
-+        return Pair(s, ok)
++        Log.i(TAG, "NGHI ${f(s, 1)} s dat=$code headroom=${f(lastHeadroom.toDouble(), 3)} tran=${cap / 1000}")
++        return Pair(s, code)
 +    }
 +
-+    private suspend fun runRep(target: Int, text: String, warmup: Boolean, rest: Pair<Double, Boolean>? = null) {
++    private suspend fun runRep(target: Int, text: String, warmup: Boolean, rest: Pair<Double, Int>? = null) {
 +        rep++
 +        sampler?.phase = "nghi"
 +        val lvl0 = battery.level; val plug0 = battery.plugged; val th0 = pm.currentThermalStatus
@@ -437,7 +470,7 @@ index 0000000..ad1bbe1
 +            f(if (w.size > 1) energy else Double.NaN, 3), f(if (w.size > 1) energy / dur else Double.NaN, 4), f(baselineW, 4), w.size,
 +            lvl0, lvl1, plug0, plug1, th0, th1, f(hr0.toDouble(), 3), f(hr1.toDouble(), 3), bt0 / 10.0, bt1 / 10.0,
 +            f(gen.map { it.f4.toDouble() }.average().takeIf { gen.isNotEmpty() }, 0), gen.minOfOrNull { it.f4 } ?: "",
-+            f(rest?.first, 1), rest?.let { if (it.second) 1 else 0 } ?: "",
++            f(rest?.first, 1), rest?.second ?: "",
 +        )
 +        appendRow(row)
 +        sampler?.phase = "nghi"

@@ -62,7 +62,7 @@ Dùng app mẫu `examples/llama.android` của llama.cpp, áp bản sửa `llama
 - App benchmark RQ2/RQ3 (thêm ngày 07/12/2026, đặc tả `dac-ta-app-benchmark.md`):
   - `lib/src/main/cpp/ai_chat.cpp`: `prepareBench(n_ctx)` tạo context với n_ctx do phép đo đặt; `benchRequest0` đo một lượt (đọc prompt, sinh đúng n token greedy, mốc `CLOCK_BOOTTIME`); `benchPhase0` cho biết đang đọc prompt hay sinh; `benchInfo0` mô tả mô hình, context, biến thể CPU.
   - `InferenceEngine.kt`, `InferenceEngineImpl.kt`: đưa các hàm trên ra Kotlin.
-  - `app/.../BenchSession.kt` (mới): đọc tham số từ `am start`, luồng lấy mẫu định kỳ, chạy các lượt theo chế độ `rq2`, `rq2nghi` (nghỉ cho nguội trước mỗi lượt), `rq3`, `nen`, ghi `luot.csv`, `mau-*.csv`, `meta-*.json` vào `files/results/<phiên>/`.
+  - `app/.../BenchSession.kt` (mới): đọc tham số từ `am start`, luồng lấy mẫu định kỳ, chạy các lượt theo chế độ `rq2`, `rq2nghi` (trước mỗi lượt nghỉ tới khi hết nóng: mức nhiệt 0, trần xung A73 không bị hạ, headroom về gần mức đầu), `rq3`, `nen`, ghi `luot.csv`, `mau-*.csv`, `meta-*.json` vào `files/results/<phiên>/`.
   - `MainActivity.kt`: mở phiên đo khi có `--es mode`, giữ màn hình sáng, theo dõi `onPause` và `onTrimMemory`.
   - `app/src/main/assets/prompts/vi-128.txt`, `vi-512.txt`: prompt cố định (bản sao và nguồn ở `prompts/` trong thư mục này).
 

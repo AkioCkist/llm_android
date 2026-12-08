@@ -40,7 +40,10 @@ c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba  cudart-llama-b
 ff48035bf39576cff105c3a5f86a062ffa507c9fe5506658500204266d61c103  llama-bench
 6ded2682e78eb79770e2398663d794c8e8fa4ff9a4aed00211fa4f1fd702ddd5  app-release.apk
 # App benchmark RQ2/RQ3 (07/12/2026, patch có BenchSession.kt, chế độ rq2nghi; vẫn chạy được chế độ bench_model của Lần 4–5)
-3fd32e8925d21d29707cc2b897aaf424b3a2bddceba674a06fc3051df56dedd7  app-release.apk
+# Bản đo bảng A vòng 1 (phiên rq2a): 3fd32e8925d21d29707cc2b897aaf424b3a2bddceba674a06fc3051df56dedd7
+# Bản hiện tại, từ bảng B vòng 1 (phiên rq2b): rq2nghi nghỉ theo nhiệt và trần xung A73, không nghỉ cố định, thôi chờ khi máy
+# không nguội thêm; mau.csv thêm cột tran_a73_mhz. (Bản trung gian d70c1551…46d9 chỉ chạy dở 0,5B rồi bỏ.)
+499e7253bbd5fc9d73538737df7a45ffee4e8ea01d1176591e2a840a6846508d  app-release.apk
 # llama-server cho Android (BUILD.md mục 4), chỉ dùng để so câu trả lời Vi-MQA trên A51 với máy tính
 fa951928aeefd8b682d87f7c11d79fc0025b6aba7ba320a8118cb333deab358d  llama-server
 6f22e1aa1dfb511e9faf546cc5b6e8e08d89000d35d0f4dcf483adccb097d91d  libllama-server-impl.so
