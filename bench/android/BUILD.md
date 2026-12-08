@@ -81,7 +81,7 @@ adb shell am start -n com.example.llama.aichat/com.example.llama.MainActivity   
 adb push <tệp.gguf> /sdcard/Android/data/com.example.llama.aichat/files/
 ```
 
-Sau đó chạy đo bằng `bench/app_bench.sh` (một mô hình) hoặc `bench/app_bench_all.sh` (cả 5 mô hình) cho kiểu đo thử Lần 4–5, hoặc `bench/app_rq.sh` cho phiên đo RQ2/RQ3 (cách dùng ở đầu script); tổng hợp bảng A/B của RQ2 bằng `bench/tong_hop_rq2.py`. Bản build app trong `bench/models-sha256.txt` ghi theo ngày.
+Sau đó chạy đo bằng `bench/app_bench.sh` (một mô hình) hoặc `bench/app_bench_all.sh` (cả 5 mô hình) cho kiểu đo thử Lần 4–5, hoặc `bench/app_rq.sh` cho phiên đo RQ2/RQ3 (cách dùng ở đầu script); tổng hợp bảng A/B của RQ2 bằng `bench/tong_hop_rq2.py`. Phiên RQ3 (3 cấu hình × 20 phút liên tục) chạy bằng `bench/rq3.sh` (gọi `app_rq.sh … rq3 pin 1`, kiểm pin ≥ 60% lúc đầu, xong tự tổng hợp bằng `bench/tong_hop_rq3.py`). Bản build app trong `bench/models-sha256.txt` ghi theo ngày.
 
 ## 3. Chấm VMLU trên máy tính
 
