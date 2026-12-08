@@ -5,7 +5,7 @@ Chỉ đọc các bảng kết quả đã có trong kho, không chạy mô hình
 - results/vimqa-test-cuda-models.csv, -compare.csv        VIMQA test (1.003 câu, GPU)
 - results/vimqa-test-cuda-*/answers.jsonl, *-yn-co-only-*, *-yn-sai-only-*   câu có/không theo 3 lời dặn
 - results/vimqa-yesno-probe-cuda-dung-*/summary.json      AUC câu có/không
-- results/app-all-pin-20261205-211542.csv                 tốc độ trong app trên Galaxy A51 (chạy pin)
+- results/rq2-tong-hop-rq2.csv                            RQ2 bảng A: tốc độ trong app benchmark trên Galaxy A51 (chạy pin)
 
 Hình (PNG 200 dpi để chèn Google Docs/Word, SVG để in, web/*.png 112 dpi cho Google Sheets), ghi vào results/figures/:
   1 hinh1-chat-luong-theo-dung-luong   điểm theo dung lượng tệp: Vi-MQA và VIMQA F1 câu cụm từ
@@ -312,31 +312,42 @@ def fig3():
 
 
 # ---------- Hình 4: tốc độ trên A51 và chất lượng ----------
+NGUONG_SINH, NGUONG_CHO = 5.6, 10.0  # ngưỡng "dùng được" đề xuất (tab Nhận định chung, phần 3)
+
+
 def fig4():
+    # RQ2 bảng A (dùng liên tục), prompt 128, 2 vòng × 5 lượt: bench/results/rq2-tong-hop-rq2.csv
     speed = {}
-    for r in read_csv("app-all-pin-20261205-211542.csv"):
-        k = model_key(r["mo_hinh"])
-        speed.setdefault(k, {})[r["test"]] = float(r["tps"])
+    for r in read_csv("rq2-tong-hop-rq2.csv"):
+        if r["bang"] == "rq2" and r["nhan"] == "pin" and r["prompt"] == "128":
+            speed[model_key(r["cau_hinh"])] = r
     vm = {(r["size"], r["quant"]): r for r in read_csv("vmlu-mqa-devvalid-models.csv")}
     vq = {(r["size"], r["quant"]): r for r in read_csv("vimqa-test-cuda-models.csv")}
     keys = sorted(speed, key=lambda k: (float(k[0][:-1]), QUANT_ORDER.index(k[1])))
-    off = {"a": {("1.5b", "q8_0"): (-10, 0), ("1.5b", "q4_k_m"): (0, -40), ("1.5b", "q4_0"): (10, 0),
-                 ("3b", "q4_k_m"): (10, 0), ("0.5b", "q4_k_m"): (-10, 0)},
-           "b": {("1.5b", "q8_0"): (-12, -30), ("1.5b", "q4_k_m"): (40, 22), ("1.5b", "q4_0"): (10, 0),
-                 ("3b", "q4_k_m"): (10, 0), ("0.5b", "q4_k_m"): (-10, 0)}}
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), sharex=True)
+    off = {"a": {("0.5b", "q4_k_m"): (-10, 0), ("1.5b", "q4_0"): (34, 26), ("1.5b", "q4_k_m"): (22, -34),
+                 ("1.5b", "q5_k_m"): (-6, -40), ("1.5b", "q8_0"): (-30, 26), ("3b", "q4_0"): (10, 0)},
+           "b": {("0.5b", "q4_k_m"): (-10, 0), ("1.5b", "q4_0"): (34, -22), ("1.5b", "q4_k_m"): (44, 16),
+                 ("1.5b", "q5_k_m"): (-4, -40), ("1.5b", "q8_0"): (-34, -14), ("3b", "q4_0"): (-12, 0)}}
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True)
     specs = [(axes[0], vm, "all_acc", "all_ci_lo", "all_ci_hi", "a) Vi-MQA", "Độ chính xác (%)"),
              (axes[1], vq, "span_f1", "span_f1_ci_lo", "span_f1_ci_hi", "b) VIMQA câu cụm từ", "F1 (%)")]
     for ax, tab, y, lo, hi, title, ylabel in specs:
+        ax.axvspan(0, NGUONG_SINH, color="#F2F2F2", zorder=0, lw=0)
+        ax.axvline(NGUONG_SINH, color="#9A9A9A", lw=0.9, ls="--", zorder=1)
+        ax.text(NGUONG_SINH - 0.15, 0.03, f"ngưỡng {vi(NGUONG_SINH)} token/giây", transform=ax.get_xaxis_transform(),
+                fontsize=7.5, color=MUTED, ha="right", va="bottom")
         for k in keys:
-            r, c = tab[k], COLORS[k[0]]
-            x, v = speed[k]["tg64"], float(r[y])
-            ax.errorbar(x, v, yerr=[[v - float(r[lo])], [float(r[hi]) - v]], color=c, lw=1.1, capsize=3)
-            ax.plot(x, v, "o", ms=8, mfc=c, mec="white", mew=1.5, zorder=3)
-            wait = 128 / speed[k]["pp128"]
+            r, c, s = tab[k], COLORS[k[0]], speed[k]
+            x, v = float(s["sinh_tps"]), float(r[y])
+            ax.errorbar(x, v, yerr=[[v - float(r[lo])], [float(r[hi]) - v]], xerr=float(s["sinh_tps_sd"]),
+                        color=c, lw=1.1, capsize=3)
+            wait = float(s["ttft_s_trung_vi"])
+            dat = x >= NGUONG_SINH and wait <= NGUONG_CHO
+            ax.plot(x, v, "o", ms=8, mfc=c if dat else "white", mec=c if not dat else "white", mew=1.8, zorder=3)
             dx, dy = off[title[0]][k]
             far = abs(dy) > 12
-            ax.annotate(f"{label(*k)}\nchờ {vi(wait)} s", (x, v), xytext=(dx, dy), textcoords="offset points",
+            ax.annotate(f"{label(*k)}\nchờ {vi(wait)} s" + ("" if wait <= NGUONG_CHO else " (> 10)"), (x, v),
+                        xytext=(dx, dy), textcoords="offset points",
                         fontsize=7.8, color=INK, ha="center" if far else ("left" if dx >= 0 else "right"),
                         va="center", linespacing=1.15, zorder=4,
                         bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9),
@@ -349,11 +360,12 @@ def fig4():
         ax.set_title(title)
     axes[0].set_ylim(30, 62)
     axes[1].set_ylim(40, 72)
-    fig.suptitle("Đánh đổi giữa tốc độ trên điện thoại và chất lượng tiếng Việt (5 cấu hình đã đo thử trên A51)",
+    fig.suptitle("Đánh đổi giữa tốc độ trên điện thoại và chất lượng tiếng Việt (6 cấu hình đo RQ2 trên Galaxy A51)",
                  x=0.01, ha="left", fontsize=12, fontweight="bold", y=1.02)
-    note(fig, "Tốc độ: app llama.android ở tiền cảnh, máy chạy pin, 4 luồng, sinh 64 token, trung bình 5 lần "
-              "(05/12/2026; số đo thử, chưa phải đo chính thức). \"Chờ\": thời gian đọc prompt 128 token trước khi "
-              f"ra chữ đầu tiên. Thanh sai số: KTC 95%. a) {SOURCE_VMLU}. b) {SOURCE_VIMQA}.")
+    note(fig, "Tốc độ: RQ2 bảng A (dùng liên tục), app benchmark ở tiền cảnh, máy chạy pin, 4 luồng, prompt 128 token, "
+              "sinh 128 token, 10 lượt (07–08/12/2026); thanh ngang: độ lệch chuẩn. \"Chờ\": trung vị thời gian tới "
+              "chữ đầu tiên. Điểm đặc: đạt cả hai ngưỡng (sinh ≥ 5,6 token/giây, chờ ≤ 10 giây); điểm rỗng: không đạt. "
+              f"Thanh dọc: KTC 95%. a) {SOURCE_VMLU}. b) {SOURCE_VIMQA}.")
     fig.tight_layout()
     save(fig, "hinh4-a51-toc-do-va-chat-luong")
 
