@@ -203,3 +203,91 @@ Activity: com.example.llama.aichat/com.example.llama.MainActivity
 TotalTime: 362
 WaitTime: 368
 Complete
+    topResumedActivity=ActivityRecord{46fc356 u0 com.example.llama.aichat/com.example.llama.MainActivity} t88}
+09:38:58 [2/1] 2-qwen2.5-0.5b-instruct-q4_k_m-rq2-pin: DONE model= (sau 285s); 11 lượt
+Thermal Status: 0
+	Temperature{mValue=36.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.1, mType=3, mName=SKIN, mStatus=0}
+09:38:59 [2/2] 2-qwen2.5-1.5b-instruct-q5_k_m-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 36.6 °C, trần xung A73 2314 MHz (sau 0s).
+09:39:05 [2/2] 2-qwen2.5-1.5b-instruct-q5_k_m-rq2-pin: mở app, pin 78% (--es mode rq2 --es session rq2a --ei round 2 --ei order 2 --es label pin --es model qwen2.5-1.5b-instruct-q5_k_m.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 318
+WaitTime: 328
+Complete
+    topResumedActivity=ActivityRecord{d9b03fe u0 com.example.llama.aichat/com.example.llama.MainActivity} t89}
+09:52:35 [2/2] 2-qwen2.5-1.5b-instruct-q5_k_m-rq2-pin: DONE model= (sau 765s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=39.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.3, mType=3, mName=SKIN, mStatus=1}
+09:52:36 [2/3] 2-qwen2.5-1.5b-instruct-q8_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 36.7 °C, trần xung A73 2314 MHz (sau 50s).
+09:53:35 [2/3] 2-qwen2.5-1.5b-instruct-q8_0-rq2-pin: mở app, pin 74% (--es mode rq2 --es session rq2a --ei round 2 --ei order 3 --es label pin --es model qwen2.5-1.5b-instruct-q8_0.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 333
+WaitTime: 338
+Complete
+    topResumedActivity=ActivityRecord{5ac9c6c u0 com.example.llama.aichat/com.example.llama.MainActivity} t90}
+10:03:43 [2/3] 2-qwen2.5-1.5b-instruct-q8_0-rq2-pin: DONE model= (sau 570s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=38.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=36.8, mType=3, mName=SKIN, mStatus=1}
+10:03:44 [2/4] 2-qwen2.5-1.5b-instruct-q4_k_m-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 37.1 °C, trần xung A73 2314 MHz (sau 30s).
+10:04:22 [2/4] 2-qwen2.5-1.5b-instruct-q4_k_m-rq2-pin: mở app, pin 70% (--es mode rq2 --es session rq2a --ei round 2 --ei order 4 --es label pin --es model qwen2.5-1.5b-instruct-q4_k_m.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 475
+WaitTime: 490
+Complete
+    topResumedActivity=ActivityRecord{77e6040 u0 com.example.llama.aichat/com.example.llama.MainActivity} t91}
+10:15:33 [2/4] 2-qwen2.5-1.5b-instruct-q4_k_m-rq2-pin: DONE model= (sau 630s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=39.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.1, mType=3, mName=SKIN, mStatus=1}
+10:15:34 [2/5] 2-qwen2.5-3b-instruct-q4_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 36.4 °C, trần xung A73 2314 MHz (sau 50s).
+10:16:33 [2/5] 2-qwen2.5-3b-instruct-q4_0-rq2-pin: mở app, pin 65% (--es mode rq2 --es session rq2a --ei round 2 --ei order 5 --es label pin --es model qwen2.5-3b-instruct-q4_0.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 328
+WaitTime: 335
+Complete
+    topResumedActivity=ActivityRecord{b4660dd u0 com.example.llama.aichat/com.example.llama.MainActivity} t92}
+10:30:07 [2/5] 2-qwen2.5-3b-instruct-q4_0-rq2-pin: DONE model= (sau 765s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=40.1, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.7, mType=3, mName=SKIN, mStatus=1}
+10:30:08 [2/6] 2-qwen2.5-1.5b-instruct-q4_0-rq2-pin: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 36.6 °C, trần xung A73 2314 MHz (sau 80s).
+10:31:39 [2/6] 2-qwen2.5-1.5b-instruct-q4_0-rq2-pin: mở app, pin 60% (--es mode rq2 --es session rq2a --ei round 2 --ei order 6 --es label pin --es model qwen2.5-1.5b-instruct-q4_0.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 413
+WaitTime: 423
+Complete
+    topResumedActivity=ActivityRecord{52f29d5 u0 com.example.llama.aichat/com.example.llama.MainActivity} t93}
+10:39:24 [2/6] 2-qwen2.5-1.5b-instruct-q4_0-rq2-pin: DONE model= (sau 435s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=40.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.9, mType=3, mName=SKIN, mStatus=1}
+10:39:26 Đã kéo kết quả về bench/results/app-rq2a
+10:39:26 == XONG PHIÊN rq2a (rq2, 2 vòng).
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
+10:39:32 == Script dừng.
