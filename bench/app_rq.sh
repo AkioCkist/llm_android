@@ -160,7 +160,10 @@ for r in $(seq 1 "$ROUNDS"); do
       sleep 15; t=$((t+15))
       if ! adb_ok; then
         need_adb
-        if [ "$(boot_id)" != "$BOOT" ]; then st="MAY_KHOI_DONG_LAI"; break; fi
+        # Chỉ coi là khởi động lại khi đọc được cả hai mã khởi động mà chúng khác nhau. Trước 08/12/2026 adb rớt đúng lúc
+        # mở app làm BOOT rỗng, so với mã thật thì khác, nên 3B vòng 2 bảng B bị bỏ nhầm là MAY_KHOI_DONG_LAI.
+        nb=$(boot_id); [ -z "$BOOT" ] && BOOT=$nb
+        if [ -n "$nb" ] && [ "$nb" != "$BOOT" ]; then st="MAY_KHOI_DONG_LAI"; break; fi
       fi
       st=$(sh_ "logcat -d -s ThesisBench:V" | grep -m1 -oE "DONE model=|LOI .*" || true)
       # App bị tắt (hệ thống giết, bị dừng tay) mà chưa có DONE: dừng chờ, lần này tính là dở.

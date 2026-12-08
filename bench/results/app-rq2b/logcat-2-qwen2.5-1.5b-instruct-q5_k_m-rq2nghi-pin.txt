@@ -1,0 +1,797 @@
+--------- beginning of main
+12-08 12:30:24.469   460   496 I ai-chat : Loading backends from /data/app/~~31tPLKbbFb2OTzQIWvFsaQ==/com.example.llama.aichat-XKYQVnx25UZctazpydhOHw==/lib/arm64
+12-08 12:30:24.493   460   496 I ai-chat : load_backend: loaded CPU backend from /data/app/~~31tPLKbbFb2OTzQIWvFsaQ==/com.example.llama.aichat-XKYQVnx25UZctazpydhOHw==/lib/arm64/libggml-cpu-android_armv8.0_1.so
+12-08 12:30:24.494   460   496 I ai-chat : Backend initiated; Log handler set.
+12-08 12:30:24.499   460   495 I ThesisBench: START mode=rq2nghi model=qwen2.5-1.5b-instruct-q5_k_m.gguf session=rq2b round=2
+12-08 12:30:24.582   460   460 W ThesisBench: onTrimMemory level=5
+12-08 12:30:24.626   460   495 I ai-chat : llama_model_loader: loaded meta data with 26 key-value pairs and 339 tensors from /storage/emulated/0/Android/data/com.example.llama.aichat/files/qwen2.5-1.5b-instruct-q5_k_m.gguf (version GGUF V3 (latest))
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   1:                               general.type str              = model
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   2:                               general.name str              = qwen2.5-1.5b-instruct
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   3:                            general.version str              = v0.1
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   4:                           general.finetune str              = qwen2.5-1.5b-instruct
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   5:                         general.size_label str              = 1.8B
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   6:                          qwen2.block_count u32              = 28
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   7:                       qwen2.context_length u32              = 32768
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 1536
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 8960
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 12
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 2
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  14:                          general.file_type u32              = 17
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - type  f32:  141 tensors
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - type q5_K:  169 tensors
+12-08 12:30:24.627   460   495 I ai-chat : llama_model_loader: - type q6_K:   29 tensors
+12-08 12:30:24.627   460   495 I ai-chat : print_info: file format = GGUF V3 (latest)
+12-08 12:30:24.627   460   495 I ai-chat : print_info: file type   = Q5_K - Medium
+12-08 12:30:24.627   460   495 I ai-chat : print_info: file size   = 1.19 GiB (5.76 BPW) 
+12-08 12:30:24.838   460   495 I ai-chat : load: 0 unused tokens
+12-08 12:30:24.841   460   495 W ai-chat : load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+12-08 12:30:24.893   460   495 I ai-chat : load: printing all EOG tokens:
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 128247 ('</s>')
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 151643 ('<|endoftext|>')
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 151645 ('<|im_end|>')
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 151662 ('<|fim_pad|>')
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 151663 ('<|repo_name|>')
+12-08 12:30:24.893   460   495 I ai-chat : load:   - 151664 ('<|file_sep|>')
+12-08 12:30:24.894   460   495 I ai-chat : load: special tokens cache size = 23
+12-08 12:30:24.952   460   495 I ai-chat : load: token to piece cache size = 0.9310 MB
+12-08 12:30:24.953   460   495 I ai-chat : print_info: arch                  = qwen2
+12-08 12:30:24.953   460   495 I ai-chat : print_info: vocab_only            = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: no_alloc              = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_ctx_train           = 32768
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_inp            = 1536
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd                = 1536
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_out            = 1536
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_layer               = 28
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_layer_all           = 28
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_head                = 12
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_head_kv             = 2
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_rot                 = 128
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_swa                 = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: is_swa_any            = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: non_causal_type       = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_head_k         = 128
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_head_v         = 128
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_gqa                 = 6
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_k_gqa          = 256
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_embd_v_gqa          = 256
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_norm_eps            = 0.0e+00
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_norm_rms_eps        = 1.0e-06
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_clamp_kqv           = 0.0e+00
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_max_alibi_bias      = 0.0e+00
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_logit_scale         = 0.0e+00
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_attn_scale          = 0.0e+00
+12-08 12:30:24.953   460   495 I ai-chat : print_info: f_attn_value_scale    = 0.0000
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_ff                  = 8960
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_expert              = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_expert_used         = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_expert_groups       = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_group_used          = 0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: causal attn           = 1
+12-08 12:30:24.953   460   495 I ai-chat : print_info: pooling type          = -1
+12-08 12:30:24.953   460   495 I ai-chat : print_info: rope type             = 2
+12-08 12:30:24.953   460   495 I ai-chat : print_info: rope scaling          = linear
+12-08 12:30:24.953   460   495 I ai-chat : print_info: freq_base_train       = 1000000.0
+12-08 12:30:24.953   460   495 I ai-chat : print_info: freq_scale_train      = 1
+12-08 12:30:24.953   460   495 I ai-chat : print_info: n_ctx_orig_yarn       = 32768
+12-08 12:30:24.953   460   495 I ai-chat : print_info: rope_yarn_log_mul     = 0.0000
+12-08 12:30:24.953   460   495 I ai-chat : print_info: rope_finetuned        = unknown
+12-08 12:30:24.953   460   495 I ai-chat : print_info: model type            = 1.5B
+12-08 12:30:24.953   460   495 I ai-chat : print_info: model params          = 1.78 B
+12-08 12:30:24.953   460   495 I ai-chat : print_info: general.name          = qwen2.5-1.5b-instruct
+12-08 12:30:24.953   460   495 I ai-chat : print_info: vocab type            = BPE
+12-08 12:30:24.954   460   495 I ai-chat : print_info: n_vocab               = 151936
+12-08 12:30:24.954   460   495 I ai-chat : print_info: n_merges              = 151387
+12-08 12:30:24.954   460   495 I ai-chat : print_info: BOS token             = 151643 '<|endoftext|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOS token             = 151645 '<|im_end|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOT token             = 151645 '<|im_end|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: PAD token             = 151643 '<|endoftext|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: LF token              = 198 'Ċ'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM MID token         = 151660 '<|fim_middle|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM REP token         = 151663 '<|repo_name|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: FIM SEP token         = 151664 '<|file_sep|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 128247 '</s>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 151643 '<|endoftext|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 151645 '<|im_end|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 151662 '<|fim_pad|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 151663 '<|repo_name|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: EOG token             = 151664 '<|file_sep|>'
+12-08 12:30:24.954   460   495 I ai-chat : print_info: max token length      = 256
+12-08 12:30:24.954   460   495 I ai-chat : load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+12-08 12:30:24.954   460   495 I ai-chat : kleidiai: no compatible q4 kernels found for CPU features mask 0
+12-08 12:30:24.954   460   495 I ai-chat : kleidiai: no compatible q8 kernels found for CPU features mask 0
+12-08 12:30:24.954   460   495 I ai-chat : kleidiai: no compatible q4_k kernels found for CPU features mask 0
+12-08 12:30:24.954   460   495 I ai-chat : kleidiai: no compatible f32 kernels found for CPU features mask 0
+12-08 12:30:24.954   460   495 I ai-chat : kleidiai: SME disabled
+12-08 12:30:27.583   460   495 I ai-chat : load_tensors:   CPU_Mapped model buffer size =  1220.27 MiB
+12-08 12:30:27.591   460   495 I ai-chat : init_context: Using 4 threads
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: constructing llama_context
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: n_seq_max             = 1
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: n_ctx                 = 2048
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: n_ctx_seq             = 2048
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: n_batch               = 512
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: n_ubatch              = 512
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: causal_attn           = 1
+12-08 12:30:27.591   460   495 I ai-chat : llama_context: flash_attn            = auto
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: kv_unified            = false
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: freq_base             = 1000000.0
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: freq_scale            = 1
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: n_rs_seq              = 0
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: rs_replay             = false
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: n_outputs_max         = 512
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: n_outputs_max_per_seq = 1
+12-08 12:30:27.592   460   495 I ai-chat : llama_context: n_ctx_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+12-08 12:30:27.592   460   495 I ai-chat : llama_context:        CPU  output buffer size =     0.58 MiB
+12-08 12:30:27.637   460   495 I ai-chat : llama_kv_cache:        CPU KV buffer size =    56.00 MiB
+12-08 12:30:27.637   460   495 I ai-chat : llama_kv_cache: size =   56.00 MiB (  2048 cells,  28 layers,  1/1 seqs), K (f16):   28.00 MiB, V (f16):   28.00 MiB
+12-08 12:30:27.637   460   495 I ai-chat : llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 128
+12-08 12:30:27.637   460   495 I ai-chat : llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 128
+12-08 12:30:27.637   460   495 I ai-chat : sched_reserve: reserving ...
+12-08 12:30:27.640   460   495 I ai-chat : resolve_fused_ops: Flash Attention enabled
+12-08 12:30:27.640   460   495 I ai-chat : resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+12-08 12:30:27.642   460   495 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+12-08 12:30:27.643   460   495 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+12-08 12:30:27.645   460   495 I ai-chat : resolve_fused_ops: fused DeepSeek V4 HC post enabled
+12-08 12:30:27.652   460   495 I ai-chat : sched_reserve:        CPU compute buffer size =   313.77 MiB
+12-08 12:30:27.652   460   495 I ai-chat : sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9
+12-08 12:30:27.652   460   495 I ai-chat : sched_reserve: reserve took 15.06 ms, sched copies = 1
+12-08 12:30:27.663   460   497 I ThesisBench: Đã nạp qwen2.5-1.5b-instruct-q5_k_m.gguf
+12-08 12:30:27.665   460   497 I ThesisBench: Đo công suất nền 60 giây
+12-08 12:31:27.672   460   497 I ThesisBench: Mức nguội tham chiếu: headroom 0.647
+12-08 12:31:27.711   460   497 W ai-chat : kleidiai: no kernel for tensor type q5_K, not accelerated by KleidiAI (kernels available for Q4_0, Q4_K, Q8_0 and Q6_K)
+12-08 12:32:05.426   460   497 I ThesisBench: LUOT rep=1 target=128 warmup=true ttft_ms=14966.1 doc_tps=8.55 sinh_tps=5.579 hop_le=true 
+12-08 12:32:06.531   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:32:08.537   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:32:10.544   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:32:12.551   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:32:14.561   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:32:16.571   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.747 tt=0 tran=2314 ma=0
+12-08 12:32:18.582   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.737 tt=0 tran=2314 ma=0
+12-08 12:32:20.592   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.737 tt=0 tran=2314 ma=0
+12-08 12:32:22.603   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:32:24.613   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:32:26.623   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:32:28.633   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:32:30.644   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:32:32.654   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.746 tt=0 tran=2314 ma=0
+12-08 12:32:34.665   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.748 tt=0 tran=2314 ma=0
+12-08 12:32:36.676   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.748 tt=0 tran=2314 ma=0
+12-08 12:32:38.687   460   497 I ThesisBench: NGHI_MAU 33.3 s headroom=0.751 tt=0 tran=2314 ma=0
+12-08 12:32:40.697   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.755 tt=0 tran=2314 ma=0
+12-08 12:32:42.706   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.761 tt=0 tran=2314 ma=0
+12-08 12:32:44.718   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:32:46.728   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:32:48.739   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:32:50.749   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:32:52.760   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.716 tt=0 tran=2314 ma=0
+12-08 12:32:54.771   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:32:56.780   460   497 I ThesisBench: NGHI_MAU 51.4 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:32:58.785   460   497 I ThesisBench: NGHI_MAU 53.4 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:33:00.794   460   497 I ThesisBench: NGHI_MAU 55.4 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:33:02.804   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:33:04.814   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:33:06.824   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:33:08.835   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 12:33:10.845   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.685 tt=0 tran=2314 ma=0
+12-08 12:33:12.855   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:33:14.865   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.673 tt=0 tran=2314 ma=1
+12-08 12:33:14.865   460   497 I ThesisBench: NGHI 69.4 s dat=1 headroom=0.673 tran=2314
+12-08 12:33:52.569   460   497 I ThesisBench: LUOT rep=2 target=128 warmup=false ttft_ms=14985.1 doc_tps=8.54 sinh_tps=5.595 hop_le=true 
+12-08 12:33:53.674   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:33:55.678   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:33:57.684   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:33:59.692   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:34:01.701   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:34:03.711   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:34:05.719   460   497 I ThesisBench: NGHI_MAU 13.1 s headroom=0.752 tt=0 tran=2314 ma=0
+12-08 12:34:07.729   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 12:34:09.738   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.739 tt=0 tran=2314 ma=0
+12-08 12:34:11.748   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:34:13.758   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.743 tt=0 tran=2314 ma=0
+12-08 12:34:15.767   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:34:17.778   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.743 tt=0 tran=2314 ma=0
+12-08 12:34:19.789   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.745 tt=0 tran=2314 ma=0
+12-08 12:34:21.798   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.747 tt=0 tran=2314 ma=0
+12-08 12:34:23.808   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.748 tt=0 tran=2314 ma=0
+12-08 12:34:25.819   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.750 tt=0 tran=2314 ma=0
+12-08 12:34:27.829   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.753 tt=0 tran=2314 ma=0
+12-08 12:34:29.837   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.757 tt=0 tran=2314 ma=0
+12-08 12:34:31.842   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.764 tt=0 tran=2314 ma=0
+12-08 12:34:33.850   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:34:35.859   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:34:37.870   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:34:39.881   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:34:41.891   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:34:43.901   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:34:45.911   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:34:47.921   460   497 I ThesisBench: NGHI_MAU 55.4 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:34:49.931   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:34:51.941   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:34:53.951   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:34:55.961   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:34:57.971   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:34:59.981   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:35:01.991   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 12:35:04.001   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.679 tt=0 tran=2314 ma=0
+12-08 12:35:06.011   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.678 tt=0 tran=2314 ma=0
+12-08 12:35:08.019   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.677 tt=0 tran=2314 ma=0
+12-08 12:35:10.030   460   497 I ThesisBench: NGHI_MAU 77.5 s headroom=0.677 tt=0 tran=2314 ma=0
+12-08 12:35:12.039   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.677 tt=0 tran=2314 ma=0
+12-08 12:35:14.049   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.674 tt=0 tran=2314 ma=1
+12-08 12:35:14.050   460   497 I ThesisBench: NGHI 81.5 s dat=1 headroom=0.674 tran=2314
+12-08 12:36:42.516   460   497 I ThesisBench: LUOT rep=3 target=512 warmup=false ttft_ms=63379.8 doc_tps=8.08 sinh_tps=5.068 hop_le=true 
+12-08 12:36:43.622   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.823 tt=0 tran=2314 ma=0
+12-08 12:36:45.628   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.803 tt=0 tran=2314 ma=0
+12-08 12:36:47.634   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.806 tt=0 tran=2314 ma=0
+12-08 12:36:49.642   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.811 tt=0 tran=2314 ma=0
+12-08 12:36:51.652   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.815 tt=0 tran=2314 ma=0
+12-08 12:36:53.662   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.817 tt=0 tran=2314 ma=0
+12-08 12:36:55.671   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:36:57.682   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.777 tt=0 tran=2314 ma=0
+12-08 12:36:59.692   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.776 tt=0 tran=2314 ma=0
+12-08 12:37:01.702   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.778 tt=0 tran=2314 ma=0
+12-08 12:37:03.712   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.781 tt=0 tran=2314 ma=0
+12-08 12:37:05.722   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.780 tt=0 tran=2314 ma=0
+12-08 12:37:07.732   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.781 tt=0 tran=2314 ma=0
+12-08 12:37:09.742   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:37:11.749   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.786 tt=0 tran=2314 ma=0
+12-08 12:37:13.758   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.787 tt=0 tran=2314 ma=0
+12-08 12:37:15.768   460   497 I ThesisBench: NGHI_MAU 33.3 s headroom=0.782 tt=0 tran=2314 ma=0
+12-08 12:37:17.778   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.784 tt=0 tran=2314 ma=0
+12-08 12:37:19.788   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.788 tt=0 tran=2314 ma=0
+12-08 12:37:21.798   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.793 tt=0 tran=2314 ma=0
+12-08 12:37:23.808   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:37:25.818   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:37:27.827   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:37:29.837   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:37:31.847   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:37:33.857   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.726 tt=0 tran=2314 ma=0
+12-08 12:37:35.866   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.726 tt=0 tran=2314 ma=0
+12-08 12:37:37.876   460   497 I ThesisBench: NGHI_MAU 55.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:37:39.885   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:37:41.896   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.729 tt=0 tran=2314 ma=0
+12-08 12:37:43.906   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:37:45.916   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:37:47.922   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:37:49.931   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:37:51.941   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:37:53.950   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:37:55.959   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:37:57.970   460   497 I ThesisBench: NGHI_MAU 75.5 s headroom=0.706 tt=0 tran=2314 ma=0
+12-08 12:37:59.979   460   497 I ThesisBench: NGHI_MAU 77.5 s headroom=0.706 tt=0 tran=2314 ma=0
+12-08 12:38:01.990   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:38:04.000   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:38:06.010   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:38:08.020   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:38:10.030   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:38:12.039   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:38:14.049   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:38:16.058   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:38:18.068   460   497 I ThesisBench: NGHI_MAU 95.6 s headroom=0.696 tt=0 tran=2314 ma=0
+12-08 12:38:20.078   460   497 I ThesisBench: NGHI_MAU 97.6 s headroom=0.696 tt=0 tran=2314 ma=0
+12-08 12:38:22.088   460   497 I ThesisBench: NGHI_MAU 99.6 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:38:24.094   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:26.105   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:28.115   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:30.120   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:32.129   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:34.139   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:36.149   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:38.160   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:40.170   460   497 I ThesisBench: NGHI_MAU 117.7 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:42.180   460   497 I ThesisBench: NGHI_MAU 119.7 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:38:44.190   460   497 I ThesisBench: NGHI_MAU 121.7 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 12:38:46.199   460   497 I ThesisBench: NGHI_MAU 123.7 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:38:48.209   460   497 I ThesisBench: NGHI_MAU 125.7 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:38:50.220   460   497 I ThesisBench: NGHI_MAU 127.7 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:38:52.229   460   497 I ThesisBench: NGHI_MAU 129.7 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 12:38:54.238   460   497 I ThesisBench: NGHI_MAU 131.7 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 12:38:56.248   460   497 I ThesisBench: NGHI_MAU 133.7 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 12:38:58.258   460   497 I ThesisBench: NGHI_MAU 135.7 s headroom=0.685 tt=0 tran=2314 ma=0
+12-08 12:39:00.264   460   497 I ThesisBench: NGHI_MAU 137.7 s headroom=0.685 tt=0 tran=2314 ma=2
+12-08 12:39:00.264   460   497 I ThesisBench: NGHI 137.7 s dat=2 headroom=0.685 tran=2314
+12-08 12:39:38.003   460   497 I ThesisBench: LUOT rep=4 target=128 warmup=false ttft_ms=15040.8 doc_tps=8.51 sinh_tps=5.601 hop_le=true 
+12-08 12:39:39.109   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.800 tt=0 tran=2314 ma=0
+12-08 12:39:41.115   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.800 tt=0 tran=2314 ma=0
+12-08 12:39:43.122   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.800 tt=0 tran=2314 ma=0
+12-08 12:39:45.131   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.770 tt=0 tran=2314 ma=0
+12-08 12:39:47.141   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.753 tt=0 tran=2314 ma=0
+12-08 12:39:49.150   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.755 tt=0 tran=2314 ma=0
+12-08 12:39:51.161   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.761 tt=0 tran=2314 ma=0
+12-08 12:39:53.171   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.766 tt=0 tran=2314 ma=0
+12-08 12:39:55.181   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.765 tt=0 tran=2314 ma=0
+12-08 12:39:57.190   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.761 tt=0 tran=2314 ma=0
+12-08 12:39:59.201   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.761 tt=0 tran=2314 ma=0
+12-08 12:40:01.211   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.762 tt=0 tran=2314 ma=0
+12-08 12:40:03.220   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.764 tt=0 tran=2314 ma=0
+12-08 12:40:05.230   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.765 tt=0 tran=2314 ma=0
+12-08 12:40:07.236   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.766 tt=0 tran=2314 ma=0
+12-08 12:40:09.243   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.767 tt=0 tran=2314 ma=0
+12-08 12:40:11.253   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.770 tt=0 tran=2314 ma=0
+12-08 12:40:13.261   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.774 tt=0 tran=2314 ma=0
+12-08 12:40:15.269   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:40:17.279   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 12:40:19.290   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.743 tt=0 tran=2314 ma=0
+12-08 12:40:21.296   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.746 tt=0 tran=2314 ma=0
+12-08 12:40:23.305   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.750 tt=0 tran=2314 ma=0
+12-08 12:40:25.313   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.716 tt=0 tran=2314 ma=0
+12-08 12:40:27.321   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:40:29.331   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:40:31.341   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.719 tt=0 tran=2314 ma=0
+12-08 12:40:33.350   460   497 I ThesisBench: NGHI_MAU 55.3 s headroom=0.721 tt=0 tran=2314 ma=0
+12-08 12:40:35.360   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:40:37.370   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:40:39.380   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:40:41.390   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:40:43.395   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:40:45.405   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:40:47.415   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:40:49.425   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:40:51.435   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:40:53.444   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:40:55.454   460   497 I ThesisBench: NGHI_MAU 77.5 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:40:57.464   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:40:59.472   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:41:01.482   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:41:03.492   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:41:05.502   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:41:07.510   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:41:09.520   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:41:11.530   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:41:13.539   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:41:15.549   460   497 I ThesisBench: NGHI_MAU 97.5 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:41:17.559   460   497 I ThesisBench: NGHI_MAU 99.6 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:41:19.563   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:41:21.573   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:41:23.583   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.689 tt=0 tran=2314 ma=2
+12-08 12:41:23.583   460   497 I ThesisBench: NGHI 105.6 s dat=2 headroom=0.689 tran=2314
+12-08 12:42:52.035   460   497 I ThesisBench: LUOT rep=5 target=512 warmup=false ttft_ms=63342.9 doc_tps=8.08 sinh_tps=5.064 hop_le=true 
+12-08 12:42:53.141   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.833 tt=0 tran=2314 ma=0
+12-08 12:42:55.146   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.813 tt=0 tran=2314 ma=0
+12-08 12:42:57.153   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.816 tt=0 tran=2314 ma=0
+12-08 12:42:59.161   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.821 tt=0 tran=2314 ma=0
+12-08 12:43:01.171   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.825 tt=0 tran=2314 ma=0
+12-08 12:43:03.180   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.827 tt=0 tran=2314 ma=0
+12-08 12:43:05.188   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.811 tt=0 tran=2314 ma=0
+12-08 12:43:07.197   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.795 tt=0 tran=2314 ma=0
+12-08 12:43:09.209   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.790 tt=0 tran=2314 ma=0
+12-08 12:43:11.219   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.790 tt=0 tran=2314 ma=0
+12-08 12:43:13.229   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.792 tt=0 tran=2314 ma=0
+12-08 12:43:15.238   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.792 tt=0 tran=2314 ma=0
+12-08 12:43:17.248   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.792 tt=0 tran=2314 ma=0
+12-08 12:43:19.258   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.793 tt=0 tran=2314 ma=0
+12-08 12:43:21.268   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.794 tt=0 tran=2314 ma=0
+12-08 12:43:23.273   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.795 tt=0 tran=2314 ma=0
+12-08 12:43:25.283   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.790 tt=0 tran=2314 ma=0
+12-08 12:43:27.294   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.792 tt=0 tran=2314 ma=0
+12-08 12:43:29.304   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.796 tt=0 tran=2314 ma=0
+12-08 12:43:31.315   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.801 tt=0 tran=2314 ma=0
+12-08 12:43:33.326   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.808 tt=0 tran=2314 ma=0
+12-08 12:43:35.336   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.751 tt=0 tran=2314 ma=0
+12-08 12:43:37.346   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.751 tt=0 tran=2314 ma=0
+12-08 12:43:39.356   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.752 tt=0 tran=2314 ma=0
+12-08 12:43:41.366   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.753 tt=0 tran=2314 ma=0
+12-08 12:43:43.375   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.755 tt=0 tran=2314 ma=0
+12-08 12:43:45.387   460   497 I ThesisBench: NGHI_MAU 53.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:43:47.397   460   497 I ThesisBench: NGHI_MAU 55.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:43:49.404   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:43:51.414   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.734 tt=0 tran=2314 ma=0
+12-08 12:43:53.424   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.735 tt=0 tran=2314 ma=0
+12-08 12:43:55.434   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.726 tt=0 tran=2314 ma=0
+12-08 12:43:57.443   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.726 tt=0 tran=2314 ma=0
+12-08 12:43:59.449   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:44:01.458   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.728 tt=0 tran=2314 ma=0
+12-08 12:44:03.468   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.730 tt=0 tran=2314 ma=0
+12-08 12:44:05.478   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.716 tt=0 tran=2314 ma=0
+12-08 12:44:07.488   460   497 I ThesisBench: NGHI_MAU 75.5 s headroom=0.715 tt=0 tran=2314 ma=0
+12-08 12:44:09.498   460   497 I ThesisBench: NGHI_MAU 77.5 s headroom=0.715 tt=0 tran=2314 ma=0
+12-08 12:44:11.508   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:44:13.517   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:44:15.527   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:44:17.537   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:44:19.546   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:44:21.556   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:44:23.562   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:44:25.571   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.709 tt=0 tran=2314 ma=0
+12-08 12:44:27.581   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.709 tt=0 tran=2314 ma=0
+12-08 12:44:29.591   460   497 I ThesisBench: NGHI_MAU 97.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:44:31.601   460   497 I ThesisBench: NGHI_MAU 99.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:44:33.611   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:44:35.617   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:44:37.626   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.700 tt=0 tran=2314 ma=0
+12-08 12:44:39.636   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:44:41.645   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:44:43.655   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:44:45.665   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:44:47.674   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:44:49.684   460   497 I ThesisBench: NGHI_MAU 117.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:44:51.694   460   497 I ThesisBench: NGHI_MAU 119.7 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:44:53.703   460   497 I ThesisBench: NGHI_MAU 121.7 s headroom=0.700 tt=0 tran=2314 ma=0
+12-08 12:44:55.713   460   497 I ThesisBench: NGHI_MAU 123.7 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:44:57.723   460   497 I ThesisBench: NGHI_MAU 125.7 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:44:59.732   460   497 I ThesisBench: NGHI_MAU 127.7 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:45:01.742   460   497 I ThesisBench: NGHI_MAU 129.7 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:45:03.752   460   497 I ThesisBench: NGHI_MAU 131.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:45:05.762   460   497 I ThesisBench: NGHI_MAU 133.7 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:45:07.768   460   497 I ThesisBench: NGHI_MAU 135.7 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:45:09.778   460   497 I ThesisBench: NGHI_MAU 137.7 s headroom=0.688 tt=0 tran=2314 ma=0
+12-08 12:45:11.784   460   497 I ThesisBench: NGHI_MAU 139.7 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:45:13.793   460   497 I ThesisBench: NGHI_MAU 141.8 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:45:15.803   460   497 I ThesisBench: NGHI_MAU 143.8 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 12:45:17.812   460   497 I ThesisBench: NGHI_MAU 145.8 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 12:45:19.821   460   497 I ThesisBench: NGHI_MAU 147.8 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 12:45:21.831   460   497 I ThesisBench: NGHI_MAU 149.8 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:45:23.840   460   497 I ThesisBench: NGHI_MAU 151.8 s headroom=0.693 tt=0 tran=2314 ma=0
+12-08 12:45:25.850   460   497 I ThesisBench: NGHI_MAU 153.8 s headroom=0.686 tt=0 tran=2314 ma=2
+12-08 12:45:25.851   460   497 I ThesisBench: NGHI 153.8 s dat=2 headroom=0.686 tran=2314
+12-08 12:46:03.665   460   497 I ThesisBench: LUOT rep=6 target=128 warmup=false ttft_ms=15035.3 doc_tps=8.52 sinh_tps=5.584 hop_le=true 
+12-08 12:46:04.770   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.800 tt=0 tran=2314 ma=0
+12-08 12:46:06.776   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.840 tt=0 tran=2314 ma=0
+12-08 12:46:08.784   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.819 tt=0 tran=2314 ma=0
+12-08 12:46:10.792   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.811 tt=0 tran=2314 ma=0
+12-08 12:46:12.803   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 12:46:14.809   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.780 tt=0 tran=2314 ma=0
+12-08 12:46:16.819   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.756 tt=0 tran=2314 ma=0
+12-08 12:46:18.824   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.749 tt=0 tran=2314 ma=0
+12-08 12:46:20.843   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.750 tt=0 tran=2314 ma=0
+12-08 12:46:22.852   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.752 tt=0 tran=2314 ma=0
+12-08 12:46:24.861   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.754 tt=0 tran=2314 ma=0
+12-08 12:46:26.871   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.755 tt=0 tran=2314 ma=0
+12-08 12:46:28.881   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.757 tt=0 tran=2314 ma=0
+12-08 12:46:30.891   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.759 tt=0 tran=2314 ma=0
+12-08 12:46:32.902   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.762 tt=0 tran=2314 ma=0
+12-08 12:46:34.911   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.776 tt=0 tran=2314 ma=0
+12-08 12:46:36.920   460   497 I ThesisBench: NGHI_MAU 33.3 s headroom=0.778 tt=0 tran=2314 ma=0
+12-08 12:46:38.930   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.782 tt=0 tran=2314 ma=0
+12-08 12:46:40.939   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.788 tt=0 tran=2314 ma=0
+12-08 12:46:42.949   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.796 tt=0 tran=2314 ma=0
+12-08 12:46:44.959   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:46:46.968   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:46:48.978   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:46:50.989   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.735 tt=0 tran=2314 ma=0
+12-08 12:46:52.999   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.737 tt=0 tran=2314 ma=0
+12-08 12:46:55.006   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:46:57.016   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:46:59.024   460   497 I ThesisBench: NGHI_MAU 55.4 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:47:01.033   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:47:03.042   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.719 tt=0 tran=2314 ma=0
+12-08 12:47:05.053   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.709 tt=0 tran=2314 ma=0
+12-08 12:47:07.062   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.709 tt=0 tran=2314 ma=0
+12-08 12:47:09.072   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:47:11.079   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:47:13.088   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:47:15.098   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:47:17.108   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:47:19.118   460   497 I ThesisBench: NGHI_MAU 75.5 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:47:21.128   460   497 I ThesisBench: NGHI_MAU 77.5 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:47:23.138   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:47:25.147   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:47:27.157   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:47:29.166   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.696 tt=0 tran=2314 ma=0
+12-08 12:47:31.173   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:47:33.182   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:47:35.192   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:47:37.201   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:47:39.212   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:47:41.219   460   497 I ThesisBench: NGHI_MAU 97.6 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:47:43.230   460   497 I ThesisBench: NGHI_MAU 99.6 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:47:45.239   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 12:47:47.249   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:47:49.259   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.690 tt=0 tran=2314 ma=0
+12-08 12:47:51.268   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:47:53.278   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.689 tt=0 tran=2314 ma=0
+12-08 12:47:55.287   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:47:57.297   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:47:59.308   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:48:01.317   460   497 I ThesisBench: NGHI_MAU 117.7 s headroom=0.686 tt=0 tran=2314 ma=0
+12-08 12:48:03.327   460   497 I ThesisBench: NGHI_MAU 119.7 s headroom=0.687 tt=0 tran=2314 ma=0
+12-08 12:48:05.337   460   497 I ThesisBench: NGHI_MAU 121.7 s headroom=0.687 tt=0 tran=2314 ma=2
+12-08 12:48:05.337   460   497 I ThesisBench: NGHI 121.7 s dat=2 headroom=0.687 tran=2314
+12-08 12:49:33.842   460   497 I ThesisBench: LUOT rep=7 target=512 warmup=false ttft_ms=63334.0 doc_tps=8.09 sinh_tps=5.053 hop_le=true 
+12-08 12:49:34.946   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.837 tt=0 tran=2314 ma=0
+12-08 12:49:36.950   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.857 tt=0 tran=2314 ma=0
+12-08 12:49:38.956   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.846 tt=0 tran=2314 ma=0
+12-08 12:49:40.963   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.842 tt=0 tran=2314 ma=0
+12-08 12:49:42.972   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.840 tt=0 tran=2314 ma=0
+12-08 12:49:44.983   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.816 tt=0 tran=2314 ma=0
+12-08 12:49:46.994   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.795 tt=0 tran=2314 ma=0
+12-08 12:49:49.004   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.790 tt=0 tran=2314 ma=0
+12-08 12:49:51.014   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.790 tt=0 tran=2314 ma=0
+12-08 12:49:53.023   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.793 tt=0 tran=2314 ma=0
+12-08 12:49:55.033   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.793 tt=0 tran=2314 ma=0
+12-08 12:49:57.037   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.792 tt=0 tran=2314 ma=0
+12-08 12:49:59.046   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.793 tt=0 tran=2314 ma=0
+12-08 12:50:01.056   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.795 tt=0 tran=2314 ma=0
+12-08 12:50:03.066   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.797 tt=0 tran=2314 ma=0
+12-08 12:50:05.075   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.803 tt=0 tran=2314 ma=0
+12-08 12:50:07.086   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.805 tt=0 tran=2314 ma=0
+12-08 12:50:09.095   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.808 tt=0 tran=2314 ma=0
+12-08 12:50:11.100   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.813 tt=0 tran=2314 ma=0
+12-08 12:50:13.109   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.820 tt=0 tran=2314 ma=0
+12-08 12:50:15.117   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.764 tt=0 tran=2314 ma=0
+12-08 12:50:17.124   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.765 tt=0 tran=2314 ma=0
+12-08 12:50:19.133   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.767 tt=0 tran=2314 ma=0
+12-08 12:50:21.143   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.769 tt=0 tran=2314 ma=0
+12-08 12:50:23.153   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.772 tt=0 tran=2314 ma=0
+12-08 12:50:25.164   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:50:27.173   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:50:29.183   460   497 I ThesisBench: NGHI_MAU 55.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:50:31.194   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:50:33.204   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.745 tt=0 tran=2314 ma=0
+12-08 12:50:35.214   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.732 tt=0 tran=2314 ma=0
+12-08 12:50:37.223   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.732 tt=0 tran=2314 ma=0
+12-08 12:50:39.233   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.732 tt=0 tran=2314 ma=0
+12-08 12:50:41.243   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:50:43.253   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.734 tt=0 tran=2314 ma=0
+12-08 12:50:45.263   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:50:47.269   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:50:49.278   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:50:51.287   460   497 I ThesisBench: NGHI_MAU 77.4 s headroom=0.728 tt=0 tran=2314 ma=0
+12-08 12:50:53.298   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.728 tt=0 tran=2314 ma=0
+12-08 12:50:55.307   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:50:57.318   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:50:59.327   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:51:01.337   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:51:03.347   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:51:05.357   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:51:07.367   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:51:09.377   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.715 tt=0 tran=2314 ma=0
+12-08 12:51:11.387   460   497 I ThesisBench: NGHI_MAU 97.5 s headroom=0.716 tt=0 tran=2314 ma=0
+12-08 12:51:13.397   460   497 I ThesisBench: NGHI_MAU 99.6 s headroom=0.716 tt=0 tran=2314 ma=0
+12-08 12:51:15.407   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:51:17.416   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:51:19.426   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:51:21.435   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:51:23.441   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:51:25.449   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:51:27.458   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:51:29.467   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:51:31.477   460   497 I ThesisBench: NGHI_MAU 117.6 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:51:33.486   460   497 I ThesisBench: NGHI_MAU 119.6 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:51:35.496   460   497 I ThesisBench: NGHI_MAU 121.7 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:51:37.506   460   497 I ThesisBench: NGHI_MAU 123.7 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:51:39.515   460   497 I ThesisBench: NGHI_MAU 125.7 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:51:41.524   460   497 I ThesisBench: NGHI_MAU 127.7 s headroom=0.704 tt=0 tran=2314 ma=0
+12-08 12:51:43.533   460   497 I ThesisBench: NGHI_MAU 129.7 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:51:45.542   460   497 I ThesisBench: NGHI_MAU 131.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:51:47.548   460   497 I ThesisBench: NGHI_MAU 133.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:51:49.556   460   497 I ThesisBench: NGHI_MAU 135.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:51:51.566   460   497 I ThesisBench: NGHI_MAU 137.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:51:53.575   460   497 I ThesisBench: NGHI_MAU 139.7 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:51:55.585   460   497 I ThesisBench: NGHI_MAU 141.7 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:51:57.594   460   497 I ThesisBench: NGHI_MAU 143.8 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:51:59.603   460   497 I ThesisBench: NGHI_MAU 145.8 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:52:01.613   460   497 I ThesisBench: NGHI_MAU 147.8 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:52:03.622   460   497 I ThesisBench: NGHI_MAU 149.8 s headroom=0.694 tt=0 tran=2314 ma=0
+12-08 12:52:05.631   460   497 I ThesisBench: NGHI_MAU 151.8 s headroom=0.694 tt=0 tran=2314 ma=2
+12-08 12:52:05.632   460   497 I ThesisBench: NGHI 151.8 s dat=2 headroom=0.694 tran=2314
+12-08 12:52:43.464   460   497 I ThesisBench: LUOT rep=8 target=128 warmup=false ttft_ms=15086.5 doc_tps=8.49 sinh_tps=5.593 hop_le=true 
+12-08 12:52:44.570   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 12:52:46.576   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.846 tt=0 tran=2314 ma=0
+12-08 12:52:48.583   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.829 tt=0 tran=2314 ma=0
+12-08 12:52:50.591   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.821 tt=0 tran=2314 ma=0
+12-08 12:52:52.601   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.816 tt=0 tran=2314 ma=0
+12-08 12:52:54.610   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.814 tt=0 tran=2314 ma=0
+12-08 12:52:56.620   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.782 tt=0 tran=2314 ma=0
+12-08 12:52:58.629   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.771 tt=0 tran=2314 ma=0
+12-08 12:53:00.638   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.768 tt=0 tran=2314 ma=0
+12-08 12:53:02.648   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.769 tt=0 tran=2314 ma=0
+12-08 12:53:04.658   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.771 tt=0 tran=2314 ma=0
+12-08 12:53:06.667   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.768 tt=0 tran=2314 ma=0
+12-08 12:53:08.676   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.768 tt=0 tran=2314 ma=0
+12-08 12:53:10.686   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.769 tt=0 tran=2314 ma=0
+12-08 12:53:12.695   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.770 tt=0 tran=2314 ma=0
+12-08 12:53:14.704   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.779 tt=0 tran=2314 ma=0
+12-08 12:53:16.715   460   497 I ThesisBench: NGHI_MAU 33.3 s headroom=0.779 tt=0 tran=2314 ma=0
+12-08 12:53:18.725   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.782 tt=0 tran=2314 ma=0
+12-08 12:53:20.734   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.786 tt=0 tran=2314 ma=0
+12-08 12:53:22.739   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.791 tt=0 tran=2314 ma=0
+12-08 12:53:24.747   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:53:26.752   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:53:28.757   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:53:30.765   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 12:53:32.774   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.747 tt=0 tran=2314 ma=0
+12-08 12:53:34.783   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.750 tt=0 tran=2314 ma=0
+12-08 12:53:36.793   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.752 tt=0 tran=2314 ma=0
+12-08 12:53:38.802   460   497 I ThesisBench: NGHI_MAU 55.3 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:53:40.812   460   497 I ThesisBench: NGHI_MAU 57.3 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:53:42.822   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:53:44.831   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.728 tt=0 tran=2314 ma=0
+12-08 12:53:46.841   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.715 tt=0 tran=2314 ma=0
+12-08 12:53:48.850   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:53:50.859   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:53:52.870   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:53:54.879   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:53:56.889   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:53:58.898   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.713 tt=0 tran=2314 ma=0
+12-08 12:54:00.908   460   497 I ThesisBench: NGHI_MAU 77.4 s headroom=0.714 tt=0 tran=2314 ma=0
+12-08 12:54:02.917   460   497 I ThesisBench: NGHI_MAU 79.5 s headroom=0.715 tt=0 tran=2314 ma=0
+12-08 12:54:04.926   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:54:06.935   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 12:54:08.945   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.706 tt=0 tran=2314 ma=0
+12-08 12:54:10.954   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.706 tt=0 tran=2314 ma=0
+12-08 12:54:12.964   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:54:14.974   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.700 tt=0 tran=2314 ma=0
+12-08 12:54:16.984   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:54:18.993   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:54:21.002   460   497 I ThesisBench: NGHI_MAU 97.5 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:54:23.012   460   497 I ThesisBench: NGHI_MAU 99.5 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:54:25.021   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:54:27.031   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.698 tt=0 tran=2314 ma=0
+12-08 12:54:29.040   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:54:31.050   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:54:33.059   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.697 tt=0 tran=2314 ma=0
+12-08 12:54:35.069   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.693 tt=0 tran=2314 ma=0
+12-08 12:54:37.079   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.693 tt=0 tran=2314 ma=0
+12-08 12:54:39.089   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:54:41.098   460   497 I ThesisBench: NGHI_MAU 117.6 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:54:43.107   460   497 I ThesisBench: NGHI_MAU 119.6 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:54:45.116   460   497 I ThesisBench: NGHI_MAU 121.7 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 12:54:47.126   460   497 I ThesisBench: NGHI_MAU 123.7 s headroom=0.693 tt=0 tran=2314 ma=2
+12-08 12:54:47.126   460   497 I ThesisBench: NGHI 123.7 s dat=2 headroom=0.693 tran=2314
+12-08 12:56:15.688   460   497 I ThesisBench: LUOT rep=9 target=512 warmup=false ttft_ms=63388.6 doc_tps=8.08 sinh_tps=5.052 hop_le=true 
+12-08 12:56:16.794   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.847 tt=0 tran=2314 ma=0
+12-08 12:56:18.800   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.847 tt=0 tran=2314 ma=0
+12-08 12:56:20.806   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.847 tt=0 tran=2314 ma=0
+12-08 12:56:22.815   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.847 tt=0 tran=2314 ma=0
+12-08 12:56:24.825   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.820 tt=0 tran=2314 ma=0
+12-08 12:56:26.834   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.800 tt=0 tran=2314 ma=0
+12-08 12:56:28.844   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.797 tt=0 tran=2314 ma=0
+12-08 12:56:30.853   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.801 tt=0 tran=2314 ma=0
+12-08 12:56:32.858   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.805 tt=0 tran=2314 ma=0
+12-08 12:56:34.867   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.805 tt=0 tran=2314 ma=0
+12-08 12:56:36.876   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.804 tt=0 tran=2314 ma=0
+12-08 12:56:38.884   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.805 tt=0 tran=2314 ma=0
+12-08 12:56:40.893   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 12:56:42.903   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.809 tt=0 tran=2314 ma=0
+12-08 12:56:44.912   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.811 tt=0 tran=2314 ma=0
+12-08 12:56:46.922   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.811 tt=0 tran=2314 ma=0
+12-08 12:56:48.931   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.813 tt=0 tran=2314 ma=0
+12-08 12:56:50.939   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.817 tt=0 tran=2314 ma=0
+12-08 12:56:52.947   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.823 tt=0 tran=2314 ma=0
+12-08 12:56:54.957   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.776 tt=0 tran=2314 ma=0
+12-08 12:56:56.966   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.776 tt=0 tran=2314 ma=0
+12-08 12:56:58.976   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.777 tt=0 tran=2314 ma=0
+12-08 12:57:00.985   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.780 tt=0 tran=2314 ma=0
+12-08 12:57:02.995   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.783 tt=0 tran=2314 ma=0
+12-08 12:57:05.000   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.754 tt=0 tran=2314 ma=0
+12-08 12:57:07.009   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.754 tt=0 tran=2314 ma=0
+12-08 12:57:09.014   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.754 tt=0 tran=2314 ma=0
+12-08 12:57:11.024   460   497 I ThesisBench: NGHI_MAU 55.3 s headroom=0.755 tt=0 tran=2314 ma=0
+12-08 12:57:13.033   460   497 I ThesisBench: NGHI_MAU 57.3 s headroom=0.757 tt=0 tran=2314 ma=0
+12-08 12:57:15.042   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 12:57:17.051   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:57:19.061   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.740 tt=0 tran=2314 ma=0
+12-08 12:57:21.071   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 12:57:23.080   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 12:57:25.090   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:57:27.100   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.733 tt=0 tran=2314 ma=0
+12-08 12:57:29.109   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.734 tt=0 tran=2314 ma=0
+12-08 12:57:31.119   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.735 tt=0 tran=2314 ma=0
+12-08 12:57:33.128   460   497 I ThesisBench: NGHI_MAU 77.4 s headroom=0.736 tt=0 tran=2314 ma=0
+12-08 12:57:35.138   460   497 I ThesisBench: NGHI_MAU 79.4 s headroom=0.727 tt=0 tran=2314 ma=0
+12-08 12:57:37.146   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.726 tt=0 tran=2314 ma=0
+12-08 12:57:39.155   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.725 tt=0 tran=2314 ma=0
+12-08 12:57:41.163   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.725 tt=0 tran=2314 ma=0
+12-08 12:57:43.173   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.725 tt=0 tran=2314 ma=0
+12-08 12:57:45.180   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:57:47.190   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:57:49.200   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:57:51.210   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:57:53.219   460   497 I ThesisBench: NGHI_MAU 97.5 s headroom=0.717 tt=0 tran=2314 ma=0
+12-08 12:57:55.228   460   497 I ThesisBench: NGHI_MAU 99.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:57:57.235   460   497 I ThesisBench: NGHI_MAU 101.5 s headroom=0.718 tt=0 tran=2314 ma=0
+12-08 12:57:59.245   460   497 I ThesisBench: NGHI_MAU 103.6 s headroom=0.719 tt=0 tran=2314 ma=0
+12-08 12:58:01.254   460   497 I ThesisBench: NGHI_MAU 105.6 s headroom=0.720 tt=0 tran=2314 ma=0
+12-08 12:58:03.263   460   497 I ThesisBench: NGHI_MAU 107.6 s headroom=0.721 tt=0 tran=2314 ma=0
+12-08 12:58:05.273   460   497 I ThesisBench: NGHI_MAU 109.6 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 12:58:07.282   460   497 I ThesisBench: NGHI_MAU 111.6 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:58:09.292   460   497 I ThesisBench: NGHI_MAU 113.6 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 12:58:11.301   460   497 I ThesisBench: NGHI_MAU 115.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:58:13.312   460   497 I ThesisBench: NGHI_MAU 117.6 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:58:15.321   460   497 I ThesisBench: NGHI_MAU 119.6 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:17.330   460   497 I ThesisBench: NGHI_MAU 121.6 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:19.340   460   497 I ThesisBench: NGHI_MAU 123.7 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:21.349   460   497 I ThesisBench: NGHI_MAU 125.7 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:23.358   460   497 I ThesisBench: NGHI_MAU 127.7 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:25.367   460   497 I ThesisBench: NGHI_MAU 129.7 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 12:58:27.378   460   497 I ThesisBench: NGHI_MAU 131.7 s headroom=0.708 tt=0 tran=2314 ma=0
+12-08 12:58:29.387   460   497 I ThesisBench: NGHI_MAU 133.7 s headroom=0.708 tt=0 tran=2314 ma=0
+12-08 12:58:31.398   460   497 I ThesisBench: NGHI_MAU 135.7 s headroom=0.709 tt=0 tran=2314 ma=0
+12-08 12:58:33.407   460   497 I ThesisBench: NGHI_MAU 137.7 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 12:58:35.418   460   497 I ThesisBench: NGHI_MAU 139.7 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:58:37.428   460   497 I ThesisBench: NGHI_MAU 141.7 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 12:58:39.437   460   497 I ThesisBench: NGHI_MAU 143.7 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:58:41.447   460   497 I ThesisBench: NGHI_MAU 145.8 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:58:43.456   460   497 I ThesisBench: NGHI_MAU 147.8 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:58:45.466   460   497 I ThesisBench: NGHI_MAU 149.8 s headroom=0.702 tt=0 tran=2314 ma=0
+12-08 12:58:47.477   460   497 I ThesisBench: NGHI_MAU 151.8 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:58:49.486   460   497 I ThesisBench: NGHI_MAU 153.8 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:58:51.495   460   497 I ThesisBench: NGHI_MAU 155.8 s headroom=0.701 tt=0 tran=2314 ma=0
+12-08 12:58:53.505   460   497 I ThesisBench: NGHI_MAU 157.8 s headroom=0.700 tt=0 tran=2314 ma=0
+12-08 12:58:55.515   460   497 I ThesisBench: NGHI_MAU 159.8 s headroom=0.700 tt=0 tran=2314 ma=0
+12-08 12:58:57.525   460   497 I ThesisBench: NGHI_MAU 161.8 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:58:59.534   460   497 I ThesisBench: NGHI_MAU 163.8 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:59:01.544   460   497 I ThesisBench: NGHI_MAU 165.9 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:59:03.551   460   497 I ThesisBench: NGHI_MAU 167.9 s headroom=0.699 tt=0 tran=2314 ma=0
+12-08 12:59:05.561   460   497 I ThesisBench: NGHI_MAU 169.9 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:59:07.570   460   497 I ThesisBench: NGHI_MAU 171.9 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:59:09.579   460   497 I ThesisBench: NGHI_MAU 173.9 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:59:11.590   460   497 I ThesisBench: NGHI_MAU 175.9 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:59:13.599   460   497 I ThesisBench: NGHI_MAU 177.9 s headroom=0.695 tt=0 tran=2314 ma=0
+12-08 12:59:15.609   460   497 I ThesisBench: NGHI_MAU 179.9 s headroom=0.693 tt=0 tran=2314 ma=0
+12-08 12:59:17.619   460   497 I ThesisBench: NGHI_MAU 181.9 s headroom=0.693 tt=0 tran=2314 ma=0
+12-08 12:59:19.627   460   497 I ThesisBench: NGHI_MAU 183.9 s headroom=0.694 tt=0 tran=2314 ma=2
+12-08 12:59:19.628   460   497 I ThesisBench: NGHI 183.9 s dat=2 headroom=0.694 tran=2314
+12-08 12:59:57.421   460   497 I ThesisBench: LUOT rep=10 target=128 warmup=false ttft_ms=15015.9 doc_tps=8.53 sinh_tps=5.583 hop_le=true 
+12-08 12:59:58.526   460   497 I ThesisBench: NGHI_MAU 1.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 13:00:00.532   460   497 I ThesisBench: NGHI_MAU 3.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 13:00:02.538   460   497 I ThesisBench: NGHI_MAU 5.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 13:00:04.546   460   497 I ThesisBench: NGHI_MAU 7.1 s headroom=0.807 tt=0 tran=2314 ma=0
+12-08 13:00:06.556   460   497 I ThesisBench: NGHI_MAU 9.1 s headroom=0.765 tt=0 tran=2314 ma=0
+12-08 13:00:08.565   460   497 I ThesisBench: NGHI_MAU 11.1 s headroom=0.758 tt=0 tran=2314 ma=0
+12-08 13:00:10.574   460   497 I ThesisBench: NGHI_MAU 13.2 s headroom=0.761 tt=0 tran=2314 ma=0
+12-08 13:00:12.584   460   497 I ThesisBench: NGHI_MAU 15.2 s headroom=0.766 tt=0 tran=2314 ma=0
+12-08 13:00:14.594   460   497 I ThesisBench: NGHI_MAU 17.2 s headroom=0.771 tt=0 tran=2314 ma=0
+12-08 13:00:16.602   460   497 I ThesisBench: NGHI_MAU 19.2 s headroom=0.765 tt=0 tran=2314 ma=0
+12-08 13:00:18.612   460   497 I ThesisBench: NGHI_MAU 21.2 s headroom=0.763 tt=0 tran=2314 ma=0
+12-08 13:00:20.621   460   497 I ThesisBench: NGHI_MAU 23.2 s headroom=0.764 tt=0 tran=2314 ma=0
+12-08 13:00:22.630   460   497 I ThesisBench: NGHI_MAU 25.2 s headroom=0.766 tt=0 tran=2314 ma=0
+12-08 13:00:24.638   460   497 I ThesisBench: NGHI_MAU 27.2 s headroom=0.768 tt=0 tran=2314 ma=0
+12-08 13:00:26.646   460   497 I ThesisBench: NGHI_MAU 29.2 s headroom=0.769 tt=0 tran=2314 ma=0
+12-08 13:00:28.656   460   497 I ThesisBench: NGHI_MAU 31.2 s headroom=0.771 tt=0 tran=2314 ma=0
+12-08 13:00:30.665   460   497 I ThesisBench: NGHI_MAU 33.2 s headroom=0.774 tt=0 tran=2314 ma=0
+12-08 13:00:32.674   460   497 I ThesisBench: NGHI_MAU 35.3 s headroom=0.778 tt=0 tran=2314 ma=0
+12-08 13:00:34.683   460   497 I ThesisBench: NGHI_MAU 37.3 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 13:00:36.693   460   497 I ThesisBench: NGHI_MAU 39.3 s headroom=0.741 tt=0 tran=2314 ma=0
+12-08 13:00:38.703   460   497 I ThesisBench: NGHI_MAU 41.3 s headroom=0.742 tt=0 tran=2314 ma=0
+12-08 13:00:40.712   460   497 I ThesisBench: NGHI_MAU 43.3 s headroom=0.744 tt=0 tran=2314 ma=0
+12-08 13:00:42.722   460   497 I ThesisBench: NGHI_MAU 45.3 s headroom=0.747 tt=0 tran=2314 ma=0
+12-08 13:00:44.731   460   497 I ThesisBench: NGHI_MAU 47.3 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 13:00:46.739   460   497 I ThesisBench: NGHI_MAU 49.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 13:00:48.749   460   497 I ThesisBench: NGHI_MAU 51.3 s headroom=0.710 tt=0 tran=2314 ma=0
+12-08 13:00:50.758   460   497 I ThesisBench: NGHI_MAU 53.3 s headroom=0.711 tt=0 tran=2314 ma=0
+12-08 13:00:52.765   460   497 I ThesisBench: NGHI_MAU 55.3 s headroom=0.712 tt=0 tran=2314 ma=0
+12-08 13:00:54.774   460   497 I ThesisBench: NGHI_MAU 57.4 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 13:00:56.783   460   497 I ThesisBench: NGHI_MAU 59.4 s headroom=0.703 tt=0 tran=2314 ma=0
+12-08 13:00:58.793   460   497 I ThesisBench: NGHI_MAU 61.4 s headroom=0.704 tt=0 tran=2314 ma=0
+12-08 13:01:00.803   460   497 I ThesisBench: NGHI_MAU 63.4 s headroom=0.705 tt=0 tran=2314 ma=0
+12-08 13:01:02.812   460   497 I ThesisBench: NGHI_MAU 65.4 s headroom=0.707 tt=0 tran=2314 ma=0
+12-08 13:01:04.819   460   497 I ThesisBench: NGHI_MAU 67.4 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 13:01:06.828   460   497 I ThesisBench: NGHI_MAU 69.4 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 13:01:08.836   460   497 I ThesisBench: NGHI_MAU 71.4 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 13:01:10.845   460   497 I ThesisBench: NGHI_MAU 73.4 s headroom=0.691 tt=0 tran=2314 ma=0
+12-08 13:01:12.854   460   497 I ThesisBench: NGHI_MAU 75.4 s headroom=0.692 tt=0 tran=2314 ma=0
+12-08 13:01:14.862   460   497 I ThesisBench: NGHI_MAU 77.4 s headroom=0.685 tt=0 tran=2314 ma=0
+12-08 13:01:16.871   460   497 I ThesisBench: NGHI_MAU 79.4 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 13:01:18.881   460   497 I ThesisBench: NGHI_MAU 81.5 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 13:01:20.890   460   497 I ThesisBench: NGHI_MAU 83.5 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 13:01:22.901   460   497 I ThesisBench: NGHI_MAU 85.5 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 13:01:24.911   460   497 I ThesisBench: NGHI_MAU 87.5 s headroom=0.680 tt=0 tran=2314 ma=0
+12-08 13:01:26.919   460   497 I ThesisBench: NGHI_MAU 89.5 s headroom=0.681 tt=0 tran=2314 ma=0
+12-08 13:01:28.929   460   497 I ThesisBench: NGHI_MAU 91.5 s headroom=0.682 tt=0 tran=2314 ma=0
+12-08 13:01:30.938   460   497 I ThesisBench: NGHI_MAU 93.5 s headroom=0.683 tt=0 tran=2314 ma=0
+12-08 13:01:32.947   460   497 I ThesisBench: NGHI_MAU 95.5 s headroom=0.684 tt=0 tran=2314 ma=0
+12-08 13:01:34.956   460   497 I ThesisBench: NGHI_MAU 97.5 s headroom=0.678 tt=0 tran=2314 ma=0
+12-08 13:01:36.966   460   497 I ThesisBench: NGHI_MAU 99.5 s headroom=0.679 tt=0 tran=2314 ma=0
+12-08 13:01:38.975   460   497 I ThesisBench: NGHI_MAU 101.6 s headroom=0.679 tt=0 tran=2314 ma=2
+12-08 13:01:38.975   460   497 I ThesisBench: NGHI 101.6 s dat=2 headroom=0.679 tran=2314
+12-08 13:03:07.220   460   497 I ThesisBench: LUOT rep=11 target=512 warmup=false ttft_ms=63263.9 doc_tps=8.09 sinh_tps=5.091 hop_le=true 
+12-08 13:03:37.337   460   497 I ThesisBench: DONE model=qwen2.5-1.5b-instruct-q5_k_m.gguf tag=2-qwen2.5-1.5b-instruct-q5_k_m-rq2nghi-pin

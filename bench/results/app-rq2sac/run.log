@@ -1,0 +1,55 @@
+== 13:48:34 08/12/2026: lặp RQ2 khi cắm sạc (đặc tả mục "Lặp khi cắm sạc"): bảng A (rq2), 1 vòng, 1.5B Q4_0 và Q8_0, nhãn sac. Sạc qua cổng USB máy tính, adb qua USB (R58MC0Z17YB), pin đầu 37%.
+13:48:35 == Phiên rq2sac, chế độ rq2, nhãn sac, 1 vòng, mô hình: qwen2.5-1.5b-instruct-q4_0.gguf qwen2.5-1.5b-instruct-q8_0.gguf
+Đã lưu cài đặt gốc vào bench/results/device-settings-saved.txt
+-- Trước khi chuẩn bị
+MemAvailable: 3609276 kB
+pin: 37%  nhiet_pin: 302 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=31.9, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=31.4, mType=3, mName=SKIN, mStatus=0}
+-- Sau khi chuẩn bị
+MemAvailable: 3822240 kB
+pin: 37%  nhiet_pin: 300 (x0.1 C)  sac_usb: true  sac_ac: false
+Thermal Status: 0
+	Temperature{mValue=32.5, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=31.7, mType=3, mName=SKIN, mStatus=0}
+13:48:53 SHA256 khớp cho 2 tệp.
+13:48:53 == Vòng 1, thứ tự: qwen2.5-1.5b-instruct-q4_0.gguf qwen2.5-1.5b-instruct-q8_0.gguf
+13:48:54 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-sac: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 34.6 °C, trần xung A73 2314 MHz (sau 0s).
+13:48:59 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-sac: mở app, pin 37% (--es mode rq2 --es session rq2sac --ei round 1 --ei order 1 --es label sac --es model qwen2.5-1.5b-instruct-q4_0.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 373
+WaitTime: 378
+Complete
+    topResumedActivity=ActivityRecord{899792b u0 com.example.llama.aichat/com.example.llama.MainActivity} t106}
+13:56:43 [1/1] 1-qwen2.5-1.5b-instruct-q4_0-rq2-sac: DONE model= (sau 435s); 11 lượt
+Thermal Status: 0
+	Temperature{mValue=38.0, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.5, mType=3, mName=SKIN, mStatus=0}
+13:56:44 [1/2] 1-qwen2.5-1.5b-instruct-q8_0-rq2-sac: chờ nguội
+Máy đã nguội: Thermal Status 0, chip 38.0 °C, trần xung A73 2314 MHz (sau 0s).
+13:56:49 [1/2] 1-qwen2.5-1.5b-instruct-q8_0-rq2-sac: mở app, pin 40% (--es mode rq2 --es session rq2sac --ei round 1 --ei order 2 --es label sac --es model qwen2.5-1.5b-instruct-q8_0.gguf)
+Starting: Intent { cmp=com.example.llama.aichat/com.example.llama.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.example.llama.aichat/com.example.llama.MainActivity
+TotalTime: 347
+WaitTime: 351
+Complete
+    topResumedActivity=ActivityRecord{7244347 u0 com.example.llama.aichat/com.example.llama.MainActivity} t107}
+14:06:53 [1/2] 1-qwen2.5-1.5b-instruct-q8_0-rq2-sac: DONE model= (sau 570s); 11 lượt
+Thermal Status: 1
+	Temperature{mValue=40.4, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=37.6, mType=3, mName=SKIN, mStatus=1}
+14:06:54 Đã kéo kết quả về bench/results/app-rq2sac
+14:06:54 == XONG PHIÊN rq2sac (rq2, 1 vòng).
+Đã khôi phục cài đặt gốc:
+  mobile_data=0
+  screen_off_timeout=30000
+  screen_brightness_mode=1
+  stay_on_while_plugged_in=0
+14:06:58 == Script dừng.
